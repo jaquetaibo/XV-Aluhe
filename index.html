@@ -67,7 +67,6 @@ section{
   text-align:center
 }
 
-
 /* HERO */
 
 .hero{
@@ -84,9 +83,7 @@ section{
   width:125px;
   height:auto;
   margin-bottom:22px;
-  filter:drop-shadow(
-    0 0 15px rgba(211,175,109,.15)
-  );
+  filter:drop-shadow(0 0 15px rgba(211,175,109,.15));
 }
 
 .crown path{
@@ -105,15 +102,11 @@ section{
 }
 
 @keyframes drawCrown{
-  to{
-    stroke-dashoffset:0
-  }
+  to{stroke-dashoffset:0}
 }
 
 @keyframes showDot{
-  to{
-    opacity:1
-  }
+  to{opacity:1}
 }
 
 .eyebrow{
@@ -202,15 +195,9 @@ section{
 }
 
 @keyframes bounce{
-  0%,100%{
-    transform:translateY(0)
-  }
-
-  50%{
-    transform:translateY(10px)
-  }
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(10px)}
 }
-
 
 /* TITULOS */
 
@@ -231,7 +218,6 @@ section{
   font-size:13px;
   margin-top:13px
 }
-
 
 /* COUNTDOWN */
 
@@ -271,7 +257,6 @@ section{
   text-transform:uppercase;
   color:var(--silver)
 }
-
 
 /* DETALLES */
 
@@ -321,7 +306,6 @@ section{
   background:var(--gold);
   color:var(--navy-deep)
 }
-
 
 /* VESTIMENTA */
 
@@ -411,7 +395,6 @@ section{
 .sw-gold{
   background:#c8a24a
 }
-
 
 /* RSVP */
 
@@ -592,72 +575,6 @@ textarea:focus{
   color:var(--danger)
 }
 
-
-/* CARTEL PARA FOTOS */
-
-.photo-invite{
-  display:none;
-  margin-top:18px;
-  padding:22px 18px;
-  border:1px solid rgba(211,175,109,.38);
-  border-radius:6px;
-  background:linear-gradient(
-    145deg,
-    rgba(211,175,109,.09),
-    rgba(255,255,255,.015)
-  );
-  box-shadow:0 12px 30px rgba(0,0,0,.16);
-  text-align:center
-}
-
-.photo-invite-title{
-  display:block;
-  margin-bottom:7px;
-  color:var(--gold-light);
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  font-size:22px
-}
-
-.photo-invite-text{
-  display:block;
-  margin-bottom:15px;
-  color:var(--silver);
-  font-size:11.5px;
-  line-height:1.7
-}
-
-.photo-choose-btn{
-  display:inline-block;
-  width:100%;
-  padding:13px 20px;
-  border:1px solid var(--gold);
-  border-radius:3px;
-  background:linear-gradient(
-    120deg,
-    rgba(211,175,109,.16),
-    rgba(242,223,174,.06)
-  );
-  color:var(--gold-light);
-  font-family:'Montserrat',sans-serif;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:.3s ease
-}
-
-.photo-choose-btn:hover{
-  background:var(--gold);
-  color:var(--navy-deep)
-}
-
-.photo-choose-btn:active{
-  transform:scale(.99)
-}
-
-
 /* FOTOS */
 
 .photo-upload-box{
@@ -685,16 +602,17 @@ textarea:focus{
   cursor:pointer
 }
 
+.file-label:hover{
+  background:rgba(211,175,109,.10)
+}
+
 #photoInput{
   display:none
 }
 
 .preview-grid{
   display:grid;
-  grid-template-columns:repeat(
-    auto-fill,
-    minmax(82px,1fr)
-  );
+  grid-template-columns:repeat(auto-fill,minmax(82px,1fr));
   gap:8px;
   margin-top:17px
 }
@@ -768,7 +686,6 @@ textarea:focus{
   color:var(--silver)
 }
 
-
 /* MÚSICA */
 
 .music-player{
@@ -814,7 +731,6 @@ textarea:focus{
   }
 }
 
-
 /* FOOTER */
 
 footer{
@@ -832,7 +748,6 @@ footer .signature{
   color:var(--gold-light);
   font-size:30px
 }
-
 
 /* RESPONSIVE */
 
@@ -884,32 +799,22 @@ footer .signature{
 
 <div class="wrap">
 
-
 <!-- HERO -->
 
 <section class="hero">
 
   <svg class="crown" viewBox="0 0 200 90">
-
     <path d="M20,80 L20,45 L50,65 L100,20 L150,65 L180,45 L180,80 Z"/>
-
     <circle cx="100" cy="20" r="4"/>
     <circle cx="20" cy="45" r="3"/>
     <circle cx="180" cy="45" r="3"/>
-
   </svg>
 
-  <p class="eyebrow">
-    Mis Quince Años
-  </p>
+  <p class="eyebrow">Mis Quince Años</p>
 
-  <h1 class="name">
-    Aluhe
-  </h1>
+  <h1 class="name">Aluhe</h1>
 
-  <p class="divider">
-    ✦ ✦ ✦
-  </p>
+  <p class="divider">✦ ✦ ✦</p>
 
   <p class="date-line">
     10 de octubre de 2026 · 21:00 hs
@@ -920,67 +825,41 @@ footer .signature{
     te invito a celebrar conmigo...
   </p>
 
-  <div class="scroll-cue">
-    ↓
-  </div>
+  <div class="scroll-cue">↓</div>
 
 </section>
-
 
 <!-- COUNTDOWN -->
 
 <section>
 
-  <h2 class="section-title">
-    Faltan
-  </h2>
+  <h2 class="section-title">Faltan</h2>
 
   <div class="timer">
 
     <div class="timer-box">
-      <span class="timer-number" id="d">
-        00
-      </span>
-
-      <span class="timer-label">
-        Días
-      </span>
+      <span class="timer-number" id="d">00</span>
+      <span class="timer-label">Días</span>
     </div>
 
     <div class="timer-box">
-      <span class="timer-number" id="h">
-        00
-      </span>
-
-      <span class="timer-label">
-        Horas
-      </span>
+      <span class="timer-number" id="h">00</span>
+      <span class="timer-label">Horas</span>
     </div>
 
     <div class="timer-box">
-      <span class="timer-number" id="m">
-        00
-      </span>
-
-      <span class="timer-label">
-        Min
-      </span>
+      <span class="timer-number" id="m">00</span>
+      <span class="timer-label">Min</span>
     </div>
 
     <div class="timer-box">
-      <span class="timer-number" id="s">
-        00
-      </span>
-
-      <span class="timer-label">
-        Seg
-      </span>
+      <span class="timer-number" id="s">00</span>
+      <span class="timer-label">Seg</span>
     </div>
 
   </div>
 
 </section>
-
 
 <!-- DETALLES -->
 
@@ -992,9 +871,7 @@ footer .signature{
 
   <div class="detail-card">
 
-    <h3>
-      Fecha y hora
-    </h3>
+    <h3>Fecha y hora</h3>
 
     <p>
       Sábado 10 de octubre de 2026<br>
@@ -1003,12 +880,9 @@ footer .signature{
 
   </div>
 
-
   <div class="detail-card">
 
-    <h3>
-      Lugar
-    </h3>
+    <h3>Lugar</h3>
 
     <p>
       La Loma Eventos<br>
@@ -1020,16 +894,14 @@ footer .signature{
       class="btn-gold"
       href="https://maps.app.goo.gl/KcfT2w4gXJCwHhg29?g_st=aw"
       target="_blank"
-      rel="noopener">
-
+      rel="noopener"
+    >
       Ver ubicación
-
     </a>
 
   </div>
 
 </section>
-
 
 <!-- VESTIMENTA -->
 
@@ -1046,13 +918,9 @@ footer .signature{
 
   <div class="dress-badge">
 
-    <small>
-      VESTIMENTA
-    </small>
+    <small>VESTIMENTA</small>
 
-    <strong>
-      ELEGANTE SPORT
-    </strong>
+    <strong>ELEGANTE SPORT</strong>
 
   </div>
 
@@ -1076,7 +944,6 @@ footer .signature{
 
 </section>
 
-
 <!-- RSVP -->
 
 <section>
@@ -1091,38 +958,36 @@ footer .signature{
 
   <form id="rsvpForm">
 
-
     <div>
 
       <label
         class="field-label"
-        for="fname">
-
+        for="fname"
+      >
         Nombre y apellido
-
       </label>
 
       <input
         type="text"
         id="fname"
         autocomplete="name"
-        required>
+        required
+      >
 
     </div>
-
 
     <div>
 
       <label
         class="field-label"
-        for="fguests">
-
+        for="fguests"
+      >
         Cantidad de personas
-
       </label>
 
       <p class="field-help">
-        Indicá la cantidad total de personas de tu grupo familiar que asistirán.
+        Indicá la cantidad total de personas
+        de tu grupo familiar que asistirán.
       </p>
 
       <input
@@ -1130,19 +995,19 @@ footer .signature{
         id="fguests"
         min="1"
         value="1"
-        required>
+        required
+      >
 
     </div>
-
 
     <div>
 
       <label
         class="field-label"
-        for="fchildren">
-
-        Si hay menores de 10 años en tu familia, indicá cuántos. Si no, colocá 0.
-
+        for="fchildren"
+      >
+        Si hay menores de 10 años en tu familia,
+        indicá cuántos. Si no, colocá 0.
       </label>
 
       <input
@@ -1150,48 +1015,41 @@ footer .signature{
         id="fchildren"
         min="0"
         value="0"
-        required>
+        required
+      >
 
     </div>
-
 
     <div>
 
       <label class="field-label">
-
         ¿Asistirás?
-
       </label>
 
       <div class="radio-row">
 
         <label>
-
           <input
             type="radio"
             name="attend"
             value="Sí, asistiré"
-            checked>
-
+            checked
+          >
           Sí, asistiré
-
         </label>
 
         <label>
-
           <input
             type="radio"
             name="attend"
-            value="No podré asistir">
-
+            value="No podré asistir"
+          >
           No podré asistir
-
         </label>
 
       </div>
 
     </div>
-
 
     <div id="menuSection">
 
@@ -1201,197 +1059,155 @@ footer .signature{
 
       <p
         class="field-help"
-        style="margin-bottom:10px;">
-
-        Indicar si usted o un integrante de su grupo familiar necesita un menú especial.
-        La suma de platos debe coincidir con la cantidad de integrantes del grupo familiar.
-
+        style="margin-bottom:10px;"
+      >
+        Indicar si usted o un integrante de su
+        grupo familiar necesita un menú especial.
+        La suma de platos debe coincidir con la
+        cantidad de integrantes del grupo familiar.
       </p>
 
       <div class="menu-grid">
-
 
         <div class="menu-item">
 
           <label
             class="field-label"
-            for="menuNormal">
-
+            for="menuNormal"
+          >
             Menú normal
-
           </label>
 
           <input
             type="number"
             id="menuNormal"
             min="0"
-            value="1">
+            value="1"
+          >
 
         </div>
-
 
         <div class="menu-item">
 
           <label
             class="field-label"
-            for="menuCeliaco">
-
+            for="menuCeliaco"
+          >
             Menú para celíacos
-
           </label>
 
           <input
             type="number"
             id="menuCeliaco"
             min="0"
-            value="0">
+            value="0"
+          >
 
         </div>
-
 
         <div class="menu-item">
 
           <label
             class="field-label"
-            for="menuSinSal">
-
+            for="menuSinSal"
+          >
             Menú sin sal
-
           </label>
 
           <input
             type="number"
             id="menuSinSal"
             min="0"
-            value="0">
+            value="0"
+          >
 
         </div>
-
 
         <div class="menu-item">
 
           <label
             class="field-label"
-            for="menuVegetariano">
-
+            for="menuVegetariano"
+          >
             Menú vegetariano
-
           </label>
 
           <input
             type="number"
             id="menuVegetariano"
             min="0"
-            value="0">
+            value="0"
+          >
 
         </div>
 
       </div>
 
-
       <div
         class="menu-total"
-        id="menuTotal">
+        id="menuTotal"
+      >
 
         Menús seleccionados:
-        <strong id="menuTotalNumber">
-          1
-        </strong>
+        <strong id="menuTotalNumber">1</strong>
         /
-        <strong id="guestTotalNumber">
-          1
-        </strong>
+        <strong id="guestTotalNumber">1</strong>
 
       </div>
 
     </div>
 
-
     <div>
 
       <label
         class="field-label"
-        for="fmsg">
-
+        for="fmsg"
+      >
         Mensaje para Aluhe (opcional)
-
       </label>
 
       <textarea
         id="fmsg"
-        rows="3"></textarea>
+        rows="3"
+      ></textarea>
 
     </div>
-
 
     <button
       type="submit"
       class="submit-btn"
-      id="rsvpSubmit">
-
+      id="rsvpSubmit"
+    >
       Confirmar asistencia
-
     </button>
 
-
     <p class="rsvp-note">
-
-      Tu confirmación se guardará directamente en la lista de invitados.
+      Tu confirmación se guardará directamente
+      en la lista de invitados.
       No se abrirá el correo ni WhatsApp.
-
     </p>
-
 
     <div
       class="status-message"
-      id="rsvpStatus"></div>
-
+      id="rsvpStatus"
+    ></div>
 
     <p
       class="thanks"
-      id="thanksMsg">
-
+      id="thanksMsg"
+    >
       ¡Gracias por confirmar!<br>
       Te esperamos ✦
-
     </p>
-
-
-    <!-- INVITACIÓN A FOTOS -->
-
-    <div
-      class="photo-invite"
-      id="photoInvite">
-
-      <span class="photo-invite-title">
-        Un recuerdo especial ✦
-      </span>
-
-      <span class="photo-invite-text">
-        ¿Nos ayudás a crear un recuerdo para Aluhe?
-        Elegí las fotos que quieras compartir.
-      </span>
-
-      <button
-        type="button"
-        class="photo-choose-btn"
-        id="photoChooseBtn">
-
-        Elegir fotos ✦
-
-      </button>
-
-    </div>
-
 
   </form>
 
 </section>
 
+<!-- FOTOS
+     ESTA ES LA ÚNICA SECCIÓN DE FOTOS -->
 
-<!-- FOTOS -->
-
-<section id="photosSection">
+<section id="photoSection">
 
   <h2 class="section-title">
     Compartí tus fotos con Aluhe
@@ -1399,121 +1215,103 @@ footer .signature{
 
   <p
     class="quince-sub"
-    style="margin-bottom:22px;">
-
+    style="margin-bottom:22px;"
+  >
     Subí esas fotos junto a ella
     para armar un video sorpresa
     el día del evento.
-
   </p>
-
 
   <div class="photo-upload-box">
 
-
     <p>
-
-      Elegí una o varias fotos desde tu celular o computadora.
+      Elegí una o varias fotos desde tu celular
+      o computadora.
       Podrás eliminar cualquiera antes de enviarlas.
-
     </p>
-
 
     <label
       for="photoInput"
-      class="file-label">
-
+      class="file-label"
+    >
       Elegir fotos
-
     </label>
-
 
     <input
       type="file"
       id="photoInput"
       accept="image/*"
-      multiple>
-
+      multiple
+    >
 
     <div
       class="preview-grid"
-      id="previewGrid">
-    </div>
-
+      id="previewGrid"
+    ></div>
 
     <p
       class="photo-count"
-      id="photoCount">
-
+      id="photoCount"
+    >
       No hay fotos seleccionadas.
-
     </p>
-
 
     <div
       class="upload-progress"
-      id="uploadProgress">
+      id="uploadProgress"
+    >
 
       <div class="progress-track">
 
         <div
           class="progress-bar"
-          id="progressBar">
-        </div>
+          id="progressBar"
+        ></div>
 
       </div>
 
       <div
         class="progress-text"
-        id="progressText">
-
+        id="progressText"
+      >
         Preparando fotos...
-
       </div>
 
     </div>
-
 
     <button
       type="button"
       class="submit-btn"
       id="photoSubmit"
-      style="width:100%;margin-top:18px;">
-
+      style="width:100%;margin-top:18px;"
+    >
       Enviar fotos
-
     </button>
-
 
     <div
       class="status-message"
-      id="photoStatus">
-    </div>
-
+      id="photoStatus"
+    ></div>
 
     <p
       class="thanks"
-      id="photoThanks">
-
+      id="photoThanks"
+    >
       ¡Gracias por compartir tus fotos! ✦
-
     </p>
-
 
   </div>
 
-
   <p
     class="photo-note"
-    style="margin-top:16px;">
-
-    Las fotos se guardarán directamente en el espacio privado
-    de Aluhe. No se abrirá WhatsApp ni el correo.
-
+    style="margin-top:16px;"
+  >
+    Las fotos se guardarán directamente
+    en el espacio privado de Aluhe.
+    No se abrirá WhatsApp ni el correo.
   </p>
 
 </section>
-
 
 <!-- FOOTER -->
 
@@ -1529,27 +1327,22 @@ footer .signature{
 
 </footer>
 
-
 </div>
-
 
 <!-- REPRODUCTOR OCULTO -->
 
 <div
   class="music-player"
-  id="musicPlayer">
-</div>
-
+  id="musicPlayer"
+></div>
 
 <button
   id="musicToggle"
   aria-label="Reproducir música"
-  title="Reproducir música">
-
+  title="Reproducir música"
+>
   ♪
-
 </button>
-
 
 <script>
 
@@ -1572,7 +1365,6 @@ const target =
   new Date(
     '2026-10-10T21:00:00-03:00'
   ).getTime();
-
 
 function updateCountdown(){
 
@@ -1602,7 +1394,6 @@ function updateCountdown(){
       (difference % 60000) / 1000
     );
 
-
   document.getElementById('d').textContent =
     String(days).padStart(2,'0');
 
@@ -1617,7 +1408,6 @@ function updateCountdown(){
 
 }
 
-
 updateCountdown();
 
 setInterval(
@@ -1631,60 +1421,64 @@ setInterval(
 ========================= */
 
 const rsvpForm =
-  document.getElementById('rsvpForm');
+  document.getElementById(
+    'rsvpForm'
+  );
 
 const guestInput =
-  document.getElementById('fguests');
+  document.getElementById(
+    'fguests'
+  );
 
 const childInput =
-  document.getElementById('fchildren');
-
+  document.getElementById(
+    'fchildren'
+  );
 
 const menuInputs = [
 
-  document.getElementById('menuNormal'),
+  document.getElementById(
+    'menuNormal'
+  ),
 
-  document.getElementById('menuCeliaco'),
+  document.getElementById(
+    'menuCeliaco'
+  ),
 
-  document.getElementById('menuSinSal'),
+  document.getElementById(
+    'menuSinSal'
+  ),
 
-  document.getElementById('menuVegetariano')
+  document.getElementById(
+    'menuVegetariano'
+  )
 
 ];
 
-
 const menuTotalBox =
-  document.getElementById('menuTotal');
+  document.getElementById(
+    'menuTotal'
+  );
 
 const menuTotalNumber =
-  document.getElementById('menuTotalNumber');
+  document.getElementById(
+    'menuTotalNumber'
+  );
 
 const guestTotalNumber =
-  document.getElementById('guestTotalNumber');
+  document.getElementById(
+    'guestTotalNumber'
+  );
 
 const menuSection =
-  document.getElementById('menuSection');
-
+  document.getElementById(
+    'menuSection'
+  );
 
 const attendInputs =
   document.querySelectorAll(
     'input[name="attend"]'
   );
-
-
-/* ELEMENTOS DEL CARTEL DE FOTOS */
-
-const photoInvite =
-  document.getElementById('photoInvite');
-
-const photoChooseBtn =
-  document.getElementById('photoChooseBtn');
-
-const photoInput =
-  document.getElementById('photoInput');
-
-const photosSection =
-  document.getElementById('photosSection');
 
 
 function getMenuTotal(){
@@ -1716,19 +1510,16 @@ function updateMenuTotal(){
   const total =
     getMenuTotal();
 
-
   menuTotalNumber.textContent =
     total;
 
   guestTotalNumber.textContent =
     guests;
 
-
   menuTotalBox.classList.remove(
     'valid',
     'invalid'
   );
-
 
   if(total === guests){
 
@@ -1785,10 +1576,10 @@ function updateAttendanceFields(){
   const attending =
     isAttending();
 
-
   menuSection.style.display =
-    attending ? 'block' : 'none';
-
+    attending
+      ? 'block'
+      : 'none';
 
   if(!attending){
 
@@ -1808,11 +1599,12 @@ function updateAttendanceFields(){
     menuInputs[0].value =
       Math.max(
         1,
-        Number(guestInput.value) || 1
+        Number(
+          guestInput.value
+        ) || 1
       );
 
   }
-
 
   updateMenuTotal();
 
@@ -1830,7 +1622,6 @@ attendInputs.forEach(
   }
 );
 
-
 updateMenuTotal();
 
 
@@ -1843,12 +1634,10 @@ async function sendToGoogle(data){
   const formData =
     new URLSearchParams();
 
-
   formData.append(
     'payload',
     JSON.stringify(data)
   );
-
 
   await fetch(
     SCRIPT_URL,
@@ -1858,7 +1647,6 @@ async function sendToGoogle(data){
       body:formData
     }
   );
-
 
   return {
     success:true
@@ -1877,18 +1665,15 @@ rsvpForm.addEventListener(
 
     event.preventDefault();
 
-
     const submitButton =
       document.getElementById(
         'rsvpSubmit'
       );
 
-
     const status =
       document.getElementById(
         'rsvpStatus'
       );
-
 
     status.className =
       'status-message';
@@ -1896,33 +1681,32 @@ rsvpForm.addEventListener(
     status.textContent =
       '';
 
-
     const name =
       document
         .getElementById('fname')
         .value
         .trim();
 
-
     const guests =
       Math.max(
         1,
-        Number(guestInput.value) || 1
+        Number(
+          guestInput.value
+        ) || 1
       );
-
 
     const children =
       Math.max(
         0,
-        Number(childInput.value) || 0
+        Number(
+          childInput.value
+        ) || 0
       );
-
 
     const attend =
       document.querySelector(
         'input[name="attend"]:checked'
       ).value;
-
 
     const message =
       document
@@ -1930,23 +1714,29 @@ rsvpForm.addEventListener(
         .value
         .trim();
 
-
     const menu = {
 
       normal:
-        Number(menuInputs[0].value) || 0,
+        Number(
+          menuInputs[0].value
+        ) || 0,
 
       celiaco:
-        Number(menuInputs[1].value) || 0,
+        Number(
+          menuInputs[1].value
+        ) || 0,
 
       sinSal:
-        Number(menuInputs[2].value) || 0,
+        Number(
+          menuInputs[2].value
+        ) || 0,
 
       vegetariano:
-        Number(menuInputs[3].value) || 0
+        Number(
+          menuInputs[3].value
+        ) || 0
 
     };
-
 
     const totalMenu =
       menu.normal +
@@ -1963,14 +1753,12 @@ rsvpForm.addEventListener(
       status.className =
         'status-message error';
 
-
       status.textContent =
         'La cantidad de menús (' +
         totalMenu +
         ') debe coincidir con la cantidad de personas (' +
         guests +
         ').';
-
 
       return;
 
@@ -1982,10 +1770,8 @@ rsvpForm.addEventListener(
       status.className =
         'status-message error';
 
-
       status.textContent =
         'La cantidad de menores de 10 años no puede superar la cantidad total de personas.';
-
 
       return;
 
@@ -2024,6 +1810,12 @@ rsvpForm.addEventListener(
     };
 
 
+    /*
+      BLOQUEAMOS INMEDIATAMENTE
+      EL BOTÓN PARA EVITAR
+      DOBLE ENVÍO.
+    */
+
     submitButton.disabled =
       true;
 
@@ -2041,7 +1833,6 @@ rsvpForm.addEventListener(
       status.className =
         'status-message success';
 
-
       status.textContent =
         '✓ Tu confirmación fue recibida correctamente.';
 
@@ -2052,21 +1843,41 @@ rsvpForm.addEventListener(
         'block';
 
 
-      /*
-        Mostramos el cartel de fotos
-        solamente después de una
-        confirmación exitosa.
-      */
-
-      photoInvite.style.display =
-        'block';
-
-
       submitButton.textContent =
         'Confirmación enviada ✓';
 
-    }
 
+      /*
+        NUEVO SISTEMA:
+
+        Una vez confirmada la asistencia,
+        llevamos automáticamente al invitado
+        a la ÚNICA sección de fotos.
+
+        No agregamos otro botón.
+        No aparece ningún botón flotante.
+        La persona simplemente llega
+        directamente a "Compartí tus fotos".
+      */
+
+      const photoSection =
+        document.getElementById(
+          'photoSection'
+        );
+
+      setTimeout(
+        function(){
+
+          photoSection.scrollIntoView({
+            behavior:'smooth',
+            block:'start'
+          });
+
+        },
+        700
+      );
+
+    }
 
     catch(error){
 
@@ -2074,18 +1885,14 @@ rsvpForm.addEventListener(
         error
       );
 
-
       status.className =
         'status-message error';
-
 
       status.textContent =
         'No pudimos guardar la confirmación. Revisá tu conexión e intentá nuevamente.';
 
-
       submitButton.disabled =
         false;
-
 
       submitButton.textContent =
         'Confirmar asistencia';
@@ -2097,64 +1904,43 @@ rsvpForm.addEventListener(
 
 
 /* =========================
-   ELEGIR FOTOS DESDE
-   EL CARTEL DE CONFIRMACIÓN
-========================= */
-
-photoChooseBtn.addEventListener(
-  'click',
-  function(){
-
-    /*
-      Abrimos directamente el selector
-      de archivos del dispositivo.
-    */
-
-    photoInput.click();
-
-  }
-);
-
-
-/* =========================
    FOTOS
 ========================= */
+
+const photoInput =
+  document.getElementById(
+    'photoInput'
+  );
 
 const previewGrid =
   document.getElementById(
     'previewGrid'
   );
 
-
 const photoCount =
   document.getElementById(
     'photoCount'
   );
-
 
 const photoSubmit =
   document.getElementById(
     'photoSubmit'
   );
 
-
 const photoStatus =
   document.getElementById(
     'photoStatus'
   );
-
 
 const uploadProgress =
   document.getElementById(
     'uploadProgress'
   );
 
-
 const progressBar =
   document.getElementById(
     'progressBar'
   );
-
 
 const progressText =
   document.getElementById(
@@ -2164,14 +1950,11 @@ const progressText =
 
 let selectedPhotos = [];
 
-
 const MAX_PHOTOS =
   10;
 
-
 const MAX_FILE_BYTES =
   12 * 1024 * 1024;
-
 
 const MAX_OUTPUT_BYTES =
   750 * 1024;
@@ -2189,7 +1972,6 @@ photoInput.addEventListener(
       Array.from(
         photoInput.files
       );
-
 
     const available =
       MAX_PHOTOS -
@@ -2250,31 +2032,7 @@ photoInput.addEventListener(
     photoInput.value =
       '';
 
-
     renderPhotos();
-
-
-    /*
-      Después de seleccionar las fotos,
-      llevamos suavemente al usuario
-      a la sección donde aparecen.
-    */
-
-    if(files.length){
-
-      setTimeout(
-        function(){
-
-          photosSection.scrollIntoView({
-            behavior:'smooth',
-            block:'start'
-          });
-
-        },
-        120
-      );
-
-    }
 
   }
 );
@@ -2326,7 +2084,6 @@ function renderPhotos(){
               'div'
             );
 
-
           item.className =
             'preview-item';
 
@@ -2336,10 +2093,8 @@ function renderPhotos(){
               'img'
             );
 
-
           image.src =
             event.target.result;
-
 
           image.alt =
             'Foto seleccionada ' +
@@ -2351,22 +2106,17 @@ function renderPhotos(){
               'button'
             );
 
-
           removeButton.type =
             'button';
-
 
           removeButton.className =
             'remove-photo';
 
-
           removeButton.innerHTML =
             '×';
 
-
           removeButton.title =
             'Eliminar foto';
-
 
           removeButton.setAttribute(
             'aria-label',
@@ -2383,7 +2133,6 @@ function renderPhotos(){
                 1
               );
 
-
               renderPhotos();
 
             }
@@ -2394,11 +2143,9 @@ function renderPhotos(){
             image
           );
 
-
           item.appendChild(
             removeButton
           );
-
 
           previewGrid.appendChild(
             item
@@ -2459,7 +2206,6 @@ function compressImage(file){
               let width =
                 image.width;
 
-
               let height =
                 image.height;
 
@@ -2483,7 +2229,6 @@ function compressImage(file){
                     width * scale
                   );
 
-
                 height =
                   Math.round(
                     height * scale
@@ -2500,7 +2245,6 @@ function compressImage(file){
 
               canvas.width =
                 width;
-
 
               canvas.height =
                 height;
@@ -2549,7 +2293,8 @@ function compressImage(file){
                       quality > 0.42
                     ){
 
-                      quality -= 0.08;
+                      quality -=
+                        0.08;
 
                       exportImage();
 
@@ -2643,7 +2388,6 @@ function blobToBase64(blob){
           const result =
             reader.result;
 
-
           resolve(
             String(result)
               .split(',')[1]
@@ -2688,10 +2432,8 @@ photoSubmit.addEventListener(
       photoStatus.className =
         'status-message error';
 
-
       photoStatus.textContent =
         'Elegí al menos una foto para compartir.';
-
 
       return;
 
@@ -2710,15 +2452,12 @@ photoSubmit.addEventListener(
       photoStatus.className =
         'status-message error';
 
-
       photoStatus.textContent =
         'Primero escribí tu nombre y apellido en la sección de confirmación. Así podremos identificar tus fotos.';
-
 
       document
         .getElementById('fname')
         .focus();
-
 
       return;
 
@@ -2728,18 +2467,15 @@ photoSubmit.addEventListener(
     photoSubmit.disabled =
       true;
 
-
     photoSubmit.textContent =
-      'Enviando fotos...';
+      'Preparando fotos...';
 
 
     uploadProgress.style.display =
       'block';
 
-
     progressBar.style.width =
       '0%';
-
 
     progressText.textContent =
       'Comprimiendo fotos...';
@@ -2747,7 +2483,8 @@ photoSubmit.addEventListener(
 
     try{
 
-      const compressedPhotos = [];
+      const compressedPhotos =
+        [];
 
 
       for(
@@ -2817,13 +2554,29 @@ photoSubmit.addEventListener(
 
         menu:
           'Normal: ' +
-          (Number(menuInputs[0].value) || 0) +
+          (
+            Number(
+              menuInputs[0].value
+            ) || 0
+          ) +
           ' | Celíaco: ' +
-          (Number(menuInputs[1].value) || 0) +
+          (
+            Number(
+              menuInputs[1].value
+            ) || 0
+          ) +
           ' | Sin sal: ' +
-          (Number(menuInputs[2].value) || 0) +
+          (
+            Number(
+              menuInputs[2].value
+            ) || 0
+          ) +
           ' | Vegetariano: ' +
-          (Number(menuInputs[3].value) || 0),
+          (
+            Number(
+              menuInputs[3].value
+            ) || 0
+          ),
 
         message:'',
 
@@ -2864,13 +2617,12 @@ photoSubmit.addEventListener(
         'Fotos enviadas ✓';
 
 
-      selectedPhotos = [];
-
+      selectedPhotos =
+        [];
 
       renderPhotos();
 
     }
-
 
     catch(error){
 
@@ -2913,10 +2665,8 @@ const canvas =
     'stars'
   );
 
-
 const ctx =
   canvas.getContext('2d');
-
 
 let stars = [];
 
@@ -2929,7 +2679,6 @@ function resizeCanvas(){
 
   canvas.width =
     window.innerWidth;
-
 
   canvas.height =
     Math.max(
@@ -3088,7 +2837,6 @@ function drawStars(time){
 
     createShootingStar();
 
-
     lastShootingStar =
       time;
 
@@ -3237,6 +2985,7 @@ requestAnimationFrame(
 
 /* =========================
    MÚSICA
+   SIN VENTANA
 ========================= */
 
 const music =
@@ -3244,10 +2993,8 @@ const music =
     MUSIC_FILE
   );
 
-
 music.loop =
   true;
-
 
 music.volume =
   0.65;
@@ -3273,19 +3020,15 @@ musicButton.addEventListener(
 
         await music.play();
 
-
         musicPlaying =
           true;
-
 
         musicButton.textContent =
           '❚❚';
 
-
         musicButton.classList.add(
           'playing'
         );
-
 
         musicButton.setAttribute(
           'aria-label',
@@ -3294,14 +3037,12 @@ musicButton.addEventListener(
 
       }
 
-
       catch(error){
 
         console.error(
           'Error al reproducir:',
           error
         );
-
 
         alert(
           'No se pudo reproducir la música. Verificá que Photograph.mp3 esté junto al index.html.'
@@ -3315,19 +3056,15 @@ musicButton.addEventListener(
 
       music.pause();
 
-
       musicPlaying =
         false;
-
 
       musicButton.textContent =
         '♪';
 
-
       musicButton.classList.remove(
         'playing'
       );
-
 
       musicButton.setAttribute(
         'aria-label',
@@ -3347,10 +3084,8 @@ music.addEventListener(
     musicPlaying =
       false;
 
-
     musicButton.textContent =
       '♪';
-
 
     musicButton.classList.remove(
       'playing'
