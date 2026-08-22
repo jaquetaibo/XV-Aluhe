@@ -2903,85 +2903,186 @@ document
   );
 
 
-/* =====================================================
+
+/* =========================
    FOTOS
-===================================================== */
+========================= */
 
 const photoInput =
-
   document.getElementById(
     'photoInput'
   );
 
-
 const previewGrid =
-
   document.getElementById(
     'previewGrid'
   );
 
+let selectedPhotos = [];
+
+
+/* SELECCIONAR FOTOS */
 
 photoInput.addEventListener(
   'change',
   function(){
 
-
-    previewGrid.innerHTML = '';
-
-
-    const files =
-
+    const newFiles =
       Array.from(
         photoInput.files
       );
 
+    selectedPhotos =
+      selectedPhotos.concat(
+        newFiles
+      );
 
-    files.forEach(
-      function(file){
+    renderPhotos();
 
+    /* Permite volver a elegir
+       la misma foto después de eliminarla */
 
-        const reader =
-
-          new FileReader();
-
-
-        reader.onload =
-
-          function(event){
-
-
-            const image =
-
-              document.createElement(
-                'img'
-              );
-
-
-            image.src =
-
-              event.target.result;
-
-
-            previewGrid.appendChild(
-              image
-            );
-
-
-          };
-
-
-        reader.readAsDataURL(
-          file
-        );
-
-
-      }
-    );
-
+    photoInput.value = '';
 
   }
 );
 
+
+/* MOSTRAR FOTOS */
+
+function renderPhotos(){
+
+  previewGrid.innerHTML = '';
+
+  selectedPhotos.forEach(
+    function(file,index){
+
+      const reader =
+        new FileReader();
+
+      reader.onload =
+        function(event){
+
+          const container =
+            document.createElement(
+              'div'
+            );
+
+          container.style.position =
+            'relative';
+
+          container.style.width =
+            '100%';
+
+
+          const image =
+            document.createElement(
+              'img'
+            );
+
+          image.src =
+            event.target.result;
+
+
+          const removeButton =
+            document.createElement(
+              'button'
+            );
+
+          removeButton.type =
+            'button';
+
+          removeButton.innerHTML =
+            '×';
+
+          removeButton.title =
+            'Eliminar foto';
+
+
+          removeButton.style.position =
+            'absolute';
+
+          removeButton.style.top =
+            '5px';
+
+          removeButton.style.right =
+            '5px';
+
+          removeButton.style.width =
+            '27px';
+
+          removeButton.style.height =
+            '27px';
+
+          removeButton.style.padding =
+            '0';
+
+          removeButton.style.border =
+            '1px solid rgba(255,255,255,.7)';
+
+          removeButton.style.borderRadius =
+            '50%';
+
+          removeButton.style.background =
+            'rgba(5,10,31,.85)';
+
+          removeButton.style.color =
+            '#f2dfae';
+
+          removeButton.style.fontSize =
+            '20px';
+
+          removeButton.style.lineHeight =
+            '24px';
+
+          removeButton.style.cursor =
+            'pointer';
+
+          removeButton.style.zIndex =
+            '5';
+
+
+          removeButton.addEventListener(
+            'click',
+            function(){
+
+              selectedPhotos.splice(
+                index,
+                1
+              );
+
+              renderPhotos();
+
+            }
+          );
+
+
+          container.appendChild(
+            image
+          );
+
+          container.appendChild(
+            removeButton
+          );
+
+          previewGrid.appendChild(
+            container
+          );
+
+        };
+
+
+      reader.readAsDataURL(
+        file
+      );
+
+    }
+  );
+
+}
+
+
+/* ENVIAR FOTOS */
 
 document
   .getElementById('photoSubmit')
@@ -2989,54 +3090,39 @@ document
     'click',
     function(){
 
-
       if(
-        !photoInput.files.length
+        !selectedPhotos.length
       ){
-
 
         alert(
           'Elegí al menos una foto para compartir.'
         );
 
-
         return;
-
 
       }
 
 
       const message =
-
         encodeURIComponent(
-
           'Hola Aluhe! Te envío las fotos para el video sorpresa de mis XV. ✨'
-
         );
 
 
       window.open(
-
         'https://wa.me/5491123944594?text='
-        +
-        message,
-
+        + message,
         '_blank'
-
       );
 
 
       document
         .getElementById('photoThanks')
         .style.display =
-
         'block';
-
 
     }
   );
-
-
 /* =====================================================
    ESTRELLAS
 ===================================================== */
