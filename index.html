@@ -1,2907 +1,1004 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-
 <meta charset="UTF-8">
-
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1.0"
->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Mis XV · Aluhe</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
-<link
-  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
-  rel="stylesheet"
->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-
-/* =====================================================
-   VARIABLES
-===================================================== */
-
 :root{
-
   --navy-deep:#050a1f;
-
   --navy:#0a1440;
-
   --navy-light:#182563;
-
   --gold:#d3af6d;
-
   --gold-light:#f2dfae;
-
   --gold-dark:#a9824a;
-
   --silver:#c7ccdb;
-
   --white:#f8f8fc;
-
+  --success:#9bd8b0;
+  --danger:#e7a2a2;
 }
-
-
-/* =====================================================
-   GENERAL
-===================================================== */
-
-*{
-
-  box-sizing:border-box;
-
-  margin:0;
-
-  padding:0;
-
-}
-
-html{
-
-  scroll-behavior:smooth;
-
-}
-
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{
-
   min-height:100vh;
-
   overflow-x:hidden;
-
   color:var(--silver);
-
   font-family:'Montserrat',sans-serif;
-
-  background:
-
-    radial-gradient(
-      ellipse at 50% -10%,
-      var(--navy-light) 0%,
-      var(--navy) 42%,
-      var(--navy-deep) 100%
-    );
-
+  background:radial-gradient(ellipse at 50% -10%,var(--navy-light) 0%,var(--navy) 42%,var(--navy-deep) 100%);
 }
+canvas#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1}
+section{max-width:650px;margin:0 auto;padding:95px 22px;text-align:center}
 
-
-/* =====================================================
-   CANVAS ESTRELLAS
-===================================================== */
-
-canvas#stars{
-
-  position:fixed;
-
-  inset:0;
-
-  width:100%;
-
-  height:100%;
-
-  pointer-events:none;
-
-  z-index:0;
-
-}
-
-
-/* =====================================================
-   CONTENEDOR
-===================================================== */
-
-.wrap{
-
-  position:relative;
-
-  z-index:1;
-
-}
-
-section{
-
-  max-width:650px;
-
-  margin:0 auto;
-
-  padding:95px 22px;
-
-  text-align:center;
-
-}
-
-
-/* =====================================================
-   HERO
-===================================================== */
-
+/* HERO */
 .hero{
-
   min-height:100vh;
-
   padding-top:8vh;
-
   display:flex;
-
   flex-direction:column;
-
   justify-content:center;
-
   align-items:center;
-
-}
-
-
-/* =====================================================
-   CORONA
-===================================================== */
-
-.crown{
-
-  width:125px;
-
-  height:auto;
-
-  margin-bottom:22px;
-
-  filter:
-
-    drop-shadow(
-      0 0 15px
-      rgba(211,175,109,.15)
-    );
-
-}
-
-.crown path{
-
-  fill:none;
-
-  stroke:var(--gold);
-
-  stroke-width:1.1;
-
-  stroke-dasharray:400;
-
-  stroke-dashoffset:400;
-
-  animation:
-
-    drawCrown
-    2.3s
-    ease
-    forwards;
-
-}
-
-.crown circle{
-
-  fill:var(--gold);
-
-  opacity:0;
-
-  animation:
-
-    showDot
-    .6s
-    ease
-    forwards
-    2s;
-
-}
-
-@keyframes drawCrown{
-
-  to{
-
-    stroke-dashoffset:0;
-
-  }
-
-}
-
-@keyframes showDot{
-
-  to{
-
-    opacity:1;
-
-  }
-
-}
-
-
-/* =====================================================
-   TEXTO HERO
-===================================================== */
-
-.eyebrow{
-
-  font-size:11px;
-
-  letter-spacing:.5em;
-
-  text-transform:uppercase;
-
-  color:var(--gold-light);
-
-  font-weight:500;
-
-}
-
-
-/* =====================================================
-   NOMBRE ALUHE
-===================================================== */
-
-.name{
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-weight:500;
-
-  font-size:
-
-    clamp(
-      70px,
-      18vw,
-      135px
-    );
-
-  line-height:.9;
-
-  margin:
-
-    15px
-    0
-    10px;
-
-  background:
-
-    linear-gradient(
-      180deg,
-      var(--gold-light) 0%,
-      var(--gold) 55%,
-      var(--gold-dark) 100%
-    );
-
-  -webkit-background-clip:text;
-
-  background-clip:text;
-
-  color:transparent;
-
-  text-shadow:
-
-    0 0 50px
-    rgba(211,175,109,.22);
-
-  animation:
-
-    nameGlow
-    4s
-    ease-in-out
-    infinite;
-
-}
-
-
-/* Brillo elegante del nombre */
-
-@keyframes nameGlow{
-
-  0%,
-  100%{
-
-    transform:
-      scale(1);
-
-    filter:
-      drop-shadow(
-        0 0 5px
-        rgba(242,223,174,.15)
-      );
-
-  }
-
-  50%{
-
-    transform:
-      scale(1.025);
-
-    filter:
-      drop-shadow(
-        0 0 22px
-        rgba(242,223,174,.42)
-      );
-
-  }
-
-}
-
-
-.divider{
-
-  color:var(--gold);
-
-  font-size:13px;
-
-  letter-spacing:.7em;
-
-  margin:18px 0;
-
-}
-
-.date-line{
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-size:21px;
-
-  letter-spacing:.08em;
-
-  color:var(--white);
-
-}
-
-.quince-sub{
-
-  max-width:430px;
-
-  margin:
-    8px
-    auto
-    0;
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:18px;
-
-  line-height:1.6;
-
-  color:var(--silver);
-
-}
-
-
-/* =====================================================
-   SCROLL
-===================================================== */
-
-.scroll-cue{
-
-  position:absolute;
-
-  bottom:30px;
-
-  color:var(--gold);
-
-  font-size:21px;
-
-  animation:
-
-    bounce
-    2.3s
-    ease-in-out
-    infinite;
-
-}
-
-@keyframes bounce{
-
-  0%,
-  100%{
-
-    transform:
-      translateY(0);
-
-  }
-
-  50%{
-
-    transform:
-      translateY(10px);
-
-  }
-
-}
-
-
-/* =====================================================
-   TITULOS
-===================================================== */
-
-.section-title{
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-weight:500;
-
-  font-size:
-
-    clamp(
-      32px,
-      7vw,
-      44px
-    );
-
-  color:var(--gold-light);
-
-  margin-bottom:35px;
-
-}
-
-.section-title::after{
-
-  content:"✦";
-
-  display:block;
-
-  color:var(--gold);
-
-  font-family:Montserrat,sans-serif;
-
-  font-size:13px;
-
-  margin-top:13px;
-
-}
-
-
-/* =====================================================
-   COUNTDOWN
-===================================================== */
-
-.timer{
-
-  display:flex;
-
-  justify-content:center;
-
-  gap:12px;
-
-  flex-wrap:wrap;
-
-}
-
-.timer-box{
-
-  width:78px;
-
-  padding:
-
-    18px
-    5px
-    14px;
-
-  border:
-
-    1px
-    solid
-    rgba(211,175,109,.35);
-
-  border-radius:6px;
-
-  background:
-
-    linear-gradient(
-      145deg,
-      rgba(211,175,109,.10),
-      rgba(255,255,255,.015)
-    );
-
-  box-shadow:
-
-    0 12px 30px
-    rgba(0,0,0,.18);
-
-}
-
-.timer-number{
-
-  display:block;
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-size:36px;
-
-  font-weight:600;
-
-  color:var(--gold-light);
-
-}
-
-.timer-label{
-
-  display:block;
-
-  margin-top:5px;
-
-  font-size:9px;
-
-  letter-spacing:.18em;
-
-  text-transform:uppercase;
-
-  color:var(--silver);
-
-}
-
-
-/* =====================================================
-   DETALLES
-===================================================== */
-
-.detail-card{
-
-  margin:18px 0;
-
-  padding:28px 22px;
-
-  border:
-
-    1px
-    solid
-    rgba(211,175,109,.28);
-
-  border-radius:7px;
-
-  background:
-
-    linear-gradient(
-      145deg,
-      rgba(211,175,109,.07),
-      rgba(255,255,255,.01)
-    );
-
-  box-shadow:
-
-    0 12px 35px
-    rgba(0,0,0,.15);
-
-}
-
-.detail-card h3{
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:22px;
-
-  font-weight:500;
-
-  color:var(--gold-light);
-
-  margin-bottom:9px;
-
-}
-
-.detail-card p{
-
-  font-size:14px;
-
-  line-height:1.8;
-
-  color:var(--silver);
-
-}
-
-.btn-gold{
-
-  display:inline-block;
-
-  margin-top:18px;
-
-  padding:12px 28px;
-
-  border:
-
-    1px
-    solid
-    var(--gold);
-
-  border-radius:3px;
-
-  color:var(--gold-light);
-
-  text-decoration:none;
-
-  font-size:11px;
-
-  letter-spacing:.2em;
-
-  text-transform:uppercase;
-
-  transition:.3s ease;
-
-}
-
-.btn-gold:hover{
-
-  background:var(--gold);
-
-  color:var(--navy-deep);
-
-}
-
-
-/* =====================================================
-   VESTIMENTA
-===================================================== */
-
-.dress-intro{
-
-  max-width:510px;
-
-  margin:
-
-    0
-    auto
-    25px;
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:20px;
-
-  line-height:1.7;
-
-  color:var(--white);
-
-}
-
-.dress-badge{
-
-  display:inline-block;
-
-  padding:
-
-    17px
-    30px;
-
-  margin-bottom:22px;
-
-  border:
-
-    1px
-    solid
-    var(--gold);
-
-  background:
-
-    linear-gradient(
-      135deg,
-      rgba(211,175,109,.12),
-      rgba(242,223,174,.025)
-    );
-
-  box-shadow:
-
-    0 12px 35px
-    rgba(0,0,0,.2);
-
-}
-
-.dress-badge small{
-
-  display:block;
-
-  margin-bottom:6px;
-
-  color:var(--gold);
-
-  font-size:9px;
-
-  font-weight:500;
-
-  letter-spacing:.3em;
-
-}
-
-.dress-badge strong{
-
-  color:var(--gold-light);
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-size:29px;
-
-  font-weight:500;
-
-  letter-spacing:.08em;
-
-}
-
-.avoid-text{
-
-  max-width:480px;
-
-  margin:auto;
-
-  font-size:12px;
-
-  line-height:1.8;
-
-  color:var(--silver);
-
-}
-
-.avoid-text strong{
-
-  color:var(--gold-light);
-
-}
-
-.swatches{
-
-  display:flex;
-
-  justify-content:center;
-
-  gap:15px;
-
-  margin-top:20px;
-
-}
-
-.swatches span{
-
-  width:29px;
-
-  height:29px;
-
-  border-radius:50%;
-
   position:relative;
-
-  border:
-
-    1px
-    solid
-    rgba(255,255,255,.4);
-
 }
-
-.swatches span::after{
-
-  content:"×";
-
-  position:absolute;
-
-  inset:0;
-
-  display:flex;
-
-  justify-content:center;
-
-  align-items:center;
-
-  color:#fff;
-
-  font-size:15px;
-
-  text-shadow:
-    0 0 4px #000;
-
+.crown{
+  width:125px;height:auto;margin-bottom:22px;
+  filter:drop-shadow(0 0 15px rgba(211,175,109,.15));
 }
-
-.sw-blue{
-
-  background:#1c3fae;
-
+.crown path{
+  fill:none;stroke:var(--gold);stroke-width:1.1;
+  stroke-dasharray:400;stroke-dashoffset:400;
+  animation:drawCrown 2.3s ease forwards;
 }
-
-.sw-gold{
-
-  background:#c8a24a;
-
+.crown circle{fill:var(--gold);opacity:0;animation:showDot .6s ease forwards 2s}
+@keyframes drawCrown{to{stroke-dashoffset:0}}
+@keyframes showDot{to{opacity:1}}
+.eyebrow{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold-light);font-weight:500}
+.name{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
+  font-size:clamp(70px,18vw,135px);line-height:.9;margin:15px 0 10px;
+  background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 55%,var(--gold-dark) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 50px rgba(211,175,109,.22);
+  animation:nameGlow 3.8s ease-in-out infinite, nameFloat 5s ease-in-out infinite;
+  transform-origin:center;
 }
-
-
-/* =====================================================
-   RSVP
-===================================================== */
-
-.rsvp-deadline{
-
-  margin-bottom:25px;
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:17px;
-
-  color:var(--gold-light);
-
+@keyframes nameGlow{
+  0%,100%{filter:brightness(1);text-shadow:0 0 50px rgba(211,175,109,.22)}
+  50%{filter:brightness(1.15);text-shadow:0 0 75px rgba(242,223,174,.38)}
 }
+@keyframes nameFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.divider{color:var(--gold);font-size:13px;letter-spacing:.7em;margin:18px 0}
+.date-line{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.08em;color:var(--white)}
+.quince-sub{max-width:430px;margin:8px auto 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;line-height:1.6;color:var(--silver)}
+.scroll-cue{position:absolute;bottom:30px;color:var(--gold);font-size:21px;animation:bounce 2.3s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 
-.rsvp-intro{
-
-  max-width:500px;
-
-  margin:
-
-    -10px
-    auto
-    28px;
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:18px;
-
-  line-height:1.6;
-
-  color:var(--silver);
-
+/* TITULOS */
+.section-title{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
+  font-size:clamp(32px,7vw,44px);color:var(--gold-light);margin-bottom:35px;
 }
+.section-title::after{content:"✦";display:block;color:var(--gold);font-family:Montserrat,sans-serif;font-size:13px;margin-top:13px}
 
-form{
-
-  display:flex;
-
-  flex-direction:column;
-
-  gap:16px;
-
-  text-align:left;
-
+/* COUNTDOWN */
+.timer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.timer-box{
+  width:78px;padding:18px 5px 14px;border:1px solid rgba(211,175,109,.35);border-radius:6px;
+  background:linear-gradient(145deg,rgba(211,175,109,.10),rgba(255,255,255,.015));
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
 }
+.timer-number{display:block;font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--gold-light)}
+.timer-label{display:block;margin-top:5px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
 
-.field-label{
-
-  display:block;
-
-  margin-bottom:6px;
-
-  color:var(--gold-light);
-
-  font-size:10px;
-
-  letter-spacing:.16em;
-
-  text-transform:uppercase;
-
+/* DETALLES */
+.detail-card{
+  margin:18px 0;padding:28px 22px;border:1px solid rgba(211,175,109,.28);border-radius:7px;
+  background:linear-gradient(145deg,rgba(211,175,109,.07),rgba(255,255,255,.01));
+  box-shadow:0 12px 35px rgba(0,0,0,.15);
 }
-
-input[type=text],
-input[type=number],
-textarea,
-select{
-
-  width:100%;
-
-  padding:13px 14px;
-
-  border:
-
-    1px
-    solid
-    rgba(211,175,109,.38);
-
-  border-radius:4px;
-
-  outline:none;
-
-  background:
-
-    rgba(246,247,251,.045);
-
-  color:var(--white);
-
-  font-family:'Montserrat',sans-serif;
-
-  font-size:14px;
-
-  transition:.25s ease;
-
+.detail-card h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;font-weight:500;color:var(--gold-light);margin-bottom:9px}
+.detail-card p{font-size:14px;line-height:1.8;color:var(--silver)}
+.btn-gold{
+  display:inline-block;margin-top:18px;padding:12px 28px;border:1px solid var(--gold);border-radius:3px;
+  color:var(--gold-light);text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:.3s ease
 }
+.btn-gold:hover{background:var(--gold);color:var(--navy-deep)}
 
-select{
-
-  appearance:auto;
-
+/* VESTIMENTA */
+.dress-intro{max-width:510px;margin:0 auto 25px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.7;color:var(--white)}
+.dress-badge{
+  display:inline-block;padding:17px 30px;margin-bottom:22px;border:1px solid var(--gold);
+  background:linear-gradient(135deg,rgba(211,175,109,.12),rgba(242,223,174,.025));box-shadow:0 12px 35px rgba(0,0,0,.2)
 }
+.dress-badge small{display:block;margin-bottom:6px;color:var(--gold);font-size:9px;font-weight:500;letter-spacing:.3em}
+.dress-badge strong{color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-size:29px;font-weight:500;letter-spacing:.08em}
+.avoid-text{max-width:480px;margin:auto;font-size:12px;line-height:1.8;color:var(--silver)}
+.avoid-text strong{color:var(--gold-light)}
+.swatches{display:flex;justify-content:center;gap:15px;margin-top:20px}
+.swatches span{width:29px;height:29px;border-radius:50%;position:relative;border:1px solid rgba(255,255,255,.4)}
+.swatches span::after{content:"×";position:absolute;inset:0;display:flex;justify-content:center;align-items:center;color:#fff;font-size:15px;text-shadow:0 0 4px #000}
+.sw-blue{background:#1c3fae}.sw-gold{background:#c8a24a}
 
-select option{
-
-  background:var(--navy);
-
-  color:var(--white);
-
+/* RSVP */
+.rsvp-deadline{margin-bottom:25px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--gold-light)}
+form{display:flex;flex-direction:column;gap:16px;text-align:left}
+.field-label{display:block;margin-bottom:6px;color:var(--gold-light);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.field-help{font-size:10px;line-height:1.6;color:var(--silver);opacity:.75;margin-top:5px}
+input[type=text],input[type=number],textarea{
+  width:100%;padding:13px 14px;border:1px solid rgba(211,175,109,.38);border-radius:4px;outline:none;
+  background:rgba(246,247,251,.045);color:var(--white);font-family:'Montserrat',sans-serif;font-size:14px;transition:.25s ease
 }
-
-input:focus,
-textarea:focus,
-select:focus{
-
-  border-color:var(--gold);
-
-  background:
-
-    rgba(246,247,251,.07);
-
+input:focus,textarea:focus{border-color:var(--gold);background:rgba(246,247,251,.07)}
+.radio-row{display:flex;gap:20px;flex-wrap:wrap}
+.radio-row label{display:flex;align-items:center;gap:7px;color:var(--white);font-size:13px}
+.radio-row input{width:auto}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.menu-item{
+  padding:13px;border:1px solid rgba(211,175,109,.25);border-radius:5px;
+  background:rgba(211,175,109,.035)
 }
-
-.radio-row{
-
-  display:flex;
-
-  gap:20px;
-
-  flex-wrap:wrap;
-
+.menu-item .field-label{margin-bottom:7px}
+.menu-total{
+  margin-top:9px;padding:11px 12px;border-radius:4px;text-align:center;
+  background:rgba(211,175,109,.06);font-size:11px;color:var(--silver)
 }
-
-.radio-row label{
-
-  display:flex;
-
-  align-items:center;
-
-  gap:7px;
-
-  color:var(--white);
-
-  font-size:13px;
-
-}
-
-.radio-row input{
-
-  width:auto;
-
-}
-
-
-/* =====================================================
-   CAJA INFORMACION MENORES
-===================================================== */
-
-.info-box{
-
-  padding:
-
-    15px
-    17px;
-
-  border:
-
-    1px
-    solid
-    rgba(211,175,109,.22);
-
-  border-radius:5px;
-
-  background:
-
-    rgba(211,175,109,.045);
-
-  font-size:11.5px;
-
-  line-height:1.7;
-
-  color:var(--silver);
-
-}
-
-.info-box strong{
-
-  color:var(--gold-light);
-
-}
-
-
-/* =====================================================
-   MENU
-===================================================== */
-
-.menu-box{
-
-  padding:
-
-    19px
-    18px;
-
-  border:
-
-    1px
-    solid
-    rgba(211,175,109,.28);
-
-  border-radius:6px;
-
-  background:
-
-    linear-gradient(
-      145deg,
-      rgba(211,175,109,.06),
-      rgba(255,255,255,.01)
-    );
-
-}
-
-.menu-title{
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:21px;
-
-  color:var(--gold-light);
-
-  margin-bottom:5px;
-
-}
-
-.menu-description{
-
-  font-size:11px;
-
-  line-height:1.6;
-
-  color:var(--silver);
-
-  margin-bottom:15px;
-
-}
-
-.menu-options{
-
-  display:flex;
-
-  flex-direction:column;
-
-  gap:11px;
-
-}
-
-.menu-option{
-
-  display:flex;
-
-  align-items:center;
-
-  gap:10px;
-
-  padding:
-
-    10px
-    11px;
-
-  border:
-
-    1px
-    solid
-    rgba(255,255,255,.08);
-
-  border-radius:4px;
-
-  background:
-
-    rgba(255,255,255,.025);
-
-  color:var(--white);
-
-  font-size:13px;
-
-  cursor:pointer;
-
-  transition:.25s ease;
-
-}
-
-.menu-option:hover{
-
-  border-color:
-
-    rgba(211,175,109,.45);
-
-  background:
-
-    rgba(211,175,109,.06);
-
-}
-
-.menu-option input{
-
-  width:auto;
-
-  accent-color:var(--gold);
-
-}
-
-
-/* =====================================================
-   BOTON RSVP
-===================================================== */
-
+.menu-total strong{color:var(--gold-light)}
+.menu-total.invalid{border:1px solid rgba(231,162,162,.55);color:var(--danger)}
+.menu-total.valid{border:1px solid rgba(155,216,176,.35);color:var(--success)}
 .submit-btn{
-
-  margin-top:5px;
-
-  padding:14px;
-
-  border:0;
-
-  border-radius:4px;
-
-  background:
-
-    linear-gradient(
-      120deg,
-      var(--gold),
-      var(--gold-light)
-    );
-
-  color:var(--navy-deep);
-
-  font-size:11px;
-
-  font-weight:600;
-
-  letter-spacing:.2em;
-
-  text-transform:uppercase;
-
-  cursor:pointer;
-
-  transition:.3s ease;
-
+  margin-top:5px;padding:14px;border:0;border-radius:4px;background:linear-gradient(120deg,var(--gold),var(--gold-light));
+  color:var(--navy-deep);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer
 }
+.submit-btn:disabled{opacity:.55;cursor:wait}
+.rsvp-note,.photo-note{text-align:center;color:var(--silver);font-size:11.5px;line-height:1.7;opacity:.75}
+.thanks{display:none;margin-top:12px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold-light)}
+.status-message{display:none;padding:12px;border-radius:5px;text-align:center;font-size:12px;line-height:1.6}
+.status-message.success{display:block;border:1px solid rgba(155,216,176,.4);background:rgba(155,216,176,.06);color:var(--success)}
+.status-message.error{display:block;border:1px solid rgba(231,162,162,.45);background:rgba(231,162,162,.06);color:var(--danger)}
 
-.submit-btn:hover{
-
-  transform:
-    translateY(-1px);
-
-  box-shadow:
-
-    0 8px 20px
-    rgba(211,175,109,.18);
-
-}
-
-.rsvp-note,
-.photo-note{
-
-  text-align:center;
-
-  color:var(--silver);
-
-  font-size:11.5px;
-
-  line-height:1.7;
-
-  opacity:.75;
-
-}
-
-.thanks{
-
-  display:none;
-
-  margin-top:12px;
-
-  text-align:center;
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:20px;
-
-  color:var(--gold-light);
-
-}
-
-
-/* =====================================================
-   FOTOS
-===================================================== */
-
-.photo-upload-box{
-
-  padding:29px 20px;
-
-  border:
-
-    1px
-    dashed
-    rgba(211,175,109,.55);
-
-  border-radius:7px;
-
-  background:
-
-    rgba(211,175,109,.035);
-
-}
-
-.photo-upload-box p{
-
-  font-size:13px;
-
-  line-height:1.6;
-
-}
-
+/* FOTOS */
+.photo-upload-box{padding:29px 20px;border:1px dashed rgba(211,175,109,.55);border-radius:7px;background:rgba(211,175,109,.035)}
+.photo-upload-box p{font-size:13px;line-height:1.6}
 .file-label{
-
-  display:inline-block;
-
-  margin-top:15px;
-
-  padding:12px 26px;
-
-  border:
-
-    1px
-    solid
-    var(--gold);
-
-  border-radius:3px;
-
-  color:var(--gold-light);
-
-  font-size:11px;
-
-  letter-spacing:.16em;
-
-  text-transform:uppercase;
-
-  cursor:pointer;
-
+  display:inline-block;margin-top:15px;padding:12px 26px;border:1px solid var(--gold);border-radius:3px;
+  color:var(--gold-light);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer
 }
-
-#photoInput{
-
-  display:none;
-
+#photoInput{display:none}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:17px}
+.preview-item{position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;border:1px solid rgba(211,175,109,.3);background:#050a1f}
+.preview-item img{width:100%;height:100%;object-fit:cover;display:block}
+.remove-photo{
+  position:absolute;top:5px;right:5px;width:27px;height:27px;padding:0;border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;background:rgba(5,10,31,.88);color:var(--gold-light);font-size:20px;line-height:24px;cursor:pointer;z-index:2
 }
+.photo-count{margin-top:12px;font-size:11px;color:var(--silver)}
+.upload-progress{display:none;margin-top:14px}
+.progress-track{height:5px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));transition:width .2s ease}
+.progress-text{margin-top:7px;text-align:center;font-size:10px;color:var(--silver)}
 
-.preview-grid{
-
-  display:grid;
-
-  grid-template-columns:
-
-    repeat(
-      auto-fill,
-      minmax(82px,1fr)
-    );
-
-  gap:8px;
-
-  margin-top:17px;
-
-}
-
-.preview-grid img{
-
-  width:100%;
-
-  aspect-ratio:1;
-
-  object-fit:cover;
-
-  border-radius:4px;
-
-  border:
-
-    1px
-    solid
-    rgba(211,175,109,.3);
-
-}
-
-
-/* =====================================================
-   REPRODUCTOR
-===================================================== */
-
+/* MÚSICA: SOLO BOTÓN, SIN CUADRADO */
+.music-player{display:none!important}
 #musicToggle{
-
-  position:fixed;
-
-  right:20px;
-
-  bottom:20px;
-
-  z-index:20;
-
-  width:52px;
-
-  height:52px;
-
-  display:flex;
-
-  align-items:center;
-
-  justify-content:center;
-
-  border:
-
-    1px
-    solid
-    var(--gold);
-
-  border-radius:50%;
-
-  background:
-
-    rgba(10,20,64,.92);
-
-  color:var(--gold-light);
-
-  font-size:19px;
-
-  cursor:pointer;
-
-  backdrop-filter:blur(8px);
-
-  box-shadow:
-
-    0 8px 25px
-    rgba(0,0,0,.3);
-
-  transition:.3s ease;
-
+  position:fixed;right:20px;bottom:20px;z-index:20;width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--gold);border-radius:50%;background:rgba(10,20,64,.92);color:var(--gold-light);font-size:19px;cursor:pointer;
+  backdrop-filter:blur(8px);box-shadow:0 8px 25px rgba(0,0,0,.3);transition:.3s ease
 }
-
-#musicToggle:hover{
-
-  transform:
-    scale(1.05);
-
-}
-
-#musicToggle.playing{
-
-  animation:
-
-    musicPulse
-    1.8s
-    ease-in-out
-    infinite;
-
-}
-
+#musicToggle:hover{transform:scale(1.05)}
+#musicToggle.playing{animation:musicPulse 1.8s ease-in-out infinite}
 @keyframes musicPulse{
-
-  0%,
-  100%{
-
-    box-shadow:
-
-      0 0 0 0
-      rgba(211,175,109,.35);
-
-  }
-
-  50%{
-
-    box-shadow:
-
-      0 0 0 9px
-      rgba(211,175,109,0);
-
-  }
-
+  0%,100%{box-shadow:0 0 0 0 rgba(211,175,109,.35)}
+  50%{box-shadow:0 0 0 9px rgba(211,175,109,0)}
 }
 
-
-/* =====================================================
-   TARJETA MUSICA
-===================================================== */
-
-.music-player{
-
-  position:fixed;
-
-  right:20px;
-
-  bottom:84px;
-
-  z-index:19;
-
-  width:260px;
-
-  padding:19px;
-
-  border:
-
-    1px
-    solid
-    rgba(211,175,109,.6);
-
-  border-radius:10px;
-
-  background:
-
-    linear-gradient(
-      145deg,
-      rgba(24,37,99,.97),
-      rgba(5,10,31,.98)
-    );
-
-  box-shadow:
-
-    0 15px 40px
-    rgba(0,0,0,.45);
-
-  backdrop-filter:blur(12px);
-
-  opacity:0;
-
-  transform:
-
-    translateY(12px)
-    scale(.96);
-
-  pointer-events:none;
-
-  transition:
-
-    opacity .3s ease,
-    transform .3s ease;
-
-}
-
-.music-player.open{
-
-  opacity:1;
-
-  transform:
-
-    translateY(0)
-    scale(1);
-
-  pointer-events:auto;
-
-}
-
-.music-title{
-
-  display:block;
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:20px;
-
-  color:var(--gold-light);
-
-  margin-bottom:3px;
-
-}
-
-.music-artist{
-
-  display:block;
-
-  font-size:10px;
-
-  letter-spacing:.16em;
-
-  text-transform:uppercase;
-
-  color:var(--silver);
-
-  margin-bottom:15px;
-
-}
-
-.music-status{
-
-  font-size:11px;
-
-  color:var(--gold-light);
-
-  margin-bottom:10px;
-
-}
-
-.music-progress{
-
-  width:100%;
-
-  height:4px;
-
-  appearance:none;
-
-  border-radius:10px;
-
-  background:
-
-    rgba(255,255,255,.15);
-
-  cursor:pointer;
-
-}
-
-.music-progress::-webkit-slider-thumb{
-
-  appearance:none;
-
-  width:12px;
-
-  height:12px;
-
-  border-radius:50%;
-
-  background:var(--gold);
-
-  cursor:pointer;
-
-}
-
-.music-progress::-moz-range-thumb{
-
-  width:12px;
-
-  height:12px;
-
-  border:0;
-
-  border-radius:50%;
-
-  background:var(--gold);
-
-  cursor:pointer;
-
-}
-
-.music-controls{
-
-  display:flex;
-
-  justify-content:space-between;
-
-  align-items:center;
-
-  margin-top:13px;
-
-}
-
-.music-time{
-
-  font-size:10px;
-
-  color:var(--silver);
-
-}
-
-.music-volume{
-
-  width:70px;
-
-  height:3px;
-
-  accent-color:var(--gold);
-
-}
-
-
-/* =====================================================
-   FOOTER
-===================================================== */
-
-footer{
-
-  padding:
-
-    70px
-    24px
-    90px;
-
-  text-align:center;
-
-  font-family:'Cormorant Garamond',serif;
-
-  font-style:italic;
-
-  font-size:19px;
-
-  color:var(--silver);
-
-}
-
-footer .signature{
-
-  display:block;
-
-  margin-top:10px;
-
-  color:var(--gold-light);
-
-  font-size:30px;
-
-}
-
-
-/* =====================================================
-   RESPONSIVE
-===================================================== */
-
+/* FOOTER */
+footer{padding:70px 24px 90px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--silver)}
+footer .signature{display:block;margin-top:10px;color:var(--gold-light);font-size:30px}
+
+/* RESPONSIVE */
 @media(max-width:430px){
-
-  section{
-
-    padding:
-
-      78px
-      18px;
-
-  }
-
-  .date-line{
-
-    font-size:18px;
-
-  }
-
-  .quince-sub{
-
-    font-size:17px;
-
-  }
-
-  .radio-row{
-
-    flex-direction:column;
-
-    gap:10px;
-
-  }
-
-  .dress-badge strong{
-
-    font-size:25px;
-
-  }
-
-  .music-player{
-
-    right:15px;
-
-    bottom:82px;
-
-    width:
-
-      calc(
-        100% - 30px
-      );
-
-  }
-
+  section{padding:78px 18px}
+  .date-line{font-size:18px}
+  .quince-sub{font-size:17px}
+  .radio-row{flex-direction:column;gap:10px}
+  .dress-badge strong{font-size:25px}
+  .menu-grid{grid-template-columns:1fr}
 }
-
-
-/* =====================================================
-   REDUCIR ANIMACIONES
-===================================================== */
-
 @media(prefers-reduced-motion:reduce){
-
-  *,
-  *::before,
-  *::after{
-
-    animation:none!important;
-
-    scroll-behavior:auto!important;
-
-  }
-
+  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
 }
-
 </style>
-
 </head>
-
 
 <body>
 
-
 <canvas id="stars"></canvas>
-
 
 <div class="wrap">
 
-
-<!-- =====================================================
-     HERO
-===================================================== -->
-
+<!-- HERO -->
 <section class="hero">
 
-
-  <svg
-    class="crown"
-    viewBox="0 0 200 90"
-  >
-
-    <path
-      d="
-        M20,80
-        L20,45
-        L50,65
-        L100,20
-        L150,65
-        L180,45
-        L180,80
-        Z
-      "
-    />
-
-    <circle
-      cx="100"
-      cy="20"
-      r="4"
-    />
-
-    <circle
-      cx="20"
-      cy="45"
-      r="3"
-    />
-
-    <circle
-      cx="180"
-      cy="45"
-      r="3"
-    />
-
+  <svg class="crown" viewBox="0 0 200 90">
+    <path d="M20,80 L20,45 L50,65 L100,20 L150,65 L180,45 L180,80 Z"/>
+    <circle cx="100" cy="20" r="4"/>
+    <circle cx="20" cy="45" r="3"/>
+    <circle cx="180" cy="45" r="3"/>
   </svg>
 
+  <p class="eyebrow">Mis Quince Años</p>
 
-  <p class="eyebrow">
+  <h1 class="name">Aluhe</h1>
 
-    Mis Quince Años
+  <p class="divider">✦ ✦ ✦</p>
 
-  </p>
-
-
-  <h1 class="name">
-
-    Aluhe
-
-  </h1>
-
-
-  <p class="divider">
-
-    ✦ ✦ ✦
-
-  </p>
-
-
-  <p class="date-line">
-
-    10 de octubre de 2026 · 21:00 hs
-
-  </p>
-
+  <p class="date-line">10 de octubre de 2026 · 21:00 hs</p>
 
   <p class="quince-sub">
-
     Bajo un cielo de estrellas,
     te invito a celebrar conmigo
-
   </p>
 
-
-  <div class="scroll-cue">
-
-    ↓
-
-  </div>
-
+  <div class="scroll-cue">↓</div>
 
 </section>
 
-
-<!-- =====================================================
-     COUNTDOWN
-===================================================== -->
-
+<!-- COUNTDOWN -->
 <section>
-
-
-  <h2 class="section-title">
-
-    Faltan
-
-  </h2>
-
+  <h2 class="section-title">Faltan</h2>
 
   <div class="timer">
-
-
     <div class="timer-box">
-
-      <span
-        class="timer-number"
-        id="d"
-      >
-
-        00
-
-      </span>
-
-      <span class="timer-label">
-
-        Días
-
-      </span>
-
+      <span class="timer-number" id="d">00</span>
+      <span class="timer-label">Días</span>
     </div>
-
-
     <div class="timer-box">
-
-      <span
-        class="timer-number"
-        id="h"
-      >
-
-        00
-
-      </span>
-
-      <span class="timer-label">
-
-        Horas
-
-      </span>
-
+      <span class="timer-number" id="h">00</span>
+      <span class="timer-label">Horas</span>
     </div>
-
-
     <div class="timer-box">
-
-      <span
-        class="timer-number"
-        id="m"
-      >
-
-        00
-
-      </span>
-
-      <span class="timer-label">
-
-        Min
-
-      </span>
-
+      <span class="timer-number" id="m">00</span>
+      <span class="timer-label">Min</span>
     </div>
-
-
     <div class="timer-box">
-
-      <span
-        class="timer-number"
-        id="s"
-      >
-
-        00
-
-      </span>
-
-      <span class="timer-label">
-
-        Seg
-
-      </span>
-
+      <span class="timer-number" id="s">00</span>
+      <span class="timer-label">Seg</span>
     </div>
-
-
   </div>
-
-
 </section>
 
-
-<!-- =====================================================
-     DETALLES
-===================================================== -->
-
+<!-- DETALLES -->
 <section>
-
-
-  <h2 class="section-title">
-
-    Detalles del evento
-
-  </h2>
-
+  <h2 class="section-title">Detalles del evento</h2>
 
   <div class="detail-card">
-
-
-    <h3>
-
-      Fecha y hora
-
-    </h3>
-
-
+    <h3>Fecha y hora</h3>
     <p>
-
       Sábado 10 de octubre de 2026<br>
-
       21:00 hs
-
     </p>
-
-
   </div>
-
 
   <div class="detail-card">
-
-
-    <h3>
-
-      Lugar
-
-    </h3>
-
-
+    <h3>Lugar</h3>
     <p>
-
       La Loma Eventos<br>
-
       Ramón Santamarina 1543<br>
-
       Monte Grande, Buenos Aires
-
     </p>
 
-
-    <a
-      class="btn-gold"
-      href="https://maps.app.goo.gl/C6o2sttZbv7DCp2Q6"
-      target="_blank"
-      rel="noopener"
-    >
-
+    <a class="btn-gold"
+       href="https://maps.app.goo.gl/C6o2sttZbv7DCp2Q6"
+       target="_blank"
+       rel="noopener">
       Ver ubicación
-
     </a>
-
-
   </div>
-
-
 </section>
 
-
-<!-- =====================================================
-     VESTIMENTA
-===================================================== -->
-
+<!-- VESTIMENTA -->
 <section>
-
-
-  <h2 class="section-title">
-
-    Código de vestimenta
-
-  </h2>
-
+  <h2 class="section-title">Código de vestimenta</h2>
 
   <p class="dress-intro">
-
     Queremos compartir una noche especial
     y elegante con todos ustedes.
-
   </p>
-
 
   <div class="dress-badge">
-
-
-    <small>
-
-      VESTIMENTA
-
-    </small>
-
-
-    <strong>
-
-      ELEGANTE SPORT
-
-    </strong>
-
-
+    <small>VESTIMENTA</small>
+    <strong>ELEGANTE SPORT</strong>
   </div>
-
 
   <p class="avoid-text">
-
     Les pedimos evitar el
-
     <strong>azul</strong>
-
     y el
-
     <strong>dorado</strong>,
-
     ya que serán los tonos reservados
     para Aluhe durante la celebración.
-
   </p>
-
 
   <div class="swatches">
-
     <span class="sw-blue"></span>
-
     <span class="sw-gold"></span>
-
   </div>
-
-
 </section>
 
-
-<!-- =====================================================
-     RSVP
-===================================================== -->
-
+<!-- RSVP -->
 <section>
-
-
-  <h2 class="section-title">
-
-    Confirmar asistencia
-
-  </h2>
-
+  <h2 class="section-title">Confirmar asistencia</h2>
 
   <p class="rsvp-deadline">
-
     Por favor confirmar antes del 05/09/2026
-
   </p>
-
-
-  <p class="rsvp-intro">
-
-    Para ayudarnos a organizar cada detalle,
-    necesitamos conocer la cantidad de invitados
-    y las necesidades de menú.
-
-  </p>
-
 
   <form id="rsvpForm">
 
-
-    <!-- NOMBRE -->
-
     <div>
-
-
-      <label
-        class="field-label"
-        for="fname"
-      >
-
+      <label class="field-label" for="fname">
         Nombre y apellido
-
       </label>
-
-
-      <input
-        type="text"
-        id="fname"
-        autocomplete="name"
-        required
-      >
-
-
+      <input type="text" id="fname" autocomplete="name" required>
     </div>
 
-
-    <!-- CANTIDAD TOTAL -->
-
     <div>
-
-
-      <label
-        class="field-label"
-        for="fguests"
-      >
-
-        Cantidad total de personas
-
+      <label class="field-label" for="fguests">
+        Cantidad de personas
       </label>
-
-
-      <input
-        type="number"
-        id="fguests"
-        min="1"
-        value="1"
-        required
-      >
-
-
+      <input type="number" id="fguests" min="1" value="1" required>
+      <p class="field-help">
+        Indicá la cantidad total de personas de tu grupo familiar que asistirán.
+      </p>
     </div>
 
-
-    <!-- MENORES -->
-
     <div>
-
-
-      <label
-        class="field-label"
-        for="fchildren"
-      >
-
+      <label class="field-label" for="fchildren">
         Menores de 10 años
-
       </label>
-
-
-      <input
-        type="number"
-        id="fchildren"
-        min="0"
-        value="0"
-        required
-      >
-
-
-      <div class="info-box">
-
-        <strong>
-
-          Importante:
-
-        </strong>
-
-        Indicar cuántos menores de 10 años
-        asistirán dentro de la cantidad total
-        de personas.
-
-      </div>
-
-
+      <input type="number" id="fchildren" min="0" value="0" required>
+      <p class="field-help">
+        Si hay menores de 10 años en tu familia, indicá cuántos. Si no, colocá 0.
+      </p>
     </div>
 
-
-    <!-- ASISTENCIA -->
-
     <div>
-
-
       <label class="field-label">
-
         ¿Asistirás?
-
       </label>
-
 
       <div class="radio-row">
-
-
         <label>
-
-          <input
-            type="radio"
-            name="attend"
-            value="Sí, asistiré"
-            checked
-          >
-
+          <input type="radio" name="attend" value="Sí, asistiré" checked>
           Sí, asistiré
-
         </label>
-
 
         <label>
-
-          <input
-            type="radio"
-            name="attend"
-            value="No podré asistir"
-          >
-
+          <input type="radio" name="attend" value="No podré asistir">
           No podré asistir
-
         </label>
-
-
       </div>
-
-
     </div>
 
+    <div id="menuSection">
 
-    <!-- MENU -->
-
-    <div class="menu-box">
-
-
-      <div class="menu-title">
-
-        Preferencia de menú
-
-      </div>
-
-
-      <p class="menu-description">
-
-        Seleccioná la opción que corresponda
-        para los invitados.
-
-      </p>
-
-
-      <div class="menu-options">
-
-
-        <label class="menu-option">
-
-
-          <input
-            type="radio"
-            name="menu"
-            value="Menú normal"
-            checked
-          >
-
-
-          <span>
-
-            🍽️ Menú normal
-
-          </span>
-
-
-        </label>
-
-
-        <label class="menu-option">
-
-
-          <input
-            type="radio"
-            name="menu"
-            value="Menú para celíacos"
-          >
-
-
-          <span>
-
-            🌾 Menú para celíacos
-
-          </span>
-
-
-        </label>
-
-
-        <label class="menu-option">
-
-
-          <input
-            type="radio"
-            name="menu"
-            value="Menú sin sal"
-          >
-
-
-          <span>
-
-            🧂 Menú sin sal
-
-          </span>
-
-
-        </label>
-
-
-        <label class="menu-option">
-
-
-          <input
-            type="radio"
-            name="menu"
-            value="Menú vegetariano"
-          >
-
-
-          <span>
-
-            🥗 Menú vegetariano
-
-          </span>
-
-
-        </label>
-
-
-      </div>
-
-
-    </div>
-
-
-    <!-- MENSAJE -->
-
-    <div>
-
-
-      <label
-        class="field-label"
-        for="fmsg"
-      >
-
-        Mensaje para Aluhe (opcional)
-
+      <label class="field-label">
+        Elección de menú
       </label>
 
+      <p class="field-help" style="margin-bottom:10px;">
+        Indicá cuántas personas de tu grupo necesitan cada tipo de menú.
+        La suma debe coincidir con la cantidad total de personas.
+      </p>
 
-      <textarea
-        id="fmsg"
-        rows="3"
-      ></textarea>
+      <div class="menu-grid">
 
+        <div class="menu-item">
+          <label class="field-label" for="menuNormal">
+            Menú normal
+          </label>
+          <input type="number" id="menuNormal" min="0" value="1">
+        </div>
+
+        <div class="menu-item">
+          <label class="field-label" for="menuCeliaco">
+            Menú para celíacos
+          </label>
+          <input type="number" id="menuCeliaco" min="0" value="0">
+        </div>
+
+        <div class="menu-item">
+          <label class="field-label" for="menuSinSal">
+            Menú sin sal
+          </label>
+          <input type="number" id="menuSinSal" min="0" value="0">
+        </div>
+
+        <div class="menu-item">
+          <label class="field-label" for="menuVegetariano">
+            Menú vegetariano
+          </label>
+          <input type="number" id="menuVegetariano" min="0" value="0">
+        </div>
+
+      </div>
+
+      <div class="menu-total" id="menuTotal">
+        Menús seleccionados: <strong id="menuTotalNumber">1</strong>
+        / <strong id="guestTotalNumber">1</strong>
+      </div>
 
     </div>
 
+    <div>
+      <label class="field-label" for="fmsg">
+        Mensaje para Aluhe (opcional)
+      </label>
+      <textarea id="fmsg" rows="3"></textarea>
+    </div>
 
-    <!-- BOTON -->
-
-    <button
-      type="submit"
-      class="submit-btn"
-    >
-
+    <button type="submit" class="submit-btn" id="rsvpSubmit">
       Confirmar asistencia
-
     </button>
 
-
     <p class="rsvp-note">
-
-      Al confirmar se abrirá tu correo
-      para enviar la respuesta a:
-
-      <br>
-
-      <strong>
-
-        aluhetaibo2@gmail.com
-
-      </strong>
-
+      Tu confirmación se guardará directamente en la lista de invitados.
+      No se abrirá el correo ni WhatsApp.
     </p>
 
+    <div class="status-message" id="rsvpStatus"></div>
 
-    <p
-      class="thanks"
-      id="thanksMsg"
-    >
-
-      ¡Gracias por confirmar!
-
+    <p class="thanks" id="thanksMsg">
+      ¡Gracias por confirmar!<br>
       Te esperamos ✦
-
     </p>
-
 
   </form>
-
-
 </section>
 
-
-<!-- =====================================================
-     FOTOS
-===================================================== -->
-
+<!-- FOTOS -->
 <section>
+  <h2 class="section-title">Compartí tus fotos con Aluhe</h2>
 
-
-  <h2 class="section-title">
-
-    Compartí tus fotos con Aluhe
-
-  </h2>
-
-
-  <p
-    class="quince-sub"
-    style="margin-bottom:22px;"
-  >
-
+  <p class="quince-sub" style="margin-bottom:22px;">
     Subí esas fotos junto a ella
     para armar un video sorpresa
-    el día del evento
-
+    el día del evento.
   </p>
-
 
   <div class="photo-upload-box">
 
-
     <p>
-
-      Elegí una o varias fotos
-      desde tu celular o computadora.
-
+      Elegí una o varias fotos desde tu celular o computadora.
+      Podrás eliminar cualquiera antes de enviarlas.
     </p>
 
-
-    <label
-      for="photoInput"
-      class="file-label"
-    >
-
+    <label for="photoInput" class="file-label">
       Elegir fotos
-
     </label>
 
+    <input type="file"
+           id="photoInput"
+           accept="image/*"
+           multiple>
 
-    <input
-      type="file"
-      id="photoInput"
-      accept="image/*"
-      multiple
-    >
+    <div class="preview-grid" id="previewGrid"></div>
 
-
-    <div
-      class="preview-grid"
-      id="previewGrid"
-    ></div>
-
-
-    <button
-      type="button"
-      class="submit-btn"
-      id="photoSubmit"
-      style="
-        width:100%;
-        margin-top:18px;
-      "
-    >
-
-      Enviar fotos
-
-    </button>
-
-
-    <p
-      class="thanks"
-      id="photoThanks"
-    >
-
-      ¡Gracias por compartir
-      tus fotos! ✦
-
+    <p class="photo-count" id="photoCount">
+      No hay fotos seleccionadas.
     </p>
 
+    <div class="upload-progress" id="uploadProgress">
+      <div class="progress-track">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="progress-text" id="progressText">
+        Preparando fotos...
+      </div>
+    </div>
+
+    <button type="button"
+            class="submit-btn"
+            id="photoSubmit"
+            style="width:100%;margin-top:18px;">
+      Enviar fotos
+    </button>
+
+    <div class="status-message" id="photoStatus"></div>
+
+    <p class="thanks" id="photoThanks">
+      ¡Gracias por compartir tus fotos! ✦
+    </p>
 
   </div>
 
-
-  <p
-    class="photo-note"
-    style="margin-top:16px;"
-  >
-
-    Las fotos seleccionadas se preparan
-    en tu dispositivo.
-
-    Para enviarlas a Aluhe podés compartirlas
-    por WhatsApp al 11-2394-4594.
-
+  <p class="photo-note" style="margin-top:16px;">
+    Las fotos se guardarán directamente en el espacio privado
+    de Aluhe. No se abrirá WhatsApp ni el correo.
   </p>
-
-
 </section>
 
-
-<!-- =====================================================
-     FOOTER
-===================================================== -->
-
+<!-- FOOTER -->
 <footer>
-
-
   Con todo mi cariño,
   los espero para festejar juntos
   esta noche inolvidable.
 
-
-  <span class="signature">
-
-    Aluhe
-
-  </span>
-
-
+  <span class="signature">Aluhe</span>
 </footer>
 
-
 </div>
 
+<!-- REPRODUCTOR OCULTO -->
+<div class="music-player" id="musicPlayer"></div>
 
-<!-- =====================================================
-     REPRODUCTOR
-===================================================== -->
-
-<div
-  class="music-player"
-  id="musicPlayer"
->
-
-
-  <span class="music-title">
-
-    Photograph
-
-  </span>
-
-
-  <span class="music-artist">
-
-    Ed Sheeran
-
-  </span>
-
-
-  <div
-    class="music-status"
-    id="musicStatus"
-  >
-
-    Música pausada
-
-  </div>
-
-
-  <input
-    class="music-progress"
-    id="musicProgress"
-    type="range"
-    min="0"
-    max="100"
-    value="0"
-  >
-
-
-  <div class="music-controls">
-
-
-    <span
-      class="music-time"
-      id="musicTime"
-    >
-
-      0:00 / 0:00
-
-    </span>
-
-
-    <input
-      class="music-volume"
-      id="musicVolume"
-      type="range"
-      min="0"
-      max="1"
-      step="0.01"
-      value=".65"
-      title="Volumen"
-    >
-
-
-  </div>
-
-
-</div>
-
-
-<button
-  id="musicToggle"
-  aria-label="Reproducir música"
-  title="Photograph — Ed Sheeran"
->
-
+<button id="musicToggle"
+        aria-label="Reproducir música"
+        title="Reproducir música">
   ♪
-
 </button>
 
-
 <script>
+/* =========================
+   CONFIGURACIÓN
+========================= */
+
+const SCRIPT_URL =
+  'https://script.google.com/macros/s/AKfycbwkZnhhYhKUpwuDnG2KCCstVUlGnrBXKrToGNfr-Ma3ZJMPqCr4EXJ3v7ue-zaC3IbcNQ/exec';
+
+const MUSIC_FILE =
+  'Photograph.mp3';
 
 
-/* =====================================================
+/* =========================
    CUENTA REGRESIVA
-===================================================== */
+========================= */
 
 const target =
-
   new Date(
     '2026-10-10T21:00:00-03:00'
   ).getTime();
 
-
 function updateCountdown(){
 
-
   const difference =
-
     Math.max(
       0,
       target - Date.now()
     );
 
-
   const days =
-
     Math.floor(
-      difference /
-      86400000
+      difference / 86400000
     );
-
 
   const hours =
-
     Math.floor(
-      (difference %
-        86400000) /
-      3600000
+      (difference % 86400000) / 3600000
     );
-
 
   const minutes =
-
     Math.floor(
-      (difference %
-        3600000) /
-      60000
+      (difference % 3600000) / 60000
     );
-
 
   const seconds =
-
     Math.floor(
-      (difference %
-        60000) /
-      1000
+      (difference % 60000) / 1000
     );
 
+  document.getElementById('d').textContent =
+    String(days).padStart(2,'0');
 
-  document
-    .getElementById('d')
-    .textContent =
+  document.getElementById('h').textContent =
+    String(hours).padStart(2,'0');
 
-    String(days)
-      .padStart(2,'0');
+  document.getElementById('m').textContent =
+    String(minutes).padStart(2,'0');
 
+  document.getElementById('s').textContent =
+    String(seconds).padStart(2,'0');
+}
 
-  document
-    .getElementById('h')
-    .textContent =
-
-    String(hours)
-      .padStart(2,'0');
-
-
-  document
-    .getElementById('m')
-    .textContent =
-
-    String(minutes)
-      .padStart(2,'0');
+updateCountdown();
+setInterval(updateCountdown,1000);
 
 
-  document
-    .getElementById('s')
-    .textContent =
+/* =========================
+   RSVP + MENÚ
+========================= */
 
-    String(seconds)
-      .padStart(2,'0');
+const rsvpForm =
+  document.getElementById('rsvpForm');
 
+const guestInput =
+  document.getElementById('fguests');
+
+const childInput =
+  document.getElementById('fchildren');
+
+const menuInputs = [
+  document.getElementById('menuNormal'),
+  document.getElementById('menuCeliaco'),
+  document.getElementById('menuSinSal'),
+  document.getElementById('menuVegetariano')
+];
+
+const menuTotalBox =
+  document.getElementById('menuTotal');
+
+const menuTotalNumber =
+  document.getElementById('menuTotalNumber');
+
+const guestTotalNumber =
+  document.getElementById('guestTotalNumber');
+
+const menuSection =
+  document.getElementById('menuSection');
+
+const attendInputs =
+  document.querySelectorAll(
+    'input[name="attend"]'
+  );
+
+function getMenuTotal(){
+
+  return menuInputs.reduce(
+    function(total,input){
+
+      return total +
+        Math.max(
+          0,
+          Number(input.value) || 0
+        );
+
+    },
+    0
+  );
+
+}
+
+function updateMenuTotal(){
+
+  const guests =
+    Math.max(
+      0,
+      Number(guestInput.value) || 0
+    );
+
+  const total =
+    getMenuTotal();
+
+  menuTotalNumber.textContent =
+    total;
+
+  guestTotalNumber.textContent =
+    guests;
+
+  menuTotalBox.classList.remove(
+    'valid',
+    'invalid'
+  );
+
+  if(total === guests){
+
+    menuTotalBox.classList.add(
+      'valid'
+    );
+
+  }
+  else{
+
+    menuTotalBox.classList.add(
+      'invalid'
+    );
+
+  }
+
+}
+
+guestInput.addEventListener(
+  'input',
+  updateMenuTotal
+);
+
+menuInputs.forEach(
+  function(input){
+
+    input.addEventListener(
+      'input',
+      updateMenuTotal
+    );
+
+  }
+);
+
+function isAttending(){
+
+  const selected =
+    document.querySelector(
+      'input[name="attend"]:checked'
+    );
+
+  return selected &&
+    selected.value ===
+      'Sí, asistiré';
+
+}
+
+function updateAttendanceFields(){
+
+  const attending =
+    isAttending();
+
+  menuSection.style.display =
+    attending ? 'block' : 'none';
+
+  if(!attending){
+
+    menuInputs.forEach(
+      function(input){
+        input.value = 0;
+      }
+    );
+
+  }
+  else if(
+    getMenuTotal() === 0
+  ){
+
+    menuInputs[0].value =
+      Math.max(
+        1,
+        Number(guestInput.value) || 1
+      );
+
+  }
+
+  updateMenuTotal();
+
+}
+
+attendInputs.forEach(
+  function(input){
+
+    input.addEventListener(
+      'change',
+      updateAttendanceFields
+    );
+
+  }
+);
+
+updateMenuTotal();
+
+
+/* =========================
+   ENVIAR DATOS A GOOGLE
+========================= */
+
+async function sendToGoogle(data){
+
+  const formData =
+    new URLSearchParams();
+
+  formData.append(
+    'payload',
+    JSON.stringify(data)
+  );
+
+  /*
+    Apps Script puede redirigir la respuesta a otro dominio.
+    Usamos no-cors para que el navegador pueda enviar
+    el formulario sin abrir correo/WhatsApp ni bloquear
+    la petición por CORS. La respuesta no es legible,
+    pero el POST sí llega al Apps Script.
+  */
+
+  await fetch(
+    SCRIPT_URL,
+    {
+      method:'POST',
+      mode:'no-cors',
+      body:formData
+    }
+  );
+
+  return {
+    success:true
+  };
 
 }
 
 
-updateCountdown();
+/* =========================
+   CONFIRMACIÓN
+========================= */
 
+rsvpForm.addEventListener(
+  'submit',
+  async function(event){
 
-setInterval(
-  updateCountdown,
-  1000
-);
+    event.preventDefault();
 
+    const submitButton =
+      document.getElementById(
+        'rsvpSubmit'
+      );
 
-/* =====================================================
-   CONFIRMACION
-===================================================== */
+    const status =
+      document.getElementById(
+        'rsvpStatus'
+      );
 
-document
-  .getElementById('rsvpForm')
-  .addEventListener(
-    'submit',
-    function(event){
+    status.className =
+      'status-message';
 
+    status.textContent = '';
 
-      event.preventDefault();
+    const name =
+      document
+        .getElementById('fname')
+        .value
+        .trim();
 
+    const guests =
+      Math.max(
+        1,
+        Number(guestInput.value) || 1
+      );
 
-      const name =
+    const children =
+      Math.max(
+        0,
+        Number(childInput.value) || 0
+      );
 
-        document
-          .getElementById('fname')
-          .value
-          .trim();
+    const attend =
+      document.querySelector(
+        'input[name="attend"]:checked'
+      ).value;
 
+    const message =
+      document
+        .getElementById('fmsg')
+        .value
+        .trim();
 
-      const guests =
+    const menu = {
+      normal:
+        Number(menuInputs[0].value) || 0,
 
-        document
-          .getElementById('fguests')
-          .value;
+      celiaco:
+        Number(menuInputs[1].value) || 0,
 
+      sinSal:
+        Number(menuInputs[2].value) || 0,
 
-      const children =
+      vegetariano:
+        Number(menuInputs[3].value) || 0
+    };
 
-        document
-          .getElementById('fchildren')
-          .value;
+    const totalMenu =
+      menu.normal +
+      menu.celiaco +
+      menu.sinSal +
+      menu.vegetariano;
 
+    if(
+      attend === 'Sí, asistiré' &&
+      totalMenu !== guests
+    ){
 
-      const attend =
+      status.className =
+        'status-message error';
 
-        document
-          .querySelector(
-            'input[name="attend"]:checked'
-          )
-          .value;
+      status.textContent =
+        'La cantidad de menús (' +
+        totalMenu +
+        ') debe coincidir con la cantidad de personas (' +
+        guests +
+        ').';
 
+      return;
 
-      const menu =
+    }
 
-        document
-          .querySelector(
-            'input[name="menu"]:checked'
-          )
-          .value;
+    if(children > guests){
 
+      status.className =
+        'status-message error';
 
-      const message =
+      status.textContent =
+        'La cantidad de menores de 10 años no puede superar la cantidad total de personas.';
 
-        document
-          .getElementById('fmsg')
-          .value
-          .trim();
+      return;
 
+    }
 
-      const subject =
+    const menuText =
+      attend === 'Sí, asistiré'
+        ? 'Normal: ' + menu.normal +
+          ' | Celíaco: ' + menu.celiaco +
+          ' | Sin sal: ' + menu.sinSal +
+          ' | Vegetariano: ' + menu.vegetariano
+        : 'No corresponde';
 
-        encodeURIComponent(
+    const data = {
 
-          'Confirmación XV Aluhe — '
-          +
-          name
+      type:'rsvp',
 
-        );
+      name:name,
 
+      guests:guests,
 
-      const body =
+      children:children,
 
-        encodeURIComponent(
+      attend:attend,
 
-          'CONFIRMACIÓN XV ALUHE'
-          +
-          '\n\n'
-          +
+      menu:menuText,
 
-          'Nombre y apellido: '
-          +
-          name
-          +
+      message:message,
 
-          '\nCantidad total de personas: '
-          +
-          guests
-          +
+      photos:[]
 
-          '\nMenores de 10 años: '
-          +
-          children
-          +
+    };
 
-          '\nAsistencia: '
-          +
-          attend
-          +
+    submitButton.disabled =
+      true;
 
-          '\nPreferencia de menú: '
-          +
-          menu
-          +
+    submitButton.textContent =
+      'Enviando...';
 
-          '\nMensaje: '
-          +
-          (
-            message ||
-            '-'
-          )
+    try{
 
-        );
+      await sendToGoogle(
+        data
+      );
 
+      status.className =
+        'status-message success';
+
+      status.textContent =
+        '✓ Tu confirmación fue recibida correctamente.';
 
       document
         .getElementById('thanksMsg')
         .style.display =
-
         'block';
 
-
-      window.location.href =
-
-        'mailto:aluhetaibo2@gmail.com'
-        +
-        '?subject='
-        +
-        subject
-        +
-        '&body='
-        +
-        body;
-
+      submitButton.textContent =
+        'Confirmación enviada';
 
     }
-  );
 
+    catch(error){
+
+      console.error(
+        error
+      );
+
+      status.className =
+        'status-message error';
+
+      status.textContent =
+        'No pudimos guardar la confirmación. Revisá tu conexión e intentá nuevamente.';
+
+      submitButton.disabled =
+        false;
+
+      submitButton.textContent =
+        'Confirmar asistencia';
+
+    }
+
+  }
+);
 
 
 /* =========================
@@ -2918,7 +1015,46 @@ const previewGrid =
     'previewGrid'
   );
 
+const photoCount =
+  document.getElementById(
+    'photoCount'
+  );
+
+const photoSubmit =
+  document.getElementById(
+    'photoSubmit'
+  );
+
+const photoStatus =
+  document.getElementById(
+    'photoStatus'
+  );
+
+const uploadProgress =
+  document.getElementById(
+    'uploadProgress'
+  );
+
+const progressBar =
+  document.getElementById(
+    'progressBar'
+  );
+
+const progressText =
+  document.getElementById(
+    'progressText'
+  );
+
 let selectedPhotos = [];
+
+const MAX_PHOTOS =
+  10;
+
+const MAX_FILE_BYTES =
+  12 * 1024 * 1024;
+
+const MAX_OUTPUT_BYTES =
+  750 * 1024;
 
 
 /* SELECCIONAR FOTOS */
@@ -2927,22 +1063,65 @@ photoInput.addEventListener(
   'change',
   function(){
 
-    const newFiles =
+    const files =
       Array.from(
         photoInput.files
       );
 
-    selectedPhotos =
-      selectedPhotos.concat(
-        newFiles
+    const available =
+      MAX_PHOTOS -
+      selectedPhotos.length;
+
+    if(files.length > available){
+
+      alert(
+        'Podés seleccionar hasta ' +
+        MAX_PHOTOS +
+        ' fotos.'
       );
 
-    renderPhotos();
+    }
 
-    /* Permite volver a elegir
-       la misma foto después de eliminarla */
+    files
+      .slice(0,available)
+      .forEach(
+        function(file){
+
+          if(
+            !file.type.startsWith(
+              'image/'
+            )
+          ){
+
+            return;
+
+          }
+
+          if(
+            file.size >
+            MAX_FILE_BYTES
+          ){
+
+            alert(
+              '"' +
+              file.name +
+              '" es demasiado grande. Elegí una foto de hasta 12 MB.'
+            );
+
+            return;
+
+          }
+
+          selectedPhotos.push(
+            file
+          );
+
+        }
+      );
 
     photoInput.value = '';
+
+    renderPhotos();
 
   }
 );
@@ -2954,6 +1133,24 @@ function renderPhotos(){
 
   previewGrid.innerHTML = '';
 
+  photoCount.textContent =
+    selectedPhotos.length
+      ? selectedPhotos.length +
+        ' foto' +
+        (
+          selectedPhotos.length === 1
+            ? ''
+            : 's'
+        ) +
+        ' seleccionada' +
+        (
+          selectedPhotos.length === 1
+            ? ''
+            : 's'
+        ) +
+        '.'
+      : 'No hay fotos seleccionadas.';
+
   selectedPhotos.forEach(
     function(file,index){
 
@@ -2963,17 +1160,13 @@ function renderPhotos(){
       reader.onload =
         function(event){
 
-          const container =
+          const item =
             document.createElement(
               'div'
             );
 
-          container.style.position =
-            'relative';
-
-          container.style.width =
-            '100%';
-
+          item.className =
+            'preview-item';
 
           const image =
             document.createElement(
@@ -2983,6 +1176,9 @@ function renderPhotos(){
           image.src =
             event.target.result;
 
+          image.alt =
+            'Foto seleccionada ' +
+            (index + 1);
 
           const removeButton =
             document.createElement(
@@ -2992,55 +1188,19 @@ function renderPhotos(){
           removeButton.type =
             'button';
 
+          removeButton.className =
+            'remove-photo';
+
           removeButton.innerHTML =
             '×';
 
           removeButton.title =
             'Eliminar foto';
 
-
-          removeButton.style.position =
-            'absolute';
-
-          removeButton.style.top =
-            '5px';
-
-          removeButton.style.right =
-            '5px';
-
-          removeButton.style.width =
-            '27px';
-
-          removeButton.style.height =
-            '27px';
-
-          removeButton.style.padding =
-            '0';
-
-          removeButton.style.border =
-            '1px solid rgba(255,255,255,.7)';
-
-          removeButton.style.borderRadius =
-            '50%';
-
-          removeButton.style.background =
-            'rgba(5,10,31,.85)';
-
-          removeButton.style.color =
-            '#f2dfae';
-
-          removeButton.style.fontSize =
-            '20px';
-
-          removeButton.style.lineHeight =
-            '24px';
-
-          removeButton.style.cursor =
-            'pointer';
-
-          removeButton.style.zIndex =
-            '5';
-
+          removeButton.setAttribute(
+            'aria-label',
+            'Eliminar foto'
+          );
 
           removeButton.addEventListener(
             'click',
@@ -3056,21 +1216,19 @@ function renderPhotos(){
             }
           );
 
-
-          container.appendChild(
+          item.appendChild(
             image
           );
 
-          container.appendChild(
+          item.appendChild(
             removeButton
           );
 
           previewGrid.appendChild(
-            container
+            item
           );
 
         };
-
 
       reader.readAsDataURL(
         file
@@ -3082,92 +1240,457 @@ function renderPhotos(){
 }
 
 
+/* COMPRIMIR FOTO */
+
+function compressImage(file){
+
+  return new Promise(
+    function(resolve,reject){
+
+      const reader =
+        new FileReader();
+
+      reader.onerror =
+        function(){
+
+          reject(
+            new Error(
+              'No se pudo leer una foto.'
+            )
+          );
+
+        };
+
+      reader.onload =
+        function(){
+
+          const image =
+            new Image();
+
+          image.onload =
+            function(){
+
+              const maxDimension =
+                1600;
+
+              let width =
+                image.width;
+
+              let height =
+                image.height;
+
+              if(
+                width >
+                maxDimension ||
+                height >
+                maxDimension
+              ){
+
+                const scale =
+                  Math.min(
+                    maxDimension / width,
+                    maxDimension / height
+                  );
+
+                width =
+                  Math.round(
+                    width * scale
+                  );
+
+                height =
+                  Math.round(
+                    height * scale
+                  );
+
+              }
+
+              const canvas =
+                document.createElement(
+                  'canvas'
+                );
+
+              canvas.width =
+                width;
+
+              canvas.height =
+                height;
+
+              const context =
+                canvas.getContext(
+                  '2d'
+                );
+
+              context.drawImage(
+                image,
+                0,
+                0,
+                width,
+                height
+              );
+
+              let quality =
+                0.78;
+
+              function exportImage(){
+
+                canvas.toBlob(
+                  function(blob){
+
+                    if(!blob){
+
+                      reject(
+                        new Error(
+                          'No se pudo comprimir la foto.'
+                        )
+                      );
+
+                      return;
+
+                    }
+
+                    if(
+                      blob.size >
+                      MAX_OUTPUT_BYTES &&
+                      quality > 0.42
+                    ){
+
+                      quality -= 0.08;
+
+                      exportImage();
+
+                      return;
+
+                    }
+
+                    const base64 =
+                      blobToBase64(
+                        blob
+                      );
+
+                    base64.then(
+                      function(data){
+
+                        resolve({
+
+                          name:
+                            file.name
+                              .replace(
+                                /\.[^/.]+$/,
+                                ''
+                              ) +
+                            '.jpg',
+
+                          type:
+                            'image/jpeg',
+
+                          data:data
+
+                        });
+
+                      }
+                    );
+
+                  },
+                  'image/jpeg',
+                  quality
+                );
+
+              }
+
+              exportImage();
+
+            };
+
+          image.onerror =
+            function(){
+
+              reject(
+                new Error(
+                  'No se pudo procesar una foto.'
+                )
+              );
+
+            };
+
+          image.src =
+            reader.result;
+
+        };
+
+      reader.readAsDataURL(
+        file
+      );
+
+    }
+  );
+
+}
+
+
+function blobToBase64(blob){
+
+  return new Promise(
+    function(resolve,reject){
+
+      const reader =
+        new FileReader();
+
+      reader.onloadend =
+        function(){
+
+          const result =
+            reader.result;
+
+          resolve(
+            String(result)
+              .split(',')[1]
+          );
+
+        };
+
+      reader.onerror =
+        reject;
+
+      reader.readAsDataURL(
+        blob
+      );
+
+    }
+  );
+
+}
+
+
 /* ENVIAR FOTOS */
 
-document
-  .getElementById('photoSubmit')
-  .addEventListener(
-    'click',
-    function(){
+photoSubmit.addEventListener(
+  'click',
+  async function(){
 
-      if(
-        !selectedPhotos.length
+    photoStatus.className =
+      'status-message';
+
+    photoStatus.textContent =
+      '';
+
+    if(
+      !selectedPhotos.length
+    ){
+
+      photoStatus.className =
+        'status-message error';
+
+      photoStatus.textContent =
+        'Elegí al menos una foto para compartir.';
+
+      return;
+
+    }
+
+    const name =
+      document
+        .getElementById('fname')
+        .value
+        .trim();
+
+    if(!name){
+
+      photoStatus.className =
+        'status-message error';
+
+      photoStatus.textContent =
+        'Primero escribí tu nombre y apellido en la sección de confirmación. Así podremos identificar tus fotos.';
+
+      document
+        .getElementById('fname')
+        .focus();
+
+      return;
+
+    }
+
+    photoSubmit.disabled =
+      true;
+
+    photoSubmit.textContent =
+      'Preparando fotos...';
+
+    uploadProgress.style.display =
+      'block';
+
+    progressBar.style.width =
+      '0%';
+
+    progressText.textContent =
+      'Comprimiendo fotos...';
+
+    try{
+
+      const compressedPhotos = [];
+
+      for(
+        let i = 0;
+        i < selectedPhotos.length;
+        i++
       ){
 
-        alert(
-          'Elegí al menos una foto para compartir.'
+        const compressed =
+          await compressImage(
+            selectedPhotos[i]
+          );
+
+        compressedPhotos.push(
+          compressed
         );
 
-        return;
+        const percent =
+          Math.round(
+            (
+              (i + 1) /
+              selectedPhotos.length
+            ) * 70
+          );
+
+        progressBar.style.width =
+          percent + '%';
+
+        progressText.textContent =
+          'Preparando foto ' +
+          (i + 1) +
+          ' de ' +
+          selectedPhotos.length +
+          '...';
 
       }
 
 
-      const message =
-        encodeURIComponent(
-          'Hola Aluhe! Te envío las fotos para el video sorpresa de mis XV. ✨'
+      progressText.textContent =
+        'Enviando fotos...';
+
+      const data = {
+
+        type:'photos',
+
+        name:name,
+
+        guests:
+          Number(
+            guestInput.value
+          ) || 0,
+
+        children:
+          Number(
+            childInput.value
+          ) || 0,
+
+        attend:
+          document.querySelector(
+            'input[name="attend"]:checked'
+          ).value,
+
+        menu:
+          'Normal: ' +
+          (Number(menuInputs[0].value) || 0) +
+          ' | Celíaco: ' +
+          (Number(menuInputs[1].value) || 0) +
+          ' | Sin sal: ' +
+          (Number(menuInputs[2].value) || 0) +
+          ' | Vegetariano: ' +
+          (Number(menuInputs[3].value) || 0),
+
+        message:'',
+
+        photos:
+          compressedPhotos
+
+      };
+
+      const result =
+        await sendToGoogle(
+          data
         );
 
+      progressBar.style.width =
+        '100%';
 
-      window.open(
-        'https://wa.me/5491123944594?text='
-        + message,
-        '_blank'
-      );
+      progressText.textContent =
+        '¡Fotos enviadas correctamente!';
 
+      photoStatus.className =
+        'status-message success';
+
+      photoStatus.textContent =
+        '✓ Tus fotos fueron guardadas correctamente.';
 
       document
         .getElementById('photoThanks')
         .style.display =
         'block';
 
+      photoSubmit.textContent =
+        'Fotos enviadas';
+
+      selectedPhotos = [];
+
+      renderPhotos();
+
     }
-  );
-/* =====================================================
-   ESTRELLAS
-===================================================== */
+
+    catch(error){
+
+      console.error(
+        error
+      );
+
+      photoStatus.className =
+        'status-message error';
+
+      photoStatus.textContent =
+        'No pudimos enviar las fotos. Revisá tu conexión e intentá nuevamente.';
+
+      progressText.textContent =
+        'No se pudo completar la subida.';
+
+      photoSubmit.disabled =
+        false;
+
+      photoSubmit.textContent =
+        'Enviar fotos';
+
+    }
+
+  }
+);
+
+
+/* =========================
+   ESTRELLAS + ESTRELLA FUGAZ
+========================= */
 
 const canvas =
-
   document.getElementById(
     'stars'
   );
 
-
 const ctx =
-
-  canvas.getContext(
-    '2d'
-  );
-
+  canvas.getContext('2d');
 
 let stars = [];
-
 let shootingStars = [];
-
-
-/* =====================================================
-   REDIMENSIONAR CANVAS
-===================================================== */
+let lastShootingStar = 0;
 
 function resizeCanvas(){
 
-
   canvas.width =
-
     window.innerWidth;
 
-
   canvas.height =
-
     Math.max(
       document.body.scrollHeight,
       window.innerHeight
     );
 
-
   const amount =
-
     Math.min(
       220,
       Math.floor(
@@ -3177,388 +1700,244 @@ function resizeCanvas(){
       )
     );
 
-
   stars =
-
     Array.from(
       {length:amount},
       function(){
 
-
         return {
 
-
           x:
-
             Math.random() *
             canvas.width,
 
-
           y:
-
             Math.random() *
             canvas.height,
 
-
           radius:
-
             .25 +
-            Math.random() *
-            1.1,
-
+            Math.random() * 1.1,
 
           phase:
-
             Math.random() *
-            Math.PI *
-            2,
-
-
-          speed:
-
-            .4 +
-            Math.random() *
-            1.2
-
+            Math.PI * 2
 
         };
-
 
       }
     );
 
-
 }
 
-
 resizeCanvas();
-
 
 window.addEventListener(
   'resize',
   resizeCanvas
 );
 
-
-/* =====================================================
-   CREAR ESTRELLA FUGAZ
-===================================================== */
-
 function createShootingStar(){
 
+  const startX =
+    Math.random() *
+    canvas.width *
+    .85;
+
+  const startY =
+    Math.random() *
+    canvas.height *
+    .45;
 
   shootingStars.push({
 
+    x:startX,
 
-    x:
-
-      Math.random() *
-      canvas.width *
-      .85,
-
-
-    y:
-
-      Math.random() *
-      canvas.height *
-      .35,
-
+    y:startY,
 
     length:
-
       80 +
-      Math.random() *
-      100,
-
+      Math.random() * 100,
 
     speed:
+      9 +
+      Math.random() * 7,
 
-      7 +
-      Math.random() *
-      6,
+    life:0,
 
-
-    opacity:1,
-
+    maxLife:
+      38 +
+      Math.random() * 25,
 
     angle:
-
-      Math.PI /
-      4
-
+      Math.PI / 4.2 +
+      (Math.random() - .5) * .18
 
   });
 
-
 }
-
-
-/* =====================================================
-   APARICION ALEATORIA DE ESTRELLAS FUGACES
-===================================================== */
-
-setInterval(
-
-  function(){
-
-
-    if(
-      Math.random() <
-      .65
-    ){
-
-      createShootingStar();
-
-    }
-
-
-  },
-
-  5500
-
-);
-
-
-/* =====================================================
-   DIBUJAR ESTRELLAS
-===================================================== */
 
 function drawStars(time){
 
-
   ctx.clearRect(
-
     0,
     0,
     canvas.width,
     canvas.height
-
   );
 
-
-  /* ESTRELLAS NORMALES */
-
   stars.forEach(
-
     function(star){
 
-
       const opacity =
-
-        .20 +
-        .55 *
+        .25 +
+        .45 *
         Math.abs(
-
           Math.sin(
-
-            time /
-            (
-              1000 /
-              star.speed
-            )
-            +
+            time / 1200 +
             star.phase
-
           )
-
         );
-
 
       ctx.beginPath();
 
-
       ctx.arc(
-
         star.x,
         star.y,
         star.radius,
         0,
         Math.PI * 2
-
       );
 
-
       ctx.fillStyle =
-
-        'rgba(246,247,251,'
-        +
-        opacity
-        +
+        'rgba(246,247,251,' +
+        opacity +
         ')';
-
 
       ctx.fill();
 
-
     }
-
   );
 
 
-  /* ESTRELLAS FUGACES */
+  if(
+    time - lastShootingStar >
+    4800 +
+    Math.random() * 5000
+  ){
 
-  shootingStars.forEach(
+    createShootingStar();
 
-    function(star){
+    lastShootingStar =
+      time;
 
+  }
 
-      const endX =
-
-        star.x -
-        Math.cos(
-          star.angle
-        ) *
-        star.length;
-
-
-      const endY =
-
-        star.y -
-        Math.sin(
-          star.angle
-        ) *
-        star.length;
-
-
-      const gradient =
-
-        ctx.createLinearGradient(
-
-          star.x,
-          star.y,
-          endX,
-          endY
-
-        );
-
-
-      gradient.addColorStop(
-
-        0,
-        'rgba(242,223,174,'
-        +
-        star.opacity
-        +
-        ')'
-
-      );
-
-
-      gradient.addColorStop(
-
-        1,
-        'rgba(242,223,174,0)'
-
-      );
-
-
-      ctx.beginPath();
-
-
-      ctx.moveTo(
-
-        star.x,
-        star.y
-
-      );
-
-
-      ctx.lineTo(
-
-        endX,
-        endY
-
-      );
-
-
-      ctx.strokeStyle =
-        gradient;
-
-
-      ctx.lineWidth = 1.5;
-
-
-      ctx.stroke();
-
-
-      /* CABEZA DE LA ESTRELLA */
-
-      ctx.beginPath();
-
-
-      ctx.arc(
-
-        star.x,
-        star.y,
-        2.2,
-        0,
-        Math.PI * 2
-
-      );
-
-
-      ctx.fillStyle =
-
-        'rgba(255,255,255,'
-        +
-        star.opacity
-        +
-        ')';
-
-
-      ctx.fill();
-
-
-      /* MOVIMIENTO */
-
-      star.x +=
-
-        Math.cos(
-          star.angle
-        ) *
-        star.speed;
-
-
-      star.y +=
-
-        Math.sin(
-          star.angle
-        ) *
-        star.speed;
-
-
-      star.opacity -= .018;
-
-
-    }
-
-  );
-
-
-  /* ELIMINAR ESTRELLAS TERMINADAS */
 
   shootingStars =
-
     shootingStars.filter(
-
       function(star){
 
+        star.life += 1;
+
+        star.x +=
+          Math.cos(star.angle) *
+          star.speed;
+
+        star.y +=
+          Math.sin(star.angle) *
+          star.speed;
+
+        const progress =
+          star.life /
+          star.maxLife;
+
+        const opacity =
+          Math.sin(
+            Math.PI *
+            progress
+          );
+
+        const tailX =
+          star.x -
+          Math.cos(star.angle) *
+          star.length;
+
+        const tailY =
+          star.y -
+          Math.sin(star.angle) *
+          star.length;
+
+        const gradient =
+          ctx.createLinearGradient(
+            tailX,
+            tailY,
+            star.x,
+            star.y
+          );
+
+        gradient.addColorStop(
+          0,
+          'rgba(242,223,174,0)'
+        );
+
+        gradient.addColorStop(
+          .7,
+          'rgba(242,223,174,' +
+          (opacity * .35) +
+          ')'
+        );
+
+        gradient.addColorStop(
+          1,
+          'rgba(255,255,255,' +
+          opacity +
+          ')'
+        );
+
+        ctx.beginPath();
+
+        ctx.moveTo(
+          tailX,
+          tailY
+        );
+
+        ctx.lineTo(
+          star.x,
+          star.y
+        );
+
+        ctx.strokeStyle =
+          gradient;
+
+        ctx.lineWidth =
+          1.5;
+
+        ctx.stroke();
+
+        ctx.beginPath();
+
+        ctx.arc(
+          star.x,
+          star.y,
+          2.2,
+          0,
+          Math.PI * 2
+        );
+
+        ctx.fillStyle =
+          'rgba(255,255,255,' +
+          opacity +
+          ')';
+
+        ctx.fill();
+
         return (
-
-          star.opacity > 0
-          &&
-          star.x <
-          canvas.width +
-          150
-          &&
-          star.y <
-          canvas.height +
-          150
-
+          star.life <
+          star.maxLife
         );
 
       }
-
     );
 
 
@@ -3566,341 +1945,121 @@ function drawStars(time){
     drawStars
   );
 
-
 }
-
 
 requestAnimationFrame(
   drawStars
 );
 
 
-/* =====================================================
-   MUSICA
-===================================================== */
+/* =========================
+   MÚSICA
+   SIN VENTANA
+========================= */
 
 const music =
-
   new Audio(
-    'Photograph.mp3'
+    MUSIC_FILE
   );
 
+music.loop =
+  true;
 
-music.loop = true;
-
-music.volume = .65;
-
+music.volume =
+  0.65;
 
 const musicButton =
-
   document.getElementById(
     'musicToggle'
   );
 
-
-const musicPlayer =
-
-  document.getElementById(
-    'musicPlayer'
-  );
-
-
-const musicStatus =
-
-  document.getElementById(
-    'musicStatus'
-  );
-
-
-const musicProgress =
-
-  document.getElementById(
-    'musicProgress'
-  );
-
-
-const musicTime =
-
-  document.getElementById(
-    'musicTime'
-  );
-
-
-const musicVolume =
-
-  document.getElementById(
-    'musicVolume'
-  );
-
-
-let musicPlaying = false;
-
-
-/* =====================================================
-   BOTON MUSICA
-===================================================== */
+let musicPlaying =
+  false;
 
 musicButton.addEventListener(
-
   'click',
-
   async function(){
-
-
-
-
 
     if(!musicPlaying){
 
-
       try{
-
 
         await music.play();
 
-
-        musicPlaying = true;
-
+        musicPlaying =
+          true;
 
         musicButton.textContent =
           '❚❚';
-
 
         musicButton.classList.add(
           'playing'
         );
 
-
-        musicStatus.textContent =
-          'Reproduciendo...';
-
+        musicButton.setAttribute(
+          'aria-label',
+          'Pausar música'
+        );
 
       }
 
       catch(error){
-
 
         console.error(
           'Error al reproducir:',
           error
         );
 
-
-        musicStatus.textContent =
-
-          'No se pudo reproducir el audio.';
-
+        alert(
+          'No se pudo reproducir la música. Verificá que Photograph.mp3 esté junto al index.html.'
+        );
 
       }
-
 
     }
 
     else{
 
-
       music.pause();
 
-
-      musicPlaying = false;
-
+      musicPlaying =
+        false;
 
       musicButton.textContent =
         '♪';
-
 
       musicButton.classList.remove(
         'playing'
       );
 
-
-      musicStatus.textContent =
-        'Música pausada';
-
+      musicButton.setAttribute(
+        'aria-label',
+        'Reproducir música'
+      );
 
     }
 
-
   }
-
 );
-
-
-/* =====================================================
-   PROGRESO
-===================================================== */
 
 music.addEventListener(
-
-  'timeupdate',
-
-  function(){
-
-
-    if(!music.duration)
-      return;
-
-
-    const percent =
-
-      (
-        music.currentTime /
-        music.duration
-      )
-      *
-      100;
-
-
-    musicProgress.value =
-      percent;
-
-
-    musicTime.textContent =
-
-      formatTime(
-        music.currentTime
-      )
-      +
-      ' / '
-      +
-      formatTime(
-        music.duration
-      );
-
-
-  }
-
-);
-
-
-/* =====================================================
-   BARRA DE PROGRESO
-===================================================== */
-
-musicProgress.addEventListener(
-
-  'input',
-
-  function(){
-
-
-    if(!music.duration)
-      return;
-
-
-    music.currentTime =
-
-      (
-        musicProgress.value /
-        100
-      )
-      *
-      music.duration;
-
-
-  }
-
-);
-
-
-/* =====================================================
-   VOLUMEN
-===================================================== */
-
-musicVolume.addEventListener(
-
-  'input',
-
-  function(){
-
-
-    music.volume =
-
-      Number(
-        musicVolume.value
-      );
-
-
-  }
-
-);
-
-
-/* =====================================================
-   FIN DE LA CANCION
-===================================================== */
-
-music.addEventListener(
-
   'ended',
-
   function(){
 
-
-    musicPlaying = false;
-
+    musicPlaying =
+      false;
 
     musicButton.textContent =
       '♪';
-
 
     musicButton.classList.remove(
       'playing'
     );
 
-
-    musicStatus.textContent =
-      'Música pausada';
-
-
   }
-
 );
-
-
-/* =====================================================
-   FORMATO DE TIEMPO
-===================================================== */
-
-function formatTime(seconds){
-
-
-  if(!isFinite(seconds))
-
-    return '0:00';
-
-
-  const minutes =
-
-    Math.floor(
-      seconds / 60
-    );
-
-
-  const secs =
-
-    Math.floor(
-      seconds % 60
-    );
-
-
-  return (
-
-    minutes
-    +
-    ':'
-    +
-    String(secs)
-      .padStart(2,'0')
-
-  );
-
-
-}
 
 </script>
 
-
 </body>
-
 </html>
