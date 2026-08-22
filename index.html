@@ -22,20 +22,54 @@
   --success:#9bd8b0;
   --danger:#e7a2a2;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0
+}
+
+html{
+  scroll-behavior:smooth
+}
+
 body{
   min-height:100vh;
   overflow-x:hidden;
   color:var(--silver);
   font-family:'Montserrat',sans-serif;
-  background:radial-gradient(ellipse at 50% -10%,var(--navy-light) 0%,var(--navy) 42%,var(--navy-deep) 100%);
+  background:radial-gradient(
+    ellipse at 50% -10%,
+    var(--navy-light) 0%,
+    var(--navy) 42%,
+    var(--navy-deep) 100%
+  );
 }
-canvas#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1}
-section{max-width:650px;margin:0 auto;padding:95px 22px;text-align:center}
+
+canvas#stars{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0
+}
+
+.wrap{
+  position:relative;
+  z-index:1
+}
+
+section{
+  max-width:650px;
+  margin:0 auto;
+  padding:95px 22px;
+  text-align:center
+}
+
 
 /* HERO */
+
 .hero{
   min-height:100vh;
   padding-top:8vh;
@@ -45,251 +79,458 @@ section{max-width:650px;margin:0 auto;padding:95px 22px;text-align:center}
   align-items:center;
   position:relative;
 }
+
 .crown{
-  width:125px;height:auto;margin-bottom:22px;
-  filter:drop-shadow(0 0 15px rgba(211,175,109,.15));
+  width:125px;
+  height:auto;
+  margin-bottom:22px;
+  filter:drop-shadow(
+    0 0 15px rgba(211,175,109,.15)
+  );
 }
+
 .crown path{
-  fill:none;stroke:var(--gold);stroke-width:1.1;
-  stroke-dasharray:400;stroke-dashoffset:400;
+  fill:none;
+  stroke:var(--gold);
+  stroke-width:1.1;
+  stroke-dasharray:400;
+  stroke-dashoffset:400;
   animation:drawCrown 2.3s ease forwards;
 }
-.crown circle{fill:var(--gold);opacity:0;animation:showDot .6s ease forwards 2s}
-@keyframes drawCrown{to{stroke-dashoffset:0}}
-@keyframes showDot{to{opacity:1}}
-.eyebrow{font-size:11px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold-light);font-weight:500}
-.name{
-  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
-  font-size:clamp(70px,18vw,135px);line-height:.9;margin:15px 0 10px;
-  background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 55%,var(--gold-dark) 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  text-shadow:0 0 50px rgba(211,175,109,.22);
-  animation:nameGlow 3.8s ease-in-out infinite, nameFloat 5s ease-in-out infinite;
-  transform-origin:center;
-}
-@keyframes nameGlow{
-  0%,100%{filter:brightness(1);text-shadow:0 0 50px rgba(211,175,109,.22)}
-  50%{filter:brightness(1.15);text-shadow:0 0 75px rgba(242,223,174,.38)}
-}
-@keyframes nameFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
-.divider{color:var(--gold);font-size:13px;letter-spacing:.7em;margin:18px 0}
-.date-line{font-family:'Cormorant Garamond',serif;font-size:21px;letter-spacing:.08em;color:var(--white)}
-.quince-sub{max-width:430px;margin:8px auto 0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;line-height:1.6;color:var(--silver)}
-.scroll-cue{position:absolute;bottom:30px;color:var(--gold);font-size:21px;animation:bounce 2.3s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
 
-/* TITULOS */
-.section-title{
-  font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;
-  font-size:clamp(32px,7vw,44px);color:var(--gold-light);margin-bottom:35px;
-}
-.section-title::after{content:"✦";display:block;color:var(--gold);font-family:Montserrat,sans-serif;font-size:13px;margin-top:13px}
-
-/* COUNTDOWN */
-.timer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-.timer-box{
-  width:78px;padding:18px 5px 14px;border:1px solid rgba(211,175,109,.35);border-radius:6px;
-  background:linear-gradient(145deg,rgba(211,175,109,.10),rgba(255,255,255,.015));
-  box-shadow:0 12px 30px rgba(0,0,0,.18);
-}
-.timer-number{display:block;font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:600;color:var(--gold-light)}
-.timer-label{display:block;margin-top:5px;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver)}
-
-/* DETALLES */
-.detail-card{
-  margin:18px 0;padding:28px 22px;border:1px solid rgba(211,175,109,.28);border-radius:7px;
-  background:linear-gradient(145deg,rgba(211,175,109,.07),rgba(255,255,255,.01));
-  box-shadow:0 12px 35px rgba(0,0,0,.15);
-}
-.detail-card h3{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:22px;font-weight:500;color:var(--gold-light);margin-bottom:9px}
-.detail-card p{font-size:14px;line-height:1.8;color:var(--silver)}
-.btn-gold{
-  display:inline-block;margin-top:18px;padding:12px 28px;border:1px solid var(--gold);border-radius:3px;
-  color:var(--gold-light);text-decoration:none;font-size:11px;letter-spacing:.2em;text-transform:uppercase;transition:.3s ease
-}
-.btn-gold:hover{background:var(--gold);color:var(--navy-deep)}
-
-/* VESTIMENTA */
-.dress-intro{max-width:510px;margin:0 auto 25px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.7;color:var(--white)}
-.dress-badge{
-  display:inline-block;padding:17px 30px;margin-bottom:22px;border:1px solid var(--gold);
-  background:linear-gradient(135deg,rgba(211,175,109,.12),rgba(242,223,174,.025));box-shadow:0 12px 35px rgba(0,0,0,.2)
-}
-.dress-badge small{display:block;margin-bottom:6px;color:var(--gold);font-size:9px;font-weight:500;letter-spacing:.3em}
-.dress-badge strong{color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-size:29px;font-weight:500;letter-spacing:.08em}
-.avoid-text{max-width:480px;margin:auto;font-size:12px;line-height:1.8;color:var(--silver)}
-.avoid-text strong{color:var(--gold-light)}
-.swatches{display:flex;justify-content:center;gap:15px;margin-top:20px}
-.swatches span{width:29px;height:29px;border-radius:50%;position:relative;border:1px solid rgba(255,255,255,.4)}
-.swatches span::after{content:"×";position:absolute;inset:0;display:flex;justify-content:center;align-items:center;color:#fff;font-size:15px;text-shadow:0 0 4px #000}
-.sw-blue{background:#1c3fae}.sw-gold{background:#c8a24a}
-
-/* RSVP */
-.rsvp-deadline{margin-bottom:25px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:var(--gold-light)}
-form{display:flex;flex-direction:column;gap:16px;text-align:left}
-.field-label{display:block;margin-bottom:6px;color:var(--gold-light);font-size:10px;letter-spacing:.16em;text-transform:uppercase}
-.field-help{font-size:10px;line-height:1.6;color:var(--silver);opacity:.75;margin-top:5px}
-input[type=text],input[type=number],textarea{
-  width:100%;padding:13px 14px;border:1px solid rgba(211,175,109,.38);border-radius:4px;outline:none;
-  background:rgba(246,247,251,.045);color:var(--white);font-family:'Montserrat',sans-serif;font-size:14px;transition:.25s ease
-}
-input:focus,textarea:focus{border-color:var(--gold);background:rgba(246,247,251,.07)}
-.radio-row{display:flex;gap:20px;flex-wrap:wrap}
-.radio-row label{display:flex;align-items:center;gap:7px;color:var(--white);font-size:13px}
-.radio-row input{width:auto}
-.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.menu-item{
-  padding:13px;border:1px solid rgba(211,175,109,.25);border-radius:5px;
-  background:rgba(211,175,109,.035)
-}
-.menu-item .field-label{margin-bottom:7px}
-.menu-total{
-  margin-top:9px;padding:11px 12px;border-radius:4px;text-align:center;
-  background:rgba(211,175,109,.06);font-size:11px;color:var(--silver)
-}
-.menu-total strong{color:var(--gold-light)}
-.menu-total.invalid{border:1px solid rgba(231,162,162,.55);color:var(--danger)}
-.menu-total.valid{border:1px solid rgba(155,216,176,.35);color:var(--success)}
-.submit-btn{
-  margin-top:5px;padding:14px;border:0;border-radius:4px;background:linear-gradient(120deg,var(--gold),var(--gold-light));
-  color:var(--navy-deep);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer
-}
-.submit-btn:disabled{opacity:.55;cursor:wait}
-.rsvp-note,.photo-note{text-align:center;color:var(--silver);font-size:11.5px;line-height:1.7;opacity:.75}
-.thanks{display:none;margin-top:12px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;color:var(--gold-light)}
-.status-message{display:none;padding:12px;border-radius:5px;text-align:center;font-size:12px;line-height:1.6}
-.status-message.success{display:block;border:1px solid rgba(155,216,176,.4);background:rgba(155,216,176,.06);color:var(--success)}
-.status-message.error{display:block;border:1px solid rgba(231,162,162,.45);background:rgba(231,162,162,.06);color:var(--danger)}
-  .photo-cta{
-  display:none;
-  width:100%;
-  margin-top:18px;
-  padding:14px 20px;
-  border:1px solid var(--gold);
-  border-radius:4px;
-  background:linear-gradient(
-    120deg,
-    rgba(211,175,109,.14),
-    rgba(242,223,174,.06)
-  );
-  color:var(--gold-light);
-  font-family:'Montserrat',sans-serif;
-  font-size:11px;
-  font-weight:600;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:.3s ease;
+.crown circle{
+  fill:var(--gold);
+  opacity:0;
+  animation:showDot .6s ease forwards 2s
 }
 
-.photo-cta:hover{
-  background:var(--gold);
-  color:var(--navy-deep);
-  transform:translateY(-1px);
-}
-
-.photo-cta:active{
-  transform:translateY(0);
-}
-
-/* CARTEL POST-CONFIRMACIÓN */
-
-.confirmation-overlay{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:100;
-  align-items:center;
-  justify-content:center;
-  padding:22px;
-  background:rgba(5,10,31,.78);
-  backdrop-filter:blur(8px);
-}
-
-.confirmation-overlay.show{
-  display:flex;
-  animation:confirmationFade .35s ease forwards;
-}
-
-@keyframes confirmationFade{
-  from{opacity:0}
-  to{opacity:1}
-}
-
-.confirmation-card{
-  width:100%;
-  max-width:430px;
-  padding:34px 25px 29px;
-  text-align:center;
-  border:1px solid rgba(211,175,109,.55);
-  border-radius:8px;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(24,37,99,.98),
-      rgba(5,10,31,.98)
-    );
-  box-shadow:
-    0 25px 70px rgba(0,0,0,.55),
-    0 0 45px rgba(211,175,109,.10);
-  animation:confirmationCard .45s ease forwards;
-}
-
-@keyframes confirmationCard{
-  from{
-    transform:translateY(15px) scale(.97);
-    opacity:0;
-  }
+@keyframes drawCrown{
   to{
-    transform:translateY(0) scale(1);
-    opacity:1;
+    stroke-dashoffset:0
   }
 }
 
-.confirmation-symbol{
-  color:var(--gold);
-  font-size:14px;
-  letter-spacing:.45em;
-  margin-bottom:13px;
+@keyframes showDot{
+  to{
+    opacity:1
+  }
 }
 
-.confirmation-card h3{
+.eyebrow{
+  font-size:11px;
+  letter-spacing:.5em;
+  text-transform:uppercase;
+  color:var(--gold-light);
+  font-weight:500
+}
+
+.name{
   font-family:'Cormorant Garamond',serif;
   font-style:italic;
   font-weight:500;
-  font-size:31px;
-  color:var(--gold-light);
-  margin-bottom:12px;
+  font-size:clamp(70px,18vw,135px);
+  line-height:.9;
+  margin:15px 0 10px;
+  background:linear-gradient(
+    180deg,
+    var(--gold-light) 0%,
+    var(--gold) 55%,
+    var(--gold-dark) 100%
+  );
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 0 50px rgba(211,175,109,.22);
+  animation:
+    nameGlow 3.8s ease-in-out infinite,
+    nameFloat 5s ease-in-out infinite;
+  transform-origin:center;
 }
 
-.confirmation-card .confirmation-name{
-  color:var(--white);
+@keyframes nameGlow{
+  0%,100%{
+    filter:brightness(1);
+    text-shadow:0 0 50px rgba(211,175,109,.22)
+  }
+
+  50%{
+    filter:brightness(1.15);
+    text-shadow:0 0 75px rgba(242,223,174,.38)
+  }
+}
+
+@keyframes nameFloat{
+  0%,100%{
+    transform:translateY(0) rotate(-1deg)
+  }
+
+  50%{
+    transform:translateY(-5px) rotate(1deg)
+  }
+}
+
+.divider{
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:.7em;
+  margin:18px 0
+}
+
+.date-line{
   font-family:'Cormorant Garamond',serif;
-  font-size:23px;
-  margin-bottom:18px;
+  font-size:21px;
+  letter-spacing:.08em;
+  color:var(--white)
 }
 
-.confirmation-card p{
-  color:var(--silver);
-  font-size:12.5px;
-  line-height:1.8;
+.quince-sub{
+  max-width:430px;
+  margin:8px auto 0;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:18px;
+  line-height:1.6;
+  color:var(--silver)
 }
 
-.confirmation-card .photo-invite{
-  margin-top:18px;
+.scroll-cue{
+  position:absolute;
+  bottom:30px;
+  color:var(--gold);
+  font-size:21px;
+  animation:bounce 2.3s ease-in-out infinite
+}
+
+@keyframes bounce{
+  0%,100%{
+    transform:translateY(0)
+  }
+
+  50%{
+    transform:translateY(10px)
+  }
+}
+
+
+/* TITULOS */
+
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-weight:500;
+  font-size:clamp(32px,7vw,44px);
   color:var(--gold-light);
+  margin-bottom:35px
+}
+
+.section-title::after{
+  content:"✦";
+  display:block;
+  color:var(--gold);
+  font-family:Montserrat,sans-serif;
+  font-size:13px;
+  margin-top:13px
+}
+
+
+/* COUNTDOWN */
+
+.timer{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap
+}
+
+.timer-box{
+  width:78px;
+  padding:18px 5px 14px;
+  border:1px solid rgba(211,175,109,.35);
+  border-radius:6px;
+  background:linear-gradient(
+    145deg,
+    rgba(211,175,109,.10),
+    rgba(255,255,255,.015)
+  );
+  box-shadow:0 12px 30px rgba(0,0,0,.18)
+}
+
+.timer-number{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;
+  font-weight:600;
+  color:var(--gold-light)
+}
+
+.timer-label{
+  display:block;
+  margin-top:5px;
+  font-size:9px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--silver)
+}
+
+
+/* DETALLES */
+
+.detail-card{
+  margin:18px 0;
+  padding:28px 22px;
+  border:1px solid rgba(211,175,109,.28);
+  border-radius:7px;
+  background:linear-gradient(
+    145deg,
+    rgba(211,175,109,.07),
+    rgba(255,255,255,.01)
+  );
+  box-shadow:0 12px 35px rgba(0,0,0,.15)
+}
+
+.detail-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:22px;
+  font-weight:500;
+  color:var(--gold-light);
+  margin-bottom:9px
+}
+
+.detail-card p{
+  font-size:14px;
+  line-height:1.8;
+  color:var(--silver)
+}
+
+.btn-gold{
+  display:inline-block;
+  margin-top:18px;
+  padding:12px 28px;
+  border:1px solid var(--gold);
+  border-radius:3px;
+  color:var(--gold-light);
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  transition:.3s ease
+}
+
+.btn-gold:hover{
+  background:var(--gold);
+  color:var(--navy-deep)
+}
+
+
+/* VESTIMENTA */
+
+.dress-intro{
+  max-width:510px;
+  margin:0 auto 25px;
   font-family:'Cormorant Garamond',serif;
   font-style:italic;
   font-size:20px;
-  line-height:1.5;
+  line-height:1.7;
+  color:var(--white)
 }
 
-.confirmation-photo-btn{
-  display:block;
-  width:100%;
-  margin-top:22px;
-  padding:14px 18px;
+.dress-badge{
+  display:inline-block;
+  padding:17px 30px;
+  margin-bottom:22px;
   border:1px solid var(--gold);
+  background:linear-gradient(
+    135deg,
+    rgba(211,175,109,.12),
+    rgba(242,223,174,.025)
+  );
+  box-shadow:0 12px 35px rgba(0,0,0,.2)
+}
+
+.dress-badge small{
+  display:block;
+  margin-bottom:6px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:500;
+  letter-spacing:.3em
+}
+
+.dress-badge strong{
+  color:var(--gold-light);
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  font-weight:500;
+  letter-spacing:.08em
+}
+
+.avoid-text{
+  max-width:480px;
+  margin:auto;
+  font-size:12px;
+  line-height:1.8;
+  color:var(--silver)
+}
+
+.avoid-text strong{
+  color:var(--gold-light)
+}
+
+.swatches{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px
+}
+
+.swatches span{
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  position:relative;
+  border:1px solid rgba(255,255,255,.4)
+}
+
+.swatches span::after{
+  content:"×";
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  font-size:15px;
+  text-shadow:0 0 4px #000
+}
+
+.sw-blue{
+  background:#1c3fae
+}
+
+.sw-gold{
+  background:#c8a24a
+}
+
+
+/* RSVP */
+
+.rsvp-deadline{
+  margin-bottom:25px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:17px;
+  color:var(--gold-light)
+}
+
+form{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  text-align:left
+}
+
+.field-label{
+  display:block;
+  margin-bottom:6px;
+  color:var(--gold-light);
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase
+}
+
+.field-help{
+  font-size:10px;
+  line-height:1.6;
+  color:var(--silver);
+  opacity:.75;
+  margin-top:5px
+}
+
+input[type=text],
+input[type=number],
+textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid rgba(211,175,109,.38);
+  border-radius:4px;
+  outline:none;
+  background:rgba(246,247,251,.045);
+  color:var(--white);
+  font-family:'Montserrat',sans-serif;
+  font-size:14px;
+  transition:.25s ease
+}
+
+input:focus,
+textarea:focus{
+  border-color:var(--gold);
+  background:rgba(246,247,251,.07)
+}
+
+.radio-row{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap
+}
+
+.radio-row label{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  color:var(--white);
+  font-size:13px
+}
+
+.radio-row input{
+  width:auto
+}
+
+.menu-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px
+}
+
+.menu-item{
+  padding:13px;
+  border:1px solid rgba(211,175,109,.25);
+  border-radius:5px;
+  background:rgba(211,175,109,.035)
+}
+
+.menu-item .field-label{
+  margin-bottom:7px
+}
+
+.menu-total{
+  margin-top:9px;
+  padding:11px 12px;
+  border-radius:4px;
+  text-align:center;
+  background:rgba(211,175,109,.06);
+  font-size:11px;
+  color:var(--silver)
+}
+
+.menu-total strong{
+  color:var(--gold-light)
+}
+
+.menu-total.invalid{
+  border:1px solid rgba(231,162,162,.55);
+  color:var(--danger)
+}
+
+.menu-total.valid{
+  border:1px solid rgba(155,216,176,.35);
+  color:var(--success)
+}
+
+.submit-btn{
+  margin-top:5px;
+  padding:14px;
+  border:0;
   border-radius:4px;
   background:linear-gradient(
     120deg,
@@ -299,79 +540,340 @@ input:focus,textarea:focus{border-color:var(--gold);background:rgba(246,247,251,
   color:var(--navy-deep);
   font-size:11px;
   font-weight:600;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  cursor:pointer
+}
+
+.submit-btn:disabled{
+  opacity:.55;
+  cursor:wait
+}
+
+.rsvp-note,
+.photo-note{
+  text-align:center;
+  color:var(--silver);
+  font-size:11.5px;
+  line-height:1.7;
+  opacity:.75
+}
+
+.thanks{
+  display:none;
+  margin-top:12px;
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:20px;
+  color:var(--gold-light)
+}
+
+.status-message{
+  display:none;
+  padding:12px;
+  border-radius:5px;
+  text-align:center;
+  font-size:12px;
+  line-height:1.6
+}
+
+.status-message.success{
+  display:block;
+  border:1px solid rgba(155,216,176,.4);
+  background:rgba(155,216,176,.06);
+  color:var(--success)
+}
+
+.status-message.error{
+  display:block;
+  border:1px solid rgba(231,162,162,.45);
+  background:rgba(231,162,162,.06);
+  color:var(--danger)
+}
+
+
+/* CARTEL PARA FOTOS */
+
+.photo-invite{
+  display:none;
+  margin-top:18px;
+  padding:22px 18px;
+  border:1px solid rgba(211,175,109,.38);
+  border-radius:6px;
+  background:linear-gradient(
+    145deg,
+    rgba(211,175,109,.09),
+    rgba(255,255,255,.015)
+  );
+  box-shadow:0 12px 30px rgba(0,0,0,.16);
+  text-align:center
+}
+
+.photo-invite-title{
+  display:block;
+  margin-bottom:7px;
+  color:var(--gold-light);
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:22px
+}
+
+.photo-invite-text{
+  display:block;
+  margin-bottom:15px;
+  color:var(--silver);
+  font-size:11.5px;
+  line-height:1.7
+}
+
+.photo-choose-btn{
+  display:inline-block;
+  width:100%;
+  padding:13px 20px;
+  border:1px solid var(--gold);
+  border-radius:3px;
+  background:linear-gradient(
+    120deg,
+    rgba(211,175,109,.16),
+    rgba(242,223,174,.06)
+  );
+  color:var(--gold-light);
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
+  font-weight:600;
   letter-spacing:.18em;
   text-transform:uppercase;
   cursor:pointer;
+  transition:.3s ease
 }
 
-.confirmation-close{
-  margin-top:14px;
-  padding:7px 12px;
-  border:0;
-  background:transparent;
-  color:var(--silver);
-  font-family:'Montserrat',sans-serif;
-  font-size:10px;
-  letter-spacing:.12em;
-  cursor:pointer;
-  opacity:.75;
+.photo-choose-btn:hover{
+  background:var(--gold);
+  color:var(--navy-deep)
 }
 
-.confirmation-close:hover{
-  color:var(--gold-light);
-  opacity:1;
+.photo-choose-btn:active{
+  transform:scale(.99)
 }
+
 
 /* FOTOS */
-.photo-upload-box{padding:29px 20px;border:1px dashed rgba(211,175,109,.55);border-radius:7px;background:rgba(211,175,109,.035)}
-.photo-upload-box p{font-size:13px;line-height:1.6}
-.file-label{
-  display:inline-block;margin-top:15px;padding:12px 26px;border:1px solid var(--gold);border-radius:3px;
-  color:var(--gold-light);font-size:11px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer
-}
-#photoInput{display:none}
-.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px;margin-top:17px}
-.preview-item{position:relative;aspect-ratio:1;overflow:hidden;border-radius:4px;border:1px solid rgba(211,175,109,.3);background:#050a1f}
-.preview-item img{width:100%;height:100%;object-fit:cover;display:block}
-.remove-photo{
-  position:absolute;top:5px;right:5px;width:27px;height:27px;padding:0;border:1px solid rgba(255,255,255,.7);
-  border-radius:50%;background:rgba(5,10,31,.88);color:var(--gold-light);font-size:20px;line-height:24px;cursor:pointer;z-index:2
-}
-.photo-count{margin-top:12px;font-size:11px;color:var(--silver)}
-.upload-progress{display:none;margin-top:14px}
-.progress-track{height:5px;border-radius:20px;background:rgba(255,255,255,.12);overflow:hidden}
-.progress-bar{height:100%;width:0;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));transition:width .2s ease}
-.progress-text{margin-top:7px;text-align:center;font-size:10px;color:var(--silver)}
 
-/* MÚSICA: SOLO BOTÓN, SIN CUADRADO */
-.music-player{display:none!important}
+.photo-upload-box{
+  padding:29px 20px;
+  border:1px dashed rgba(211,175,109,.55);
+  border-radius:7px;
+  background:rgba(211,175,109,.035)
+}
+
+.photo-upload-box p{
+  font-size:13px;
+  line-height:1.6
+}
+
+.file-label{
+  display:inline-block;
+  margin-top:15px;
+  padding:12px 26px;
+  border:1px solid var(--gold);
+  border-radius:3px;
+  color:var(--gold-light);
+  font-size:11px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  cursor:pointer
+}
+
+#photoInput{
+  display:none
+}
+
+.preview-grid{
+  display:grid;
+  grid-template-columns:repeat(
+    auto-fill,
+    minmax(82px,1fr)
+  );
+  gap:8px;
+  margin-top:17px
+}
+
+.preview-item{
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+  border-radius:4px;
+  border:1px solid rgba(211,175,109,.3);
+  background:#050a1f
+}
+
+.preview-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block
+}
+
+.remove-photo{
+  position:absolute;
+  top:5px;
+  right:5px;
+  width:27px;
+  height:27px;
+  padding:0;
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:50%;
+  background:rgba(5,10,31,.88);
+  color:var(--gold-light);
+  font-size:20px;
+  line-height:24px;
+  cursor:pointer;
+  z-index:2
+}
+
+.photo-count{
+  margin-top:12px;
+  font-size:11px;
+  color:var(--silver)
+}
+
+.upload-progress{
+  display:none;
+  margin-top:14px
+}
+
+.progress-track{
+  height:5px;
+  border-radius:20px;
+  background:rgba(255,255,255,.12);
+  overflow:hidden
+}
+
+.progress-bar{
+  height:100%;
+  width:0;
+  background:linear-gradient(
+    90deg,
+    var(--gold-dark),
+    var(--gold-light)
+  );
+  transition:width .2s ease
+}
+
+.progress-text{
+  margin-top:7px;
+  text-align:center;
+  font-size:10px;
+  color:var(--silver)
+}
+
+
+/* MÚSICA */
+
+.music-player{
+  display:none!important
+}
+
 #musicToggle{
-  position:fixed;right:20px;bottom:20px;z-index:20;width:52px;height:52px;display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--gold);border-radius:50%;background:rgba(10,20,64,.92);color:var(--gold-light);font-size:19px;cursor:pointer;
-  backdrop-filter:blur(8px);box-shadow:0 8px 25px rgba(0,0,0,.3);transition:.3s ease
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:20;
+  width:52px;
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  background:rgba(10,20,64,.92);
+  color:var(--gold-light);
+  font-size:19px;
+  cursor:pointer;
+  backdrop-filter:blur(8px);
+  box-shadow:0 8px 25px rgba(0,0,0,.3);
+  transition:.3s ease
 }
-#musicToggle:hover{transform:scale(1.05)}
-#musicToggle.playing{animation:musicPulse 1.8s ease-in-out infinite}
+
+#musicToggle:hover{
+  transform:scale(1.05)
+}
+
+#musicToggle.playing{
+  animation:musicPulse 1.8s ease-in-out infinite
+}
+
 @keyframes musicPulse{
-  0%,100%{box-shadow:0 0 0 0 rgba(211,175,109,.35)}
-  50%{box-shadow:0 0 0 9px rgba(211,175,109,0)}
+  0%,100%{
+    box-shadow:0 0 0 0 rgba(211,175,109,.35)
+  }
+
+  50%{
+    box-shadow:0 0 0 9px rgba(211,175,109,0)
+  }
 }
+
 
 /* FOOTER */
-footer{padding:70px 24px 90px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--silver)}
-footer .signature{display:block;margin-top:10px;color:var(--gold-light);font-size:30px}
+
+footer{
+  padding:70px 24px 90px;
+  text-align:center;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:19px;
+  color:var(--silver)
+}
+
+footer .signature{
+  display:block;
+  margin-top:10px;
+  color:var(--gold-light);
+  font-size:30px
+}
+
 
 /* RESPONSIVE */
+
 @media(max-width:430px){
-  section{padding:78px 18px}
-  .date-line{font-size:18px}
-  .quince-sub{font-size:17px}
-  .radio-row{flex-direction:column;gap:10px}
-  .dress-badge strong{font-size:25px}
-  .menu-grid{grid-template-columns:1fr}
+
+  section{
+    padding:78px 18px
+  }
+
+  .date-line{
+    font-size:18px
+  }
+
+  .quince-sub{
+    font-size:17px
+  }
+
+  .radio-row{
+    flex-direction:column;
+    gap:10px
+  }
+
+  .dress-badge strong{
+    font-size:25px
+  }
+
+  .menu-grid{
+    grid-template-columns:1fr
+  }
+
 }
+
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important}
+
+  *,
+  *::before,
+  *::after{
+    animation:none!important;
+    scroll-behavior:auto!important
+  }
+
 }
 </style>
 </head>
@@ -382,89 +884,160 @@ footer .signature{display:block;margin-top:10px;color:var(--gold-light);font-siz
 
 <div class="wrap">
 
+
 <!-- HERO -->
+
 <section class="hero">
 
   <svg class="crown" viewBox="0 0 200 90">
+
     <path d="M20,80 L20,45 L50,65 L100,20 L150,65 L180,45 L180,80 Z"/>
+
     <circle cx="100" cy="20" r="4"/>
     <circle cx="20" cy="45" r="3"/>
     <circle cx="180" cy="45" r="3"/>
+
   </svg>
 
-  <p class="eyebrow">Mis Quince Años</p>
+  <p class="eyebrow">
+    Mis Quince Años
+  </p>
 
-  <h1 class="name">Aluhe</h1>
+  <h1 class="name">
+    Aluhe
+  </h1>
 
-  <p class="divider">✦ ✦ ✦</p>
+  <p class="divider">
+    ✦ ✦ ✦
+  </p>
 
-  <p class="date-line">10 de octubre de 2026 · 21:00 hs</p>
+  <p class="date-line">
+    10 de octubre de 2026 · 21:00 hs
+  </p>
 
   <p class="quince-sub">
     Bajo un cielo de estrellas,
     te invito a celebrar conmigo...
   </p>
 
-  <div class="scroll-cue">↓</div>
+  <div class="scroll-cue">
+    ↓
+  </div>
 
 </section>
+
 
 <!-- COUNTDOWN -->
+
 <section>
-  <h2 class="section-title">Faltan</h2>
+
+  <h2 class="section-title">
+    Faltan
+  </h2>
 
   <div class="timer">
+
     <div class="timer-box">
-      <span class="timer-number" id="d">00</span>
-      <span class="timer-label">Días</span>
+      <span class="timer-number" id="d">
+        00
+      </span>
+
+      <span class="timer-label">
+        Días
+      </span>
     </div>
+
     <div class="timer-box">
-      <span class="timer-number" id="h">00</span>
-      <span class="timer-label">Horas</span>
+      <span class="timer-number" id="h">
+        00
+      </span>
+
+      <span class="timer-label">
+        Horas
+      </span>
     </div>
+
     <div class="timer-box">
-      <span class="timer-number" id="m">00</span>
-      <span class="timer-label">Min</span>
+      <span class="timer-number" id="m">
+        00
+      </span>
+
+      <span class="timer-label">
+        Min
+      </span>
     </div>
+
     <div class="timer-box">
-      <span class="timer-number" id="s">00</span>
-      <span class="timer-label">Seg</span>
+      <span class="timer-number" id="s">
+        00
+      </span>
+
+      <span class="timer-label">
+        Seg
+      </span>
     </div>
+
   </div>
+
 </section>
 
+
 <!-- DETALLES -->
+
 <section>
-  <h2 class="section-title">Detalles del evento</h2>
+
+  <h2 class="section-title">
+    Detalles del evento
+  </h2>
 
   <div class="detail-card">
-    <h3>Fecha y hora</h3>
+
+    <h3>
+      Fecha y hora
+    </h3>
+
     <p>
       Sábado 10 de octubre de 2026<br>
       21:00 hs
     </p>
+
   </div>
 
+
   <div class="detail-card">
-    <h3>Lugar</h3>
+
+    <h3>
+      Lugar
+    </h3>
+
     <p>
       La Loma Eventos<br>
       Pedro Dreyer 1250<br>
       Monte Grande, Buenos Aires
     </p>
 
-    <a class="btn-gold"
-       href="https://maps.app.goo.gl/KcfT2w4gXJCwHhg29?g_st=aw"
-       target="_blank"
-       rel="noopener">
+    <a
+      class="btn-gold"
+      href="https://maps.app.goo.gl/KcfT2w4gXJCwHhg29?g_st=aw"
+      target="_blank"
+      rel="noopener">
+
       Ver ubicación
+
     </a>
+
   </div>
+
 </section>
 
+
 <!-- VESTIMENTA -->
+
 <section>
-  <h2 class="section-title">Código de vestimenta</h2>
+
+  <h2 class="section-title">
+    Código de vestimenta
+  </h2>
 
   <p class="dress-intro">
     Queremos compartir una noche especial
@@ -472,28 +1045,45 @@ footer .signature{display:block;margin-top:10px;color:var(--gold-light);font-siz
   </p>
 
   <div class="dress-badge">
-    <small>VESTIMENTA</small>
-    <strong>ELEGANTE SPORT</strong>
+
+    <small>
+      VESTIMENTA
+    </small>
+
+    <strong>
+      ELEGANTE SPORT
+    </strong>
+
   </div>
 
   <p class="avoid-text">
+
     Les pedimos evitar el
     <strong>azul</strong>
     y el
     <strong>dorado</strong>,
     ya que serán los tonos reservados
     para la celebración.
+
   </p>
 
   <div class="swatches">
+
     <span class="sw-blue"></span>
     <span class="sw-gold"></span>
+
   </div>
+
 </section>
 
+
 <!-- RSVP -->
+
 <section>
-  <h2 class="section-title">Confirmar asistencia</h2>
+
+  <h2 class="section-title">
+    Confirmar asistencia
+  </h2>
 
   <p class="rsvp-deadline">
     Por favor confirmar antes del 05/09/2026
@@ -501,49 +1091,107 @@ footer .signature{display:block;margin-top:10px;color:var(--gold-light);font-siz
 
   <form id="rsvpForm">
 
-    <div>
-      <label class="field-label" for="fname">
-        Nombre y apellido
-      </label>
-      <input type="text" id="fname" autocomplete="name" required>
-    </div>
 
     <div>
-      <label class="field-label" for="fguests">
+
+      <label
+        class="field-label"
+        for="fname">
+
+        Nombre y apellido
+
+      </label>
+
+      <input
+        type="text"
+        id="fname"
+        autocomplete="name"
+        required>
+
+    </div>
+
+
+    <div>
+
+      <label
+        class="field-label"
+        for="fguests">
+
         Cantidad de personas
-      </label> 
-       <p class="field-help">
+
+      </label>
+
+      <p class="field-help">
         Indicá la cantidad total de personas de tu grupo familiar que asistirán.
       </p>
-      <input type="number" id="fguests" min="1" value="1" required>
-     
+
+      <input
+        type="number"
+        id="fguests"
+        min="1"
+        value="1"
+        required>
+
     </div>
 
+
     <div>
-      <label class="field-label" for="fchildren">
-         Si hay menores de 10 años en tu familia, indicá cuántos. Si no, colocá 0.
+
+      <label
+        class="field-label"
+        for="fchildren">
+
+        Si hay menores de 10 años en tu familia, indicá cuántos. Si no, colocá 0.
+
       </label>
-      <input type="number" id="fchildren" min="0" value="0" required>
-      
+
+      <input
+        type="number"
+        id="fchildren"
+        min="0"
+        value="0"
+        required>
+
     </div>
 
+
     <div>
+
       <label class="field-label">
+
         ¿Asistirás?
+
       </label>
 
       <div class="radio-row">
+
         <label>
-          <input type="radio" name="attend" value="Sí, asistiré" checked>
+
+          <input
+            type="radio"
+            name="attend"
+            value="Sí, asistiré"
+            checked>
+
           Sí, asistiré
+
         </label>
 
         <label>
-          <input type="radio" name="attend" value="No podré asistir">
+
+          <input
+            type="radio"
+            name="attend"
+            value="No podré asistir">
+
           No podré asistir
+
         </label>
+
       </div>
+
     </div>
+
 
     <div id="menuSection">
 
@@ -551,228 +1199,360 @@ footer .signature{display:block;margin-top:10px;color:var(--gold-light);font-siz
         Elección de menú
       </label>
 
-      <p class="field-help" style="margin-bottom:10px;">
+      <p
+        class="field-help"
+        style="margin-bottom:10px;">
+
         Indicar si usted o un integrante de su grupo familiar necesita un menú especial.
         La suma de platos debe coincidir con la cantidad de integrantes del grupo familiar.
+
       </p>
 
       <div class="menu-grid">
 
-        <div class="menu-item">
-          <label class="field-label" for="menuNormal">
-            Menú normal 
-          </label>
-          <input type="number" id="menuNormal" min="0" value="1">
-        </div>
 
         <div class="menu-item">
-          <label class="field-label" for="menuCeliaco">
+
+          <label
+            class="field-label"
+            for="menuNormal">
+
+            Menú normal
+
+          </label>
+
+          <input
+            type="number"
+            id="menuNormal"
+            min="0"
+            value="1">
+
+        </div>
+
+
+        <div class="menu-item">
+
+          <label
+            class="field-label"
+            for="menuCeliaco">
+
             Menú para celíacos
+
           </label>
-          <input type="number" id="menuCeliaco" min="0" value="0">
+
+          <input
+            type="number"
+            id="menuCeliaco"
+            min="0"
+            value="0">
+
         </div>
 
+
         <div class="menu-item">
-          <label class="field-label" for="menuSinSal">
+
+          <label
+            class="field-label"
+            for="menuSinSal">
+
             Menú sin sal
+
           </label>
-          <input type="number" id="menuSinSal" min="0" value="0">
+
+          <input
+            type="number"
+            id="menuSinSal"
+            min="0"
+            value="0">
+
         </div>
 
+
         <div class="menu-item">
-          <label class="field-label" for="menuVegetariano">
+
+          <label
+            class="field-label"
+            for="menuVegetariano">
+
             Menú vegetariano
+
           </label>
-          <input type="number" id="menuVegetariano" min="0" value="0">
+
+          <input
+            type="number"
+            id="menuVegetariano"
+            min="0"
+            value="0">
+
         </div>
 
       </div>
 
-      <div class="menu-total" id="menuTotal">
-        Menús seleccionados: <strong id="menuTotalNumber">1</strong>
-        / <strong id="guestTotalNumber">1</strong>
+
+      <div
+        class="menu-total"
+        id="menuTotal">
+
+        Menús seleccionados:
+        <strong id="menuTotalNumber">
+          1
+        </strong>
+        /
+        <strong id="guestTotalNumber">
+          1
+        </strong>
+
       </div>
 
     </div>
+
 
     <div>
-      <label class="field-label" for="fmsg">
+
+      <label
+        class="field-label"
+        for="fmsg">
+
         Mensaje para Aluhe (opcional)
+
       </label>
-      <textarea id="fmsg" rows="3"></textarea>
+
+      <textarea
+        id="fmsg"
+        rows="3"></textarea>
+
     </div>
 
-    <button type="submit" class="submit-btn" id="rsvpSubmit">
+
+    <button
+      type="submit"
+      class="submit-btn"
+      id="rsvpSubmit">
+
       Confirmar asistencia
+
     </button>
+
 
     <p class="rsvp-note">
+
       Tu confirmación se guardará directamente en la lista de invitados.
       No se abrirá el correo ni WhatsApp.
+
     </p>
 
-    <div class="status-message" id="rsvpStatus"></div>
-
-    <p class="thanks" id="thanksMsg">
-  ¡Gracias por confirmar!<br>
-  Te esperamos ✦
-</p>
-
-<button
-  type="button"
-  class="photo-cta"
-  id="photoCta">
-  Compartir mis fotos ✦
-</button>
-
-  </form>
-</section>
-
-<!-- CARTEL POST-CONFIRMACIÓN -->
-
-<div
-  class="confirmation-overlay"
-  id="confirmationOverlay"
->
-
-  <div
-    class="confirmation-card"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="confirmationTitle"
-  >
-
-    <div class="confirmation-symbol">
-      ✦ ✦ ✦
-    </div>
-
-    <h3 id="confirmationTitle">
-      ¡Confirmación recibida!
-    </h3>
 
     <div
-      class="confirmation-name"
-      id="confirmationName"
-    ></div>
+      class="status-message"
+      id="rsvpStatus"></div>
 
-    <p>
-      Gracias por confirmar tu asistencia.
+
+    <p
+      class="thanks"
+      id="thanksMsg">
+
+      ¡Gracias por confirmar!<br>
+      Te esperamos ✦
+
     </p>
 
-    <p class="photo-invite">
-      Ahora queremos pedirte<br>
-      una última cosa...
-    </p>
 
-    <p>
-      📸 ¿Tenés alguna foto especial con Aluhe?
-      Compartila para ayudarnos a preparar
-      una sorpresa para esa noche.
-    </p>
+    <!-- INVITACIÓN A FOTOS -->
 
-    <button
-      type="button"
-      class="confirmation-photo-btn"
-      id="confirmationPhotoBtn"
-    >
-      📸 Compartir mis fotos
-    </button>
+    <div
+      class="photo-invite"
+      id="photoInvite">
 
-    <button
-      type="button"
-      class="confirmation-close"
-      id="confirmationClose"
-    >
-      Continuar navegando
-    </button>
+      <span class="photo-invite-title">
+        Un recuerdo especial ✦
+      </span>
 
-  </div>
+      <span class="photo-invite-text">
+        ¿Nos ayudás a crear un recuerdo para Aluhe?
+        Elegí las fotos que quieras compartir.
+      </span>
 
-</div>
+      <button
+        type="button"
+        class="photo-choose-btn"
+        id="photoChooseBtn">
+
+        Elegir fotos ✦
+
+      </button>
+
+    </div>
+
+
+  </form>
+
+</section>
+
 
 <!-- FOTOS -->
-<section>
-  <h2 class="section-title">Compartí tus fotos con Aluhe</h2>
 
-  <p class="quince-sub" style="margin-bottom:22px;">
+<section id="photosSection">
+
+  <h2 class="section-title">
+    Compartí tus fotos con Aluhe
+  </h2>
+
+  <p
+    class="quince-sub"
+    style="margin-bottom:22px;">
+
     Subí esas fotos junto a ella
     para armar un video sorpresa
     el día del evento.
+
   </p>
+
 
   <div class="photo-upload-box">
 
+
     <p>
+
       Elegí una o varias fotos desde tu celular o computadora.
       Podrás eliminar cualquiera antes de enviarlas.
+
     </p>
 
-    <label for="photoInput" class="file-label">
+
+    <label
+      for="photoInput"
+      class="file-label">
+
       Elegir fotos
+
     </label>
 
-    <input type="file"
-           id="photoInput"
-           accept="image/*"
-           multiple>
 
-    <div class="preview-grid" id="previewGrid"></div>
+    <input
+      type="file"
+      id="photoInput"
+      accept="image/*"
+      multiple>
 
-    <p class="photo-count" id="photoCount">
-      No hay fotos seleccionadas.
-    </p>
 
-    <div class="upload-progress" id="uploadProgress">
-      <div class="progress-track">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
-      <div class="progress-text" id="progressText">
-        Preparando fotos...
-      </div>
+    <div
+      class="preview-grid"
+      id="previewGrid">
     </div>
 
-    <button type="button"
-            class="submit-btn"
-            id="photoSubmit"
-            style="width:100%;margin-top:18px;">
+
+    <p
+      class="photo-count"
+      id="photoCount">
+
+      No hay fotos seleccionadas.
+
+    </p>
+
+
+    <div
+      class="upload-progress"
+      id="uploadProgress">
+
+      <div class="progress-track">
+
+        <div
+          class="progress-bar"
+          id="progressBar">
+        </div>
+
+      </div>
+
+      <div
+        class="progress-text"
+        id="progressText">
+
+        Preparando fotos...
+
+      </div>
+
+    </div>
+
+
+    <button
+      type="button"
+      class="submit-btn"
+      id="photoSubmit"
+      style="width:100%;margin-top:18px;">
+
       Enviar fotos
+
     </button>
 
-    <div class="status-message" id="photoStatus"></div>
 
-    <p class="thanks" id="photoThanks">
+    <div
+      class="status-message"
+      id="photoStatus">
+    </div>
+
+
+    <p
+      class="thanks"
+      id="photoThanks">
+
       ¡Gracias por compartir tus fotos! ✦
+
     </p>
+
 
   </div>
 
-  <p class="photo-note" style="margin-top:16px;">
+
+  <p
+    class="photo-note"
+    style="margin-top:16px;">
+
     Las fotos se guardarán directamente en el espacio privado
     de Aluhe. No se abrirá WhatsApp ni el correo.
+
   </p>
+
 </section>
 
+
 <!-- FOOTER -->
+
 <footer>
+
   Con todo mi cariño,
   los espero para festejar juntos
   esta noche inolvidable.
 
-  <span class="signature">Aluhe</span>
+  <span class="signature">
+    Aluhe
+  </span>
+
 </footer>
+
 
 </div>
 
-<!-- REPRODUCTOR OCULTO -->
-<div class="music-player" id="musicPlayer"></div>
 
-<button id="musicToggle"
-        aria-label="Reproducir música"
-        title="Reproducir música">
+<!-- REPRODUCTOR OCULTO -->
+
+<div
+  class="music-player"
+  id="musicPlayer">
+</div>
+
+
+<button
+  id="musicToggle"
+  aria-label="Reproducir música"
+  title="Reproducir música">
+
   ♪
+
 </button>
 
+
 <script>
+
 /* =========================
    CONFIGURACIÓN
 ========================= */
@@ -792,6 +1572,7 @@ const target =
   new Date(
     '2026-10-10T21:00:00-03:00'
   ).getTime();
+
 
 function updateCountdown(){
 
@@ -821,6 +1602,7 @@ function updateCountdown(){
       (difference % 60000) / 1000
     );
 
+
   document.getElementById('d').textContent =
     String(days).padStart(2,'0');
 
@@ -832,10 +1614,16 @@ function updateCountdown(){
 
   document.getElementById('s').textContent =
     String(seconds).padStart(2,'0');
+
 }
 
+
 updateCountdown();
-setInterval(updateCountdown,1000);
+
+setInterval(
+  updateCountdown,
+  1000
+);
 
 
 /* =========================
@@ -845,37 +1633,25 @@ setInterval(updateCountdown,1000);
 const rsvpForm =
   document.getElementById('rsvpForm');
 
-  const photoCta =
-  document.getElementById('photoCta');
-
-const photoSection =
-  document.getElementById('photoSubmit')
-    .closest('section');
-
-photoCta.addEventListener(
-  'click',
-  function(){
-
-    photoSection.scrollIntoView({
-      behavior:'smooth',
-      block:'start'
-    });
-
-  }
-);
-
 const guestInput =
   document.getElementById('fguests');
 
 const childInput =
   document.getElementById('fchildren');
 
+
 const menuInputs = [
+
   document.getElementById('menuNormal'),
+
   document.getElementById('menuCeliaco'),
+
   document.getElementById('menuSinSal'),
+
   document.getElementById('menuVegetariano')
+
 ];
+
 
 const menuTotalBox =
   document.getElementById('menuTotal');
@@ -889,10 +1665,27 @@ const guestTotalNumber =
 const menuSection =
   document.getElementById('menuSection');
 
+
 const attendInputs =
   document.querySelectorAll(
     'input[name="attend"]'
   );
+
+
+/* ELEMENTOS DEL CARTEL DE FOTOS */
+
+const photoInvite =
+  document.getElementById('photoInvite');
+
+const photoChooseBtn =
+  document.getElementById('photoChooseBtn');
+
+const photoInput =
+  document.getElementById('photoInput');
+
+const photosSection =
+  document.getElementById('photosSection');
+
 
 function getMenuTotal(){
 
@@ -911,6 +1704,7 @@ function getMenuTotal(){
 
 }
 
+
 function updateMenuTotal(){
 
   const guests =
@@ -922,16 +1716,19 @@ function updateMenuTotal(){
   const total =
     getMenuTotal();
 
+
   menuTotalNumber.textContent =
     total;
 
   guestTotalNumber.textContent =
     guests;
 
+
   menuTotalBox.classList.remove(
     'valid',
     'invalid'
   );
+
 
   if(total === guests){
 
@@ -950,10 +1747,12 @@ function updateMenuTotal(){
 
 }
 
+
 guestInput.addEventListener(
   'input',
   updateMenuTotal
 );
+
 
 menuInputs.forEach(
   function(input){
@@ -965,6 +1764,7 @@ menuInputs.forEach(
 
   }
 );
+
 
 function isAttending(){
 
@@ -979,19 +1779,24 @@ function isAttending(){
 
 }
 
+
 function updateAttendanceFields(){
 
   const attending =
     isAttending();
 
+
   menuSection.style.display =
     attending ? 'block' : 'none';
+
 
   if(!attending){
 
     menuInputs.forEach(
       function(input){
+
         input.value = 0;
+
       }
     );
 
@@ -1008,9 +1813,11 @@ function updateAttendanceFields(){
 
   }
 
+
   updateMenuTotal();
 
 }
+
 
 attendInputs.forEach(
   function(input){
@@ -1022,6 +1829,7 @@ attendInputs.forEach(
 
   }
 );
+
 
 updateMenuTotal();
 
@@ -1035,18 +1843,12 @@ async function sendToGoogle(data){
   const formData =
     new URLSearchParams();
 
+
   formData.append(
     'payload',
     JSON.stringify(data)
   );
 
-  /*
-    Apps Script puede redirigir la respuesta a otro dominio.
-    Usamos no-cors para que el navegador pueda enviar
-    el formulario sin abrir correo/WhatsApp ni bloquear
-    la petición por CORS. La respuesta no es legible,
-    pero el POST sí llega al Apps Script.
-  */
 
   await fetch(
     SCRIPT_URL,
@@ -1056,6 +1858,7 @@ async function sendToGoogle(data){
       body:formData
     }
   );
+
 
   return {
     success:true
@@ -1074,20 +1877,25 @@ rsvpForm.addEventListener(
 
     event.preventDefault();
 
+
     const submitButton =
       document.getElementById(
         'rsvpSubmit'
       );
+
 
     const status =
       document.getElementById(
         'rsvpStatus'
       );
 
+
     status.className =
       'status-message';
 
-    status.textContent = '';
+    status.textContent =
+      '';
+
 
     const name =
       document
@@ -1095,11 +1903,13 @@ rsvpForm.addEventListener(
         .value
         .trim();
 
+
     const guests =
       Math.max(
         1,
         Number(guestInput.value) || 1
       );
+
 
     const children =
       Math.max(
@@ -1107,10 +1917,12 @@ rsvpForm.addEventListener(
         Number(childInput.value) || 0
       );
 
+
     const attend =
       document.querySelector(
         'input[name="attend"]:checked'
       ).value;
+
 
     const message =
       document
@@ -1118,7 +1930,9 @@ rsvpForm.addEventListener(
         .value
         .trim();
 
+
     const menu = {
+
       normal:
         Number(menuInputs[0].value) || 0,
 
@@ -1130,13 +1944,16 @@ rsvpForm.addEventListener(
 
       vegetariano:
         Number(menuInputs[3].value) || 0
+
     };
+
 
     const totalMenu =
       menu.normal +
       menu.celiaco +
       menu.sinSal +
       menu.vegetariano;
+
 
     if(
       attend === 'Sí, asistiré' &&
@@ -1146,6 +1963,7 @@ rsvpForm.addEventListener(
       status.className =
         'status-message error';
 
+
       status.textContent =
         'La cantidad de menús (' +
         totalMenu +
@@ -1153,29 +1971,37 @@ rsvpForm.addEventListener(
         guests +
         ').';
 
+
       return;
 
     }
+
 
     if(children > guests){
 
       status.className =
         'status-message error';
 
+
       status.textContent =
         'La cantidad de menores de 10 años no puede superar la cantidad total de personas.';
+
 
       return;
 
     }
 
+
     const menuText =
       attend === 'Sí, asistiré'
+
         ? 'Normal: ' + menu.normal +
           ' | Celíaco: ' + menu.celiaco +
           ' | Sin sal: ' + menu.sinSal +
           ' | Vegetariano: ' + menu.vegetariano
+
         : 'No corresponde';
+
 
     const data = {
 
@@ -1197,11 +2023,13 @@ rsvpForm.addEventListener(
 
     };
 
+
     submitButton.disabled =
       true;
 
     submitButton.textContent =
       'Enviando...';
+
 
     try{
 
@@ -1209,41 +2037,36 @@ rsvpForm.addEventListener(
         data
       );
 
+
       status.className =
         'status-message success';
+
 
       status.textContent =
         '✓ Tu confirmación fue recibida correctamente.';
 
+
       document
-  .getElementById('thanksMsg')
-  .style.display =
-  'block';
+        .getElementById('thanksMsg')
+        .style.display =
+        'block';
 
-photoCta.style.display =
-  'block';
-
-submitButton.textContent =
-  'Confirmación enviada ✓';
 
       /*
-        NUEVO:
-        Mostramos el cartel elegante después
-        de confirmar correctamente.
+        Mostramos el cartel de fotos
+        solamente después de una
+        confirmación exitosa.
       */
 
-      setTimeout(
-        function(){
+      photoInvite.style.display =
+        'block';
 
-          showConfirmationInvite(
-            name
-          );
 
-        },
-        450
-      );
+      submitButton.textContent =
+        'Confirmación enviada ✓';
 
     }
+
 
     catch(error){
 
@@ -1251,14 +2074,18 @@ submitButton.textContent =
         error
       );
 
+
       status.className =
         'status-message error';
+
 
       status.textContent =
         'No pudimos guardar la confirmación. Revisá tu conexión e intentá nuevamente.';
 
+
       submitButton.disabled =
         false;
+
 
       submitButton.textContent =
         'Confirmar asistencia';
@@ -1270,103 +2097,20 @@ submitButton.textContent =
 
 
 /* =========================
-   CARTEL POST-CONFIRMACIÓN
+   ELEGIR FOTOS DESDE
+   EL CARTEL DE CONFIRMACIÓN
 ========================= */
 
-const confirmationOverlay =
-  document.getElementById(
-    'confirmationOverlay'
-  );
-
-const confirmationName =
-  document.getElementById(
-    'confirmationName'
-  );
-
-const confirmationPhotoBtn =
-  document.getElementById(
-    'confirmationPhotoBtn'
-  );
-
-const confirmationClose =
-  document.getElementById(
-    'confirmationClose'
-  );
-
-
-function showConfirmationInvite(name){
-
-  confirmationName.textContent =
-    '¡Gracias, ' + name + '! ✦';
-
-  confirmationOverlay.classList.add(
-    'show'
-  );
-
-  document.body.style.overflow =
-    'hidden';
-
-}
-
-
-function closeConfirmationInvite(){
-
-  confirmationOverlay.classList.remove(
-    'show'
-  );
-
-  document.body.style.overflow =
-    '';
-
-}
-
-
-confirmationPhotoBtn.addEventListener(
+photoChooseBtn.addEventListener(
   'click',
   function(){
 
-    closeConfirmationInvite();
+    /*
+      Abrimos directamente el selector
+      de archivos del dispositivo.
+    */
 
-    const photoSection =
-      document.getElementById(
-        'photoInput'
-      );
-
-    if(photoSection){
-
-      photoSection.scrollIntoView({
-        behavior:'smooth',
-        block:'center'
-      });
-
-    }
-
-  }
-);
-
-
-confirmationClose.addEventListener(
-  'click',
-  function(){
-
-    closeConfirmationInvite();
-
-  }
-);
-
-
-confirmationOverlay.addEventListener(
-  'click',
-  function(event){
-
-    if(
-      event.target ===
-      confirmationOverlay
-    ){
-
-      closeConfirmationInvite();
-
-    }
+    photoInput.click();
 
   }
 );
@@ -1376,59 +2120,66 @@ confirmationOverlay.addEventListener(
    FOTOS
 ========================= */
 
-const photoInput =
-  document.getElementById(
-    'photoInput'
-  );
-
 const previewGrid =
   document.getElementById(
     'previewGrid'
   );
+
 
 const photoCount =
   document.getElementById(
     'photoCount'
   );
 
+
 const photoSubmit =
   document.getElementById(
     'photoSubmit'
   );
+
 
 const photoStatus =
   document.getElementById(
     'photoStatus'
   );
 
+
 const uploadProgress =
   document.getElementById(
     'uploadProgress'
   );
+
 
 const progressBar =
   document.getElementById(
     'progressBar'
   );
 
+
 const progressText =
   document.getElementById(
     'progressText'
   );
 
+
 let selectedPhotos = [];
+
 
 const MAX_PHOTOS =
   10;
 
+
 const MAX_FILE_BYTES =
   12 * 1024 * 1024;
+
 
 const MAX_OUTPUT_BYTES =
   750 * 1024;
 
 
-/* SELECCIONAR FOTOS */
+/* =========================
+   SELECCIONAR FOTOS
+========================= */
 
 photoInput.addEventListener(
   'change',
@@ -1439,9 +2190,11 @@ photoInput.addEventListener(
         photoInput.files
       );
 
+
     const available =
       MAX_PHOTOS -
       selectedPhotos.length;
+
 
     if(files.length > available){
 
@@ -1452,6 +2205,7 @@ photoInput.addEventListener(
       );
 
     }
+
 
     files
       .slice(0,available)
@@ -1468,6 +2222,7 @@ photoInput.addEventListener(
 
           }
 
+
           if(
             file.size >
             MAX_FILE_BYTES
@@ -1483,6 +2238,7 @@ photoInput.addEventListener(
 
           }
 
+
           selectedPhotos.push(
             file
           );
@@ -1490,22 +2246,53 @@ photoInput.addEventListener(
         }
       );
 
-    photoInput.value = '';
+
+    photoInput.value =
+      '';
+
 
     renderPhotos();
+
+
+    /*
+      Después de seleccionar las fotos,
+      llevamos suavemente al usuario
+      a la sección donde aparecen.
+    */
+
+    if(files.length){
+
+      setTimeout(
+        function(){
+
+          photosSection.scrollIntoView({
+            behavior:'smooth',
+            block:'start'
+          });
+
+        },
+        120
+      );
+
+    }
 
   }
 );
 
 
-/* MOSTRAR FOTOS */
+/* =========================
+   MOSTRAR FOTOS
+========================= */
 
 function renderPhotos(){
 
-  previewGrid.innerHTML = '';
+  previewGrid.innerHTML =
+    '';
+
 
   photoCount.textContent =
     selectedPhotos.length
+
       ? selectedPhotos.length +
         ' foto' +
         (
@@ -1520,13 +2307,16 @@ function renderPhotos(){
             : 's'
         ) +
         '.'
+
       : 'No hay fotos seleccionadas.';
+
 
   selectedPhotos.forEach(
     function(file,index){
 
       const reader =
         new FileReader();
+
 
       reader.onload =
         function(event){
@@ -1536,42 +2326,53 @@ function renderPhotos(){
               'div'
             );
 
+
           item.className =
             'preview-item';
+
 
           const image =
             document.createElement(
               'img'
             );
 
+
           image.src =
             event.target.result;
+
 
           image.alt =
             'Foto seleccionada ' +
             (index + 1);
+
 
           const removeButton =
             document.createElement(
               'button'
             );
 
+
           removeButton.type =
             'button';
+
 
           removeButton.className =
             'remove-photo';
 
+
           removeButton.innerHTML =
             '×';
 
+
           removeButton.title =
             'Eliminar foto';
+
 
           removeButton.setAttribute(
             'aria-label',
             'Eliminar foto'
           );
+
 
           removeButton.addEventListener(
             'click',
@@ -1582,24 +2383,29 @@ function renderPhotos(){
                 1
               );
 
+
               renderPhotos();
 
             }
           );
 
+
           item.appendChild(
             image
           );
 
+
           item.appendChild(
             removeButton
           );
+
 
           previewGrid.appendChild(
             item
           );
 
         };
+
 
       reader.readAsDataURL(
         file
@@ -1611,7 +2417,9 @@ function renderPhotos(){
 }
 
 
-/* COMPRIMIR FOTO */
+/* =========================
+   COMPRIMIR FOTO
+========================= */
 
 function compressImage(file){
 
@@ -1620,6 +2428,7 @@ function compressImage(file){
 
       const reader =
         new FileReader();
+
 
       reader.onerror =
         function(){
@@ -1632,11 +2441,13 @@ function compressImage(file){
 
         };
 
+
       reader.onload =
         function(){
 
           const image =
             new Image();
+
 
           image.onload =
             function(){
@@ -1644,11 +2455,14 @@ function compressImage(file){
               const maxDimension =
                 1600;
 
+
               let width =
                 image.width;
 
+
               let height =
                 image.height;
+
 
               if(
                 width >
@@ -1663,10 +2477,12 @@ function compressImage(file){
                     maxDimension / height
                   );
 
+
                 width =
                   Math.round(
                     width * scale
                   );
+
 
                 height =
                   Math.round(
@@ -1675,21 +2491,26 @@ function compressImage(file){
 
               }
 
+
               const canvas =
                 document.createElement(
                   'canvas'
                 );
 
+
               canvas.width =
                 width;
 
+
               canvas.height =
                 height;
+
 
               const context =
                 canvas.getContext(
                   '2d'
                 );
+
 
               context.drawImage(
                 image,
@@ -1699,8 +2520,10 @@ function compressImage(file){
                 height
               );
 
+
               let quality =
                 0.78;
+
 
               function exportImage(){
 
@@ -1719,6 +2542,7 @@ function compressImage(file){
 
                     }
 
+
                     if(
                       blob.size >
                       MAX_OUTPUT_BYTES &&
@@ -1733,10 +2557,12 @@ function compressImage(file){
 
                     }
 
+
                     const base64 =
                       blobToBase64(
                         blob
                       );
+
 
                     base64.then(
                       function(data){
@@ -1768,9 +2594,11 @@ function compressImage(file){
 
               }
 
+
               exportImage();
 
             };
+
 
           image.onerror =
             function(){
@@ -1783,10 +2611,12 @@ function compressImage(file){
 
             };
 
+
           image.src =
             reader.result;
 
         };
+
 
       reader.readAsDataURL(
         file
@@ -1806,11 +2636,13 @@ function blobToBase64(blob){
       const reader =
         new FileReader();
 
+
       reader.onloadend =
         function(){
 
           const result =
             reader.result;
+
 
           resolve(
             String(result)
@@ -1819,8 +2651,10 @@ function blobToBase64(blob){
 
         };
 
+
       reader.onerror =
         reject;
+
 
       reader.readAsDataURL(
         blob
@@ -1832,7 +2666,9 @@ function blobToBase64(blob){
 }
 
 
-/* ENVIAR FOTOS */
+/* =========================
+   ENVIAR FOTOS
+========================= */
 
 photoSubmit.addEventListener(
   'click',
@@ -1844,6 +2680,7 @@ photoSubmit.addEventListener(
     photoStatus.textContent =
       '';
 
+
     if(
       !selectedPhotos.length
     ){
@@ -1851,12 +2688,15 @@ photoSubmit.addEventListener(
       photoStatus.className =
         'status-message error';
 
+
       photoStatus.textContent =
         'Elegí al menos una foto para compartir.';
+
 
       return;
 
     }
+
 
     const name =
       document
@@ -1864,40 +2704,51 @@ photoSubmit.addEventListener(
         .value
         .trim();
 
+
     if(!name){
 
       photoStatus.className =
         'status-message error';
 
+
       photoStatus.textContent =
         'Primero escribí tu nombre y apellido en la sección de confirmación. Así podremos identificar tus fotos.';
+
 
       document
         .getElementById('fname')
         .focus();
 
+
       return;
 
     }
 
+
     photoSubmit.disabled =
       true;
 
+
     photoSubmit.textContent =
-      'Preparando fotos...';
+      'Enviando fotos...';
+
 
     uploadProgress.style.display =
       'block';
 
+
     progressBar.style.width =
       '0%';
+
 
     progressText.textContent =
       'Comprimiendo fotos...';
 
+
     try{
 
       const compressedPhotos = [];
+
 
       for(
         let i = 0;
@@ -1910,9 +2761,11 @@ photoSubmit.addEventListener(
             selectedPhotos[i]
           );
 
+
         compressedPhotos.push(
           compressed
         );
+
 
         const percent =
           Math.round(
@@ -1922,8 +2775,10 @@ photoSubmit.addEventListener(
             ) * 70
           );
 
+
         progressBar.style.width =
           percent + '%';
+
 
         progressText.textContent =
           'Preparando foto ' +
@@ -1937,6 +2792,7 @@ photoSubmit.addEventListener(
 
       progressText.textContent =
         'Enviando fotos...';
+
 
       const data = {
 
@@ -1976,36 +2832,45 @@ photoSubmit.addEventListener(
 
       };
 
-      const result =
-        await sendToGoogle(
-          data
-        );
+
+      await sendToGoogle(
+        data
+      );
+
 
       progressBar.style.width =
         '100%';
 
+
       progressText.textContent =
         '¡Fotos enviadas correctamente!';
+
 
       photoStatus.className =
         'status-message success';
 
+
       photoStatus.textContent =
         '✓ Tus fotos fueron guardadas correctamente.';
+
 
       document
         .getElementById('photoThanks')
         .style.display =
         'block';
 
+
       photoSubmit.textContent =
-        'Fotos enviadas';
+        'Fotos enviadas ✓';
+
 
       selectedPhotos = [];
+
 
       renderPhotos();
 
     }
+
 
     catch(error){
 
@@ -2013,17 +2878,22 @@ photoSubmit.addEventListener(
         error
       );
 
+
       photoStatus.className =
         'status-message error';
+
 
       photoStatus.textContent =
         'No pudimos enviar las fotos. Revisá tu conexión e intentá nuevamente.';
 
+
       progressText.textContent =
         'No se pudo completar la subida.';
 
+
       photoSubmit.disabled =
         false;
+
 
       photoSubmit.textContent =
         'Enviar fotos';
@@ -2043,23 +2913,30 @@ const canvas =
     'stars'
   );
 
+
 const ctx =
   canvas.getContext('2d');
 
+
 let stars = [];
+
 let shootingStars = [];
+
 let lastShootingStar = 0;
+
 
 function resizeCanvas(){
 
   canvas.width =
     window.innerWidth;
 
+
   canvas.height =
     Math.max(
       document.body.scrollHeight,
       window.innerHeight
     );
+
 
   const amount =
     Math.min(
@@ -2070,6 +2947,7 @@ function resizeCanvas(){
         12000
       )
     );
+
 
   stars =
     Array.from(
@@ -2101,12 +2979,15 @@ function resizeCanvas(){
 
 }
 
+
 resizeCanvas();
+
 
 window.addEventListener(
   'resize',
   resizeCanvas
 );
+
 
 function createShootingStar(){
 
@@ -2115,10 +2996,12 @@ function createShootingStar(){
     canvas.width *
     .85;
 
+
   const startY =
     Math.random() *
     canvas.height *
     .45;
+
 
   shootingStars.push({
 
@@ -2148,6 +3031,7 @@ function createShootingStar(){
 
 }
 
+
 function drawStars(time){
 
   ctx.clearRect(
@@ -2156,6 +3040,7 @@ function drawStars(time){
     canvas.width,
     canvas.height
   );
+
 
   stars.forEach(
     function(star){
@@ -2170,7 +3055,9 @@ function drawStars(time){
           )
         );
 
+
       ctx.beginPath();
+
 
       ctx.arc(
         star.x,
@@ -2180,10 +3067,12 @@ function drawStars(time){
         Math.PI * 2
       );
 
+
       ctx.fillStyle =
         'rgba(246,247,251,' +
         opacity +
         ')';
+
 
       ctx.fill();
 
@@ -2199,6 +3088,7 @@ function drawStars(time){
 
     createShootingStar();
 
+
     lastShootingStar =
       time;
 
@@ -2211,17 +3101,21 @@ function drawStars(time){
 
         star.life += 1;
 
+
         star.x +=
           Math.cos(star.angle) *
           star.speed;
+
 
         star.y +=
           Math.sin(star.angle) *
           star.speed;
 
+
         const progress =
           star.life /
           star.maxLife;
+
 
         const opacity =
           Math.sin(
@@ -2229,15 +3123,18 @@ function drawStars(time){
             progress
           );
 
+
         const tailX =
           star.x -
           Math.cos(star.angle) *
           star.length;
 
+
         const tailY =
           star.y -
           Math.sin(star.angle) *
           star.length;
+
 
         const gradient =
           ctx.createLinearGradient(
@@ -2247,10 +3144,12 @@ function drawStars(time){
             star.y
           );
 
+
         gradient.addColorStop(
           0,
           'rgba(242,223,174,0)'
         );
+
 
         gradient.addColorStop(
           .7,
@@ -2259,6 +3158,7 @@ function drawStars(time){
           ')'
         );
 
+
         gradient.addColorStop(
           1,
           'rgba(255,255,255,' +
@@ -2266,27 +3166,35 @@ function drawStars(time){
           ')'
         );
 
+
         ctx.beginPath();
+
 
         ctx.moveTo(
           tailX,
           tailY
         );
 
+
         ctx.lineTo(
           star.x,
           star.y
         );
 
+
         ctx.strokeStyle =
           gradient;
+
 
         ctx.lineWidth =
           1.5;
 
+
         ctx.stroke();
 
+
         ctx.beginPath();
+
 
         ctx.arc(
           star.x,
@@ -2296,12 +3204,15 @@ function drawStars(time){
           Math.PI * 2
         );
 
+
         ctx.fillStyle =
           'rgba(255,255,255,' +
           opacity +
           ')';
 
+
         ctx.fill();
+
 
         return (
           star.life <
@@ -2318,6 +3229,7 @@ function drawStars(time){
 
 }
 
+
 requestAnimationFrame(
   drawStars
 );
@@ -2325,7 +3237,6 @@ requestAnimationFrame(
 
 /* =========================
    MÚSICA
-   SIN VENTANA
 ========================= */
 
 const music =
@@ -2333,19 +3244,24 @@ const music =
     MUSIC_FILE
   );
 
+
 music.loop =
   true;
 
+
 music.volume =
   0.65;
+
 
 const musicButton =
   document.getElementById(
     'musicToggle'
   );
 
+
 let musicPlaying =
   false;
+
 
 musicButton.addEventListener(
   'click',
@@ -2357,15 +3273,19 @@ musicButton.addEventListener(
 
         await music.play();
 
+
         musicPlaying =
           true;
+
 
         musicButton.textContent =
           '❚❚';
 
+
         musicButton.classList.add(
           'playing'
         );
+
 
         musicButton.setAttribute(
           'aria-label',
@@ -2374,12 +3294,14 @@ musicButton.addEventListener(
 
       }
 
+
       catch(error){
 
         console.error(
           'Error al reproducir:',
           error
         );
+
 
         alert(
           'No se pudo reproducir la música. Verificá que Photograph.mp3 esté junto al index.html.'
@@ -2393,15 +3315,19 @@ musicButton.addEventListener(
 
       music.pause();
 
+
       musicPlaying =
         false;
+
 
       musicButton.textContent =
         '♪';
 
+
       musicButton.classList.remove(
         'playing'
       );
+
 
       musicButton.setAttribute(
         'aria-label',
@@ -2413,6 +3339,7 @@ musicButton.addEventListener(
   }
 );
 
+
 music.addEventListener(
   'ended',
   function(){
@@ -2420,8 +3347,10 @@ music.addEventListener(
     musicPlaying =
       false;
 
+
     musicButton.textContent =
       '♪';
+
 
     musicButton.classList.remove(
       'playing'
