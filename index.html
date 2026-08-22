@@ -1,91 +1,144 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
 
 <title>Mis XV · Aluhe</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap"
+  rel="stylesheet"
+>
 
 <style>
 
+/* =====================================================
+   VARIABLES
+===================================================== */
+
 :root{
+
   --navy-deep:#050a1f;
+
   --navy:#0a1440;
+
   --navy-light:#182563;
+
   --gold:#d3af6d;
+
   --gold-light:#f2dfae;
+
   --gold-dark:#a9824a;
+
   --silver:#c7ccdb;
+
   --white:#f8f8fc;
+
 }
 
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
 *{
+
   box-sizing:border-box;
+
   margin:0;
+
   padding:0;
+
 }
 
 html{
+
   scroll-behavior:smooth;
+
 }
 
 body{
+
   min-height:100vh;
+
   overflow-x:hidden;
 
   color:var(--silver);
+
   font-family:'Montserrat',sans-serif;
 
   background:
+
     radial-gradient(
       ellipse at 50% -10%,
       var(--navy-light) 0%,
       var(--navy) 42%,
       var(--navy-deep) 100%
     );
+
 }
 
 
-/* =========================
-   CIELO DE ESTRELLAS
-========================= */
+/* =====================================================
+   CANVAS ESTRELLAS
+===================================================== */
 
 canvas#stars{
+
   position:fixed;
 
   inset:0;
 
   width:100%;
+
   height:100%;
 
   pointer-events:none;
 
   z-index:0;
+
 }
 
+
+/* =====================================================
+   CONTENEDOR
+===================================================== */
+
 .wrap{
+
   position:relative;
+
   z-index:1;
+
 }
 
 section{
+
   max-width:650px;
+
   margin:0 auto;
 
   padding:95px 22px;
 
   text-align:center;
+
 }
 
 
-/* =========================
+/* =====================================================
    HERO
-========================= */
+===================================================== */
 
 .hero{
+
   min-height:100vh;
 
   padding-top:8vh;
@@ -97,22 +150,33 @@ section{
   justify-content:center;
 
   align-items:center;
+
 }
 
+
+/* =====================================================
+   CORONA
+===================================================== */
+
 .crown{
+
   width:125px;
+
   height:auto;
 
   margin-bottom:22px;
 
   filter:
+
     drop-shadow(
       0 0 15px
       rgba(211,175,109,.15)
     );
+
 }
 
 .crown path{
+
   fill:none;
 
   stroke:var(--gold);
@@ -124,22 +188,36 @@ section{
   stroke-dashoffset:400;
 
   animation:
-    drawCrown 2.3s ease forwards;
+
+    drawCrown
+    2.3s
+    ease
+    forwards;
+
 }
 
 .crown circle{
+
   fill:var(--gold);
 
   opacity:0;
 
   animation:
-    showDot .6s ease forwards 2s;
+
+    showDot
+    .6s
+    ease
+    forwards
+    2s;
+
 }
 
 @keyframes drawCrown{
 
   to{
+
     stroke-dashoffset:0;
+
   }
 
 }
@@ -147,12 +225,20 @@ section{
 @keyframes showDot{
 
   to{
+
     opacity:1;
+
   }
 
 }
 
+
+/* =====================================================
+   TEXTO HERO
+===================================================== */
+
 .eyebrow{
+
   font-size:11px;
 
   letter-spacing:.5em;
@@ -162,9 +248,16 @@ section{
   color:var(--gold-light);
 
   font-weight:500;
+
 }
 
+
+/* =====================================================
+   NOMBRE ALUHE
+===================================================== */
+
 .name{
+
   font-family:'Cormorant Garamond',serif;
 
   font-style:italic;
@@ -172,14 +265,23 @@ section{
   font-weight:500;
 
   font-size:
-    clamp(70px,18vw,135px);
+
+    clamp(
+      70px,
+      18vw,
+      135px
+    );
 
   line-height:.9;
 
   margin:
-    15px 0 10px;
+
+    15px
+    0
+    10px;
 
   background:
+
     linear-gradient(
       180deg,
       var(--gold-light) 0%,
@@ -194,11 +296,56 @@ section{
   color:transparent;
 
   text-shadow:
+
     0 0 50px
     rgba(211,175,109,.22);
+
+  animation:
+
+    nameGlow
+    4s
+    ease-in-out
+    infinite;
+
 }
 
+
+/* Brillo elegante del nombre */
+
+@keyframes nameGlow{
+
+  0%,
+  100%{
+
+    transform:
+      scale(1);
+
+    filter:
+      drop-shadow(
+        0 0 5px
+        rgba(242,223,174,.15)
+      );
+
+  }
+
+  50%{
+
+    transform:
+      scale(1.025);
+
+    filter:
+      drop-shadow(
+        0 0 22px
+        rgba(242,223,174,.42)
+      );
+
+  }
+
+}
+
+
 .divider{
+
   color:var(--gold);
 
   font-size:13px;
@@ -206,9 +353,11 @@ section{
   letter-spacing:.7em;
 
   margin:18px 0;
+
 }
 
 .date-line{
+
   font-family:'Cormorant Garamond',serif;
 
   font-size:21px;
@@ -216,12 +365,17 @@ section{
   letter-spacing:.08em;
 
   color:var(--white);
+
 }
 
 .quince-sub{
+
   max-width:430px;
 
-  margin:8px auto 0;
+  margin:
+    8px
+    auto
+    0;
 
   font-family:'Cormorant Garamond',serif;
 
@@ -232,9 +386,16 @@ section{
   line-height:1.6;
 
   color:var(--silver);
+
 }
 
+
+/* =====================================================
+   SCROLL
+===================================================== */
+
 .scroll-cue{
+
   position:absolute;
 
   bottom:30px;
@@ -244,27 +405,40 @@ section{
   font-size:21px;
 
   animation:
-    bounce 2.3s ease-in-out infinite;
+
+    bounce
+    2.3s
+    ease-in-out
+    infinite;
+
 }
 
 @keyframes bounce{
 
-  0%,100%{
-    transform:translateY(0);
+  0%,
+  100%{
+
+    transform:
+      translateY(0);
+
   }
 
   50%{
-    transform:translateY(10px);
+
+    transform:
+      translateY(10px);
+
   }
 
 }
 
 
-/* =========================
+/* =====================================================
    TITULOS
-========================= */
+===================================================== */
 
 .section-title{
+
   font-family:'Cormorant Garamond',serif;
 
   font-style:italic;
@@ -272,14 +446,21 @@ section{
   font-weight:500;
 
   font-size:
-    clamp(32px,7vw,44px);
+
+    clamp(
+      32px,
+      7vw,
+      44px
+    );
 
   color:var(--gold-light);
 
   margin-bottom:35px;
+
 }
 
 .section-title::after{
+
   content:"✦";
 
   display:block;
@@ -291,14 +472,16 @@ section{
   font-size:13px;
 
   margin-top:13px;
+
 }
 
 
-/* =========================
+/* =====================================================
    COUNTDOWN
-========================= */
+===================================================== */
 
 .timer{
+
   display:flex;
 
   justify-content:center;
@@ -306,21 +489,29 @@ section{
   gap:12px;
 
   flex-wrap:wrap;
+
 }
 
 .timer-box{
+
   width:78px;
 
   padding:
-    18px 5px 14px;
+
+    18px
+    5px
+    14px;
 
   border:
-    1px solid
+
+    1px
+    solid
     rgba(211,175,109,.35);
 
   border-radius:6px;
 
   background:
+
     linear-gradient(
       145deg,
       rgba(211,175,109,.10),
@@ -328,11 +519,14 @@ section{
     );
 
   box-shadow:
+
     0 12px 30px
     rgba(0,0,0,.18);
+
 }
 
 .timer-number{
+
   display:block;
 
   font-family:'Cormorant Garamond',serif;
@@ -342,9 +536,11 @@ section{
   font-weight:600;
 
   color:var(--gold-light);
+
 }
 
 .timer-label{
+
   display:block;
 
   margin-top:5px;
@@ -356,25 +552,30 @@ section{
   text-transform:uppercase;
 
   color:var(--silver);
+
 }
 
 
-/* =========================
+/* =====================================================
    DETALLES
-========================= */
+===================================================== */
 
 .detail-card{
+
   margin:18px 0;
 
   padding:28px 22px;
 
   border:
-    1px solid
+
+    1px
+    solid
     rgba(211,175,109,.28);
 
   border-radius:7px;
 
   background:
+
     linear-gradient(
       145deg,
       rgba(211,175,109,.07),
@@ -382,11 +583,14 @@ section{
     );
 
   box-shadow:
+
     0 12px 35px
     rgba(0,0,0,.15);
+
 }
 
 .detail-card h3{
+
   font-family:'Cormorant Garamond',serif;
 
   font-style:italic;
@@ -398,17 +602,21 @@ section{
   color:var(--gold-light);
 
   margin-bottom:9px;
+
 }
 
 .detail-card p{
+
   font-size:14px;
 
   line-height:1.8;
 
   color:var(--silver);
+
 }
 
 .btn-gold{
+
   display:inline-block;
 
   margin-top:18px;
@@ -416,7 +624,9 @@ section{
   padding:12px 28px;
 
   border:
-    1px solid
+
+    1px
+    solid
     var(--gold);
 
   border-radius:3px;
@@ -432,24 +642,31 @@ section{
   text-transform:uppercase;
 
   transition:.3s ease;
+
 }
 
 .btn-gold:hover{
+
   background:var(--gold);
 
   color:var(--navy-deep);
+
 }
 
 
-/* =========================
+/* =====================================================
    VESTIMENTA
-========================= */
+===================================================== */
 
 .dress-intro{
+
   max-width:510px;
 
   margin:
-    0 auto 25px;
+
+    0
+    auto
+    25px;
 
   font-family:'Cormorant Garamond',serif;
 
@@ -460,21 +677,28 @@ section{
   line-height:1.7;
 
   color:var(--white);
+
 }
 
 .dress-badge{
+
   display:inline-block;
 
   padding:
-    17px 30px;
+
+    17px
+    30px;
 
   margin-bottom:22px;
 
   border:
-    1px solid
+
+    1px
+    solid
     var(--gold);
 
   background:
+
     linear-gradient(
       135deg,
       rgba(211,175,109,.12),
@@ -482,11 +706,14 @@ section{
     );
 
   box-shadow:
+
     0 12px 35px
     rgba(0,0,0,.2);
+
 }
 
 .dress-badge small{
+
   display:block;
 
   margin-bottom:6px;
@@ -498,9 +725,11 @@ section{
   font-weight:500;
 
   letter-spacing:.3em;
+
 }
 
 .dress-badge strong{
+
   color:var(--gold-light);
 
   font-family:'Cormorant Garamond',serif;
@@ -510,9 +739,11 @@ section{
   font-weight:500;
 
   letter-spacing:.08em;
+
 }
 
 .avoid-text{
+
   max-width:480px;
 
   margin:auto;
@@ -522,13 +753,17 @@ section{
   line-height:1.8;
 
   color:var(--silver);
+
 }
 
 .avoid-text strong{
+
   color:var(--gold-light);
+
 }
 
 .swatches{
+
   display:flex;
 
   justify-content:center;
@@ -536,10 +771,13 @@ section{
   gap:15px;
 
   margin-top:20px;
+
 }
 
 .swatches span{
+
   width:29px;
+
   height:29px;
 
   border-radius:50%;
@@ -547,11 +785,15 @@ section{
   position:relative;
 
   border:
-    1px solid
+
+    1px
+    solid
     rgba(255,255,255,.4);
+
 }
 
 .swatches span::after{
+
   content:"×";
 
   position:absolute;
@@ -570,22 +812,28 @@ section{
 
   text-shadow:
     0 0 4px #000;
+
 }
 
 .sw-blue{
+
   background:#1c3fae;
+
 }
 
 .sw-gold{
+
   background:#c8a24a;
+
 }
 
 
-/* =========================
+/* =====================================================
    RSVP
-========================= */
+===================================================== */
 
 .rsvp-deadline{
+
   margin-bottom:25px;
 
   font-family:'Cormorant Garamond',serif;
@@ -595,9 +843,33 @@ section{
   font-size:17px;
 
   color:var(--gold-light);
+
+}
+
+.rsvp-intro{
+
+  max-width:500px;
+
+  margin:
+
+    -10px
+    auto
+    28px;
+
+  font-family:'Cormorant Garamond',serif;
+
+  font-style:italic;
+
+  font-size:18px;
+
+  line-height:1.6;
+
+  color:var(--silver);
+
 }
 
 form{
+
   display:flex;
 
   flex-direction:column;
@@ -605,9 +877,11 @@ form{
   gap:16px;
 
   text-align:left;
+
 }
 
 .field-label{
+
   display:block;
 
   margin-bottom:6px;
@@ -619,17 +893,22 @@ form{
   letter-spacing:.16em;
 
   text-transform:uppercase;
+
 }
 
 input[type=text],
 input[type=number],
-textarea{
+textarea,
+select{
+
   width:100%;
 
   padding:13px 14px;
 
   border:
-    1px solid
+
+    1px
+    solid
     rgba(211,175,109,.38);
 
   border-radius:4px;
@@ -637,6 +916,7 @@ textarea{
   outline:none;
 
   background:
+
     rgba(246,247,251,.045);
 
   color:var(--white);
@@ -646,25 +926,47 @@ textarea{
   font-size:14px;
 
   transition:.25s ease;
+
+}
+
+select{
+
+  appearance:auto;
+
+}
+
+select option{
+
+  background:var(--navy);
+
+  color:var(--white);
+
 }
 
 input:focus,
-textarea:focus{
+textarea:focus,
+select:focus{
+
   border-color:var(--gold);
 
   background:
+
     rgba(246,247,251,.07);
+
 }
 
 .radio-row{
+
   display:flex;
 
   gap:20px;
 
   flex-wrap:wrap;
+
 }
 
 .radio-row label{
+
   display:flex;
 
   align-items:center;
@@ -674,13 +976,181 @@ textarea:focus{
   color:var(--white);
 
   font-size:13px;
+
 }
 
 .radio-row input{
+
   width:auto;
+
 }
 
+
+/* =====================================================
+   CAJA INFORMACION MENORES
+===================================================== */
+
+.info-box{
+
+  padding:
+
+    15px
+    17px;
+
+  border:
+
+    1px
+    solid
+    rgba(211,175,109,.22);
+
+  border-radius:5px;
+
+  background:
+
+    rgba(211,175,109,.045);
+
+  font-size:11.5px;
+
+  line-height:1.7;
+
+  color:var(--silver);
+
+}
+
+.info-box strong{
+
+  color:var(--gold-light);
+
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+.menu-box{
+
+  padding:
+
+    19px
+    18px;
+
+  border:
+
+    1px
+    solid
+    rgba(211,175,109,.28);
+
+  border-radius:6px;
+
+  background:
+
+    linear-gradient(
+      145deg,
+      rgba(211,175,109,.06),
+      rgba(255,255,255,.01)
+    );
+
+}
+
+.menu-title{
+
+  font-family:'Cormorant Garamond',serif;
+
+  font-style:italic;
+
+  font-size:21px;
+
+  color:var(--gold-light);
+
+  margin-bottom:5px;
+
+}
+
+.menu-description{
+
+  font-size:11px;
+
+  line-height:1.6;
+
+  color:var(--silver);
+
+  margin-bottom:15px;
+
+}
+
+.menu-options{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:11px;
+
+}
+
+.menu-option{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  padding:
+
+    10px
+    11px;
+
+  border:
+
+    1px
+    solid
+    rgba(255,255,255,.08);
+
+  border-radius:4px;
+
+  background:
+
+    rgba(255,255,255,.025);
+
+  color:var(--white);
+
+  font-size:13px;
+
+  cursor:pointer;
+
+  transition:.25s ease;
+
+}
+
+.menu-option:hover{
+
+  border-color:
+
+    rgba(211,175,109,.45);
+
+  background:
+
+    rgba(211,175,109,.06);
+
+}
+
+.menu-option input{
+
+  width:auto;
+
+  accent-color:var(--gold);
+
+}
+
+
+/* =====================================================
+   BOTON RSVP
+===================================================== */
+
 .submit-btn{
+
   margin-top:5px;
 
   padding:14px;
@@ -690,6 +1160,7 @@ textarea:focus{
   border-radius:4px;
 
   background:
+
     linear-gradient(
       120deg,
       var(--gold),
@@ -707,10 +1178,26 @@ textarea:focus{
   text-transform:uppercase;
 
   cursor:pointer;
+
+  transition:.3s ease;
+
+}
+
+.submit-btn:hover{
+
+  transform:
+    translateY(-1px);
+
+  box-shadow:
+
+    0 8px 20px
+    rgba(211,175,109,.18);
+
 }
 
 .rsvp-note,
 .photo-note{
+
   text-align:center;
 
   color:var(--silver);
@@ -720,9 +1207,11 @@ textarea:focus{
   line-height:1.7;
 
   opacity:.75;
+
 }
 
 .thanks{
+
   display:none;
 
   margin-top:12px;
@@ -736,33 +1225,42 @@ textarea:focus{
   font-size:20px;
 
   color:var(--gold-light);
+
 }
 
 
-/* =========================
+/* =====================================================
    FOTOS
-========================= */
+===================================================== */
 
 .photo-upload-box{
+
   padding:29px 20px;
 
   border:
-    1px dashed
+
+    1px
+    dashed
     rgba(211,175,109,.55);
 
   border-radius:7px;
 
   background:
+
     rgba(211,175,109,.035);
+
 }
 
 .photo-upload-box p{
+
   font-size:13px;
 
   line-height:1.6;
+
 }
 
 .file-label{
+
   display:inline-block;
 
   margin-top:15px;
@@ -770,7 +1268,9 @@ textarea:focus{
   padding:12px 26px;
 
   border:
-    1px solid
+
+    1px
+    solid
     var(--gold);
 
   border-radius:3px;
@@ -784,16 +1284,21 @@ textarea:focus{
   text-transform:uppercase;
 
   cursor:pointer;
+
 }
 
 #photoInput{
+
   display:none;
+
 }
 
 .preview-grid{
+
   display:grid;
 
   grid-template-columns:
+
     repeat(
       auto-fill,
       minmax(82px,1fr)
@@ -802,9 +1307,11 @@ textarea:focus{
   gap:8px;
 
   margin-top:17px;
+
 }
 
 .preview-grid img{
+
   width:100%;
 
   aspect-ratio:1;
@@ -814,16 +1321,20 @@ textarea:focus{
   border-radius:4px;
 
   border:
-    1px solid
+
+    1px
+    solid
     rgba(211,175,109,.3);
+
 }
 
 
-/* =========================
-   BOTÓN DE MÚSICA
-========================= */
+/* =====================================================
+   REPRODUCTOR
+===================================================== */
 
 #musicToggle{
+
   position:fixed;
 
   right:20px;
@@ -843,12 +1354,15 @@ textarea:focus{
   justify-content:center;
 
   border:
-    1px solid
+
+    1px
+    solid
     var(--gold);
 
   border-radius:50%;
 
   background:
+
     rgba(10,20,64,.92);
 
   color:var(--gold-light);
@@ -860,51 +1374,260 @@ textarea:focus{
   backdrop-filter:blur(8px);
 
   box-shadow:
+
     0 8px 25px
     rgba(0,0,0,.3);
 
-  transition:
-    transform .3s ease,
-    background .3s ease;
+  transition:.3s ease;
+
 }
 
 #musicToggle:hover{
-  transform:scale(1.06);
 
-  background:
-    rgba(24,37,99,.96);
+  transform:
+    scale(1.05);
+
 }
 
 #musicToggle.playing{
+
   animation:
-    musicPulse 1.8s
-    ease-in-out infinite;
+
+    musicPulse
+    1.8s
+    ease-in-out
+    infinite;
+
 }
 
 @keyframes musicPulse{
 
-  0%,100%{
+  0%,
+  100%{
+
     box-shadow:
+
       0 0 0 0
       rgba(211,175,109,.35);
+
   }
 
   50%{
+
     box-shadow:
+
       0 0 0 9px
       rgba(211,175,109,0);
+
   }
 
 }
 
 
-/* =========================
+/* =====================================================
+   TARJETA MUSICA
+===================================================== */
+
+.music-player{
+
+  position:fixed;
+
+  right:20px;
+
+  bottom:84px;
+
+  z-index:19;
+
+  width:260px;
+
+  padding:19px;
+
+  border:
+
+    1px
+    solid
+    rgba(211,175,109,.6);
+
+  border-radius:10px;
+
+  background:
+
+    linear-gradient(
+      145deg,
+      rgba(24,37,99,.97),
+      rgba(5,10,31,.98)
+    );
+
+  box-shadow:
+
+    0 15px 40px
+    rgba(0,0,0,.45);
+
+  backdrop-filter:blur(12px);
+
+  opacity:0;
+
+  transform:
+
+    translateY(12px)
+    scale(.96);
+
+  pointer-events:none;
+
+  transition:
+
+    opacity .3s ease,
+    transform .3s ease;
+
+}
+
+.music-player.open{
+
+  opacity:1;
+
+  transform:
+
+    translateY(0)
+    scale(1);
+
+  pointer-events:auto;
+
+}
+
+.music-title{
+
+  display:block;
+
+  font-family:'Cormorant Garamond',serif;
+
+  font-style:italic;
+
+  font-size:20px;
+
+  color:var(--gold-light);
+
+  margin-bottom:3px;
+
+}
+
+.music-artist{
+
+  display:block;
+
+  font-size:10px;
+
+  letter-spacing:.16em;
+
+  text-transform:uppercase;
+
+  color:var(--silver);
+
+  margin-bottom:15px;
+
+}
+
+.music-status{
+
+  font-size:11px;
+
+  color:var(--gold-light);
+
+  margin-bottom:10px;
+
+}
+
+.music-progress{
+
+  width:100%;
+
+  height:4px;
+
+  appearance:none;
+
+  border-radius:10px;
+
+  background:
+
+    rgba(255,255,255,.15);
+
+  cursor:pointer;
+
+}
+
+.music-progress::-webkit-slider-thumb{
+
+  appearance:none;
+
+  width:12px;
+
+  height:12px;
+
+  border-radius:50%;
+
+  background:var(--gold);
+
+  cursor:pointer;
+
+}
+
+.music-progress::-moz-range-thumb{
+
+  width:12px;
+
+  height:12px;
+
+  border:0;
+
+  border-radius:50%;
+
+  background:var(--gold);
+
+  cursor:pointer;
+
+}
+
+.music-controls{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  margin-top:13px;
+
+}
+
+.music-time{
+
+  font-size:10px;
+
+  color:var(--silver);
+
+}
+
+.music-volume{
+
+  width:70px;
+
+  height:3px;
+
+  accent-color:var(--gold);
+
+}
+
+
+/* =====================================================
    FOOTER
-========================= */
+===================================================== */
 
 footer{
+
   padding:
-    70px 24px 90px;
+
+    70px
+    24px
+    90px;
 
   text-align:center;
 
@@ -915,9 +1638,11 @@ footer{
   font-size:19px;
 
   color:var(--silver);
+
 }
 
 footer .signature{
+
   display:block;
 
   margin-top:10px;
@@ -925,51 +1650,71 @@ footer .signature{
   color:var(--gold-light);
 
   font-size:30px;
+
 }
 
 
-/* =========================
+/* =====================================================
    RESPONSIVE
-========================= */
+===================================================== */
 
 @media(max-width:430px){
 
   section{
+
     padding:
-      78px 18px;
+
+      78px
+      18px;
+
   }
 
   .date-line{
+
     font-size:18px;
+
   }
 
   .quince-sub{
+
     font-size:17px;
+
   }
 
   .radio-row{
+
     flex-direction:column;
 
     gap:10px;
+
   }
 
   .dress-badge strong{
+
     font-size:25px;
+
   }
 
-  #musicToggle{
+  .music-player{
+
     right:15px;
 
-    bottom:15px;
+    bottom:82px;
 
-    width:48px;
+    width:
 
-    height:48px;
+      calc(
+        100% - 30px
+      );
 
-    font-size:17px;
   }
 
 }
+
+
+/* =====================================================
+   REDUCIR ANIMACIONES
+===================================================== */
 
 @media(prefers-reduced-motion:reduce){
 
@@ -980,15 +1725,18 @@ footer .signature{
     animation:none!important;
 
     scroll-behavior:auto!important;
+
   }
 
 }
 
 </style>
+
 </head>
 
 
 <body>
+
 
 <canvas id="stars"></canvas>
 
@@ -996,11 +1744,12 @@ footer .signature{
 <div class="wrap">
 
 
-<!-- =========================
+<!-- =====================================================
      HERO
-========================= -->
+===================================================== -->
 
 <section class="hero">
+
 
   <svg
     class="crown"
@@ -1008,7 +1757,16 @@ footer .signature{
   >
 
     <path
-      d="M20,80 L20,45 L50,65 L100,20 L150,65 L180,45 L180,80 Z"
+      d="
+        M20,80
+        L20,45
+        L50,65
+        L100,20
+        L150,65
+        L180,45
+        L180,80
+        Z
+      "
     />
 
     <circle
@@ -1033,50 +1791,67 @@ footer .signature{
 
 
   <p class="eyebrow">
+
     Mis Quince Años
+
   </p>
 
 
   <h1 class="name">
+
     Aluhe
+
   </h1>
 
 
   <p class="divider">
+
     ✦ ✦ ✦
+
   </p>
 
 
   <p class="date-line">
+
     10 de octubre de 2026 · 21:00 hs
+
   </p>
 
 
   <p class="quince-sub">
+
     Bajo un cielo de estrellas,
     te invito a celebrar conmigo
+
   </p>
 
 
   <div class="scroll-cue">
+
     ↓
+
   </div>
+
 
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      COUNTDOWN
-========================= -->
+===================================================== -->
 
 <section>
 
+
   <h2 class="section-title">
+
     Faltan
+
   </h2>
 
 
   <div class="timer">
+
 
     <div class="timer-box">
 
@@ -1084,11 +1859,15 @@ footer .signature{
         class="timer-number"
         id="d"
       >
+
         00
+
       </span>
 
       <span class="timer-label">
+
         Días
+
       </span>
 
     </div>
@@ -1100,11 +1879,15 @@ footer .signature{
         class="timer-number"
         id="h"
       >
+
         00
+
       </span>
 
       <span class="timer-label">
+
         Horas
+
       </span>
 
     </div>
@@ -1116,11 +1899,15 @@ footer .signature{
         class="timer-number"
         id="m"
       >
+
         00
+
       </span>
 
       <span class="timer-label">
+
         Min
+
       </span>
 
     </div>
@@ -1132,55 +1919,80 @@ footer .signature{
         class="timer-number"
         id="s"
       >
+
         00
+
       </span>
 
       <span class="timer-label">
+
         Seg
+
       </span>
 
     </div>
 
+
   </div>
+
 
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      DETALLES
-========================= -->
+===================================================== -->
 
 <section>
 
+
   <h2 class="section-title">
+
     Detalles del evento
+
   </h2>
 
 
   <div class="detail-card">
 
+
     <h3>
+
       Fecha y hora
+
     </h3>
 
+
     <p>
+
       Sábado 10 de octubre de 2026<br>
+
       21:00 hs
+
     </p>
+
 
   </div>
 
 
   <div class="detail-card">
 
+
     <h3>
+
       Lugar
+
     </h3>
 
+
     <p>
+
       La Loma Eventos<br>
+
       Ramón Santamarina 1543<br>
+
       Monte Grande, Buenos Aires
+
     </p>
 
 
@@ -1190,40 +2002,56 @@ footer .signature{
       target="_blank"
       rel="noopener"
     >
+
       Ver ubicación
+
     </a>
 
+
   </div>
+
 
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      VESTIMENTA
-========================= -->
+===================================================== -->
 
 <section>
 
+
   <h2 class="section-title">
+
     Código de vestimenta
+
   </h2>
 
 
   <p class="dress-intro">
+
     Queremos compartir una noche especial
     y elegante con todos ustedes.
+
   </p>
 
 
   <div class="dress-badge">
 
+
     <small>
+
       VESTIMENTA
+
     </small>
 
+
     <strong>
+
       ELEGANTE SPORT
+
     </strong>
+
 
   </div>
 
@@ -1231,9 +2059,13 @@ footer .signature{
   <p class="avoid-text">
 
     Les pedimos evitar el
+
     <strong>azul</strong>
+
     y el
+
     <strong>dorado</strong>,
+
     ya que serán los tonos reservados
     para Aluhe durante la celebración.
 
@@ -1248,35 +2080,55 @@ footer .signature{
 
   </div>
 
+
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      RSVP
-========================= -->
+===================================================== -->
 
 <section>
 
+
   <h2 class="section-title">
+
     Confirmar asistencia
+
   </h2>
 
 
   <p class="rsvp-deadline">
+
     Por favor confirmar antes del 05/09/2026
+
+  </p>
+
+
+  <p class="rsvp-intro">
+
+    Para ayudarnos a organizar cada detalle,
+    necesitamos conocer la cantidad de invitados
+    y las necesidades de menú.
+
   </p>
 
 
   <form id="rsvpForm">
 
 
+    <!-- NOMBRE -->
+
     <div>
+
 
       <label
         class="field-label"
         for="fname"
       >
+
         Nombre y apellido
+
       </label>
 
 
@@ -1287,16 +2139,22 @@ footer .signature{
         required
       >
 
+
     </div>
 
 
+    <!-- CANTIDAD TOTAL -->
+
     <div>
+
 
       <label
         class="field-label"
         for="fguests"
       >
-        Cantidad de personas
+
+        Cantidad total de personas
+
       </label>
 
 
@@ -1308,17 +2166,66 @@ footer .signature{
         required
       >
 
+
     </div>
 
 
+    <!-- MENORES -->
+
     <div>
 
+
+      <label
+        class="field-label"
+        for="fchildren"
+      >
+
+        Menores de 10 años
+
+      </label>
+
+
+      <input
+        type="number"
+        id="fchildren"
+        min="0"
+        value="0"
+        required
+      >
+
+
+      <div class="info-box">
+
+        <strong>
+
+          Importante:
+
+        </strong>
+
+        Indicar cuántos menores de 10 años
+        asistirán dentro de la cantidad total
+        de personas.
+
+      </div>
+
+
+    </div>
+
+
+    <!-- ASISTENCIA -->
+
+    <div>
+
+
       <label class="field-label">
+
         ¿Asistirás?
+
       </label>
 
 
       <div class="radio-row">
+
 
         <label>
 
@@ -1346,18 +2253,135 @@ footer .signature{
 
         </label>
 
+
       </div>
+
 
     </div>
 
 
+    <!-- MENU -->
+
+    <div class="menu-box">
+
+
+      <div class="menu-title">
+
+        Preferencia de menú
+
+      </div>
+
+
+      <p class="menu-description">
+
+        Seleccioná la opción que corresponda
+        para los invitados.
+
+      </p>
+
+
+      <div class="menu-options">
+
+
+        <label class="menu-option">
+
+
+          <input
+            type="radio"
+            name="menu"
+            value="Menú normal"
+            checked
+          >
+
+
+          <span>
+
+            🍽️ Menú normal
+
+          </span>
+
+
+        </label>
+
+
+        <label class="menu-option">
+
+
+          <input
+            type="radio"
+            name="menu"
+            value="Menú para celíacos"
+          >
+
+
+          <span>
+
+            🌾 Menú para celíacos
+
+          </span>
+
+
+        </label>
+
+
+        <label class="menu-option">
+
+
+          <input
+            type="radio"
+            name="menu"
+            value="Menú sin sal"
+          >
+
+
+          <span>
+
+            🧂 Menú sin sal
+
+          </span>
+
+
+        </label>
+
+
+        <label class="menu-option">
+
+
+          <input
+            type="radio"
+            name="menu"
+            value="Menú vegetariano"
+          >
+
+
+          <span>
+
+            🥗 Menú vegetariano
+
+          </span>
+
+
+        </label>
+
+
+      </div>
+
+
+    </div>
+
+
+    <!-- MENSAJE -->
+
     <div>
+
 
       <label
         class="field-label"
         for="fmsg"
       >
+
         Mensaje para Aluhe (opcional)
+
       </label>
 
 
@@ -1366,14 +2390,19 @@ footer .signature{
         rows="3"
       ></textarea>
 
+
     </div>
 
+
+    <!-- BOTON -->
 
     <button
       type="submit"
       class="submit-btn"
     >
+
       Confirmar asistencia
+
     </button>
 
 
@@ -1384,7 +2413,11 @@ footer .signature{
 
       <br>
 
-      aluhetaibo2@gmail.com
+      <strong>
+
+        aluhetaibo2@gmail.com
+
+      </strong>
 
     </p>
 
@@ -1393,24 +2426,31 @@ footer .signature{
       class="thanks"
       id="thanksMsg"
     >
+
       ¡Gracias por confirmar!
+
       Te esperamos ✦
+
     </p>
 
 
   </form>
 
+
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      FOTOS
-========================= -->
+===================================================== -->
 
 <section>
 
+
   <h2 class="section-title">
+
     Compartí tus fotos con Aluhe
+
   </h2>
 
 
@@ -1418,17 +2458,22 @@ footer .signature{
     class="quince-sub"
     style="margin-bottom:22px;"
   >
+
     Subí esas fotos junto a ella
     para armar un video sorpresa
     el día del evento
+
   </p>
 
 
   <div class="photo-upload-box">
 
+
     <p>
+
       Elegí una o varias fotos
       desde tu celular o computadora.
+
     </p>
 
 
@@ -1436,7 +2481,9 @@ footer .signature{
       for="photoInput"
       class="file-label"
     >
+
       Elegir fotos
+
     </label>
 
 
@@ -1463,7 +2510,9 @@ footer .signature{
         margin-top:18px;
       "
     >
+
       Enviar fotos
+
     </button>
 
 
@@ -1471,9 +2520,12 @@ footer .signature{
       class="thanks"
       id="photoThanks"
     >
+
       ¡Gracias por compartir
       tus fotos! ✦
+
     </p>
+
 
   </div>
 
@@ -1491,22 +2543,28 @@ footer .signature{
 
   </p>
 
+
 </section>
 
 
-<!-- =========================
+<!-- =====================================================
      FOOTER
-========================= -->
+===================================================== -->
 
 <footer>
+
 
   Con todo mi cariño,
   los espero para festejar juntos
   esta noche inolvidable.
 
+
   <span class="signature">
+
     Aluhe
+
   </span>
+
 
 </footer>
 
@@ -1514,26 +2572,101 @@ footer .signature{
 </div>
 
 
-<!-- =========================
-     BOTÓN DE MÚSICA
-========================= -->
+<!-- =====================================================
+     REPRODUCTOR
+===================================================== -->
+
+<div
+  class="music-player"
+  id="musicPlayer"
+>
+
+
+  <span class="music-title">
+
+    Photograph
+
+  </span>
+
+
+  <span class="music-artist">
+
+    Ed Sheeran
+
+  </span>
+
+
+  <div
+    class="music-status"
+    id="musicStatus"
+  >
+
+    Música pausada
+
+  </div>
+
+
+  <input
+    class="music-progress"
+    id="musicProgress"
+    type="range"
+    min="0"
+    max="100"
+    value="0"
+  >
+
+
+  <div class="music-controls">
+
+
+    <span
+      class="music-time"
+      id="musicTime"
+    >
+
+      0:00 / 0:00
+
+    </span>
+
+
+    <input
+      class="music-volume"
+      id="musicVolume"
+      type="range"
+      min="0"
+      max="1"
+      step="0.01"
+      value=".65"
+      title="Volumen"
+    >
+
+
+  </div>
+
+
+</div>
+
 
 <button
   id="musicToggle"
   aria-label="Reproducir música"
-  title="Reproducir música"
+  title="Photograph — Ed Sheeran"
 >
+
   ♪
+
 </button>
 
 
 <script>
 
-/* =========================
+
+/* =====================================================
    CUENTA REGRESIVA
-========================= */
+===================================================== */
 
 const target =
+
   new Date(
     '2026-10-10T21:00:00-03:00'
   ).getTime();
@@ -1541,7 +2674,9 @@ const target =
 
 function updateCountdown(){
 
+
   const difference =
+
     Math.max(
       0,
       target - Date.now()
@@ -1549,59 +2684,77 @@ function updateCountdown(){
 
 
   const days =
+
     Math.floor(
-      difference / 86400000
+      difference /
+      86400000
     );
 
 
   const hours =
+
     Math.floor(
-      (difference % 86400000)
-      / 3600000
+      (difference %
+        86400000) /
+      3600000
     );
 
 
   const minutes =
+
     Math.floor(
-      (difference % 3600000)
-      / 60000
+      (difference %
+        3600000) /
+      60000
     );
 
 
   const seconds =
+
     Math.floor(
-      (difference % 60000)
-      / 1000
+      (difference %
+        60000) /
+      1000
     );
 
 
-  document.getElementById('d')
+  document
+    .getElementById('d')
     .textContent =
+
     String(days)
       .padStart(2,'0');
 
 
-  document.getElementById('h')
+  document
+    .getElementById('h')
     .textContent =
+
     String(hours)
       .padStart(2,'0');
 
 
-  document.getElementById('m')
+  document
+    .getElementById('m')
     .textContent =
+
     String(minutes)
       .padStart(2,'0');
 
 
-  document.getElementById('s')
+  document
+    .getElementById('s')
     .textContent =
+
     String(seconds)
       .padStart(2,'0');
+
 
 }
 
 
 updateCountdown();
+
 
 setInterval(
   updateCountdown,
@@ -1609,9 +2762,9 @@ setInterval(
 );
 
 
-/* =========================
-   CONFIRMACIÓN
-========================= */
+/* =====================================================
+   CONFIRMACION
+===================================================== */
 
 document
   .getElementById('rsvpForm')
@@ -1619,10 +2772,12 @@ document
     'submit',
     function(event){
 
+
       event.preventDefault();
 
 
       const name =
+
         document
           .getElementById('fname')
           .value
@@ -1630,12 +2785,21 @@ document
 
 
       const guests =
+
         document
           .getElementById('fguests')
           .value;
 
 
+      const children =
+
+        document
+          .getElementById('fchildren')
+          .value;
+
+
       const attend =
+
         document
           .querySelector(
             'input[name="attend"]:checked'
@@ -1643,7 +2807,17 @@ document
           .value;
 
 
+      const menu =
+
+        document
+          .querySelector(
+            'input[name="menu"]:checked'
+          )
+          .value;
+
+
       const message =
+
         document
           .getElementById('fmsg')
           .value
@@ -1651,50 +2825,97 @@ document
 
 
       const subject =
+
         encodeURIComponent(
+
           'Confirmación XV Aluhe — '
-          + name
+          +
+          name
+
         );
 
 
       const body =
+
         encodeURIComponent(
-          'Nombre: ' + name +
-          '\nCantidad de personas: ' + guests +
-          '\nAsistencia: ' + attend +
-          '\nMensaje: ' +
-          (message || '-')
+
+          'CONFIRMACIÓN XV ALUHE'
+          +
+          '\n\n'
+          +
+
+          'Nombre y apellido: '
+          +
+          name
+          +
+
+          '\nCantidad total de personas: '
+          +
+          guests
+          +
+
+          '\nMenores de 10 años: '
+          +
+          children
+          +
+
+          '\nAsistencia: '
+          +
+          attend
+          +
+
+          '\nPreferencia de menú: '
+          +
+          menu
+          +
+
+          '\nMensaje: '
+          +
+          (
+            message ||
+            '-'
+          )
+
         );
 
 
       document
         .getElementById('thanksMsg')
         .style.display =
+
         'block';
 
 
       window.location.href =
-        'mailto:aluhetaibo2@gmail.com' +
-        '?subject=' +
-        subject +
-        '&body=' +
+
+        'mailto:aluhetaibo2@gmail.com'
+        +
+        '?subject='
+        +
+        subject
+        +
+        '&body='
+        +
         body;
+
 
     }
   );
 
 
-/* =========================
+/* =====================================================
    FOTOS
-========================= */
+===================================================== */
 
 const photoInput =
+
   document.getElementById(
     'photoInput'
   );
 
 
 const previewGrid =
+
   document.getElementById(
     'previewGrid'
   );
@@ -1704,10 +2925,12 @@ photoInput.addEventListener(
   'change',
   function(){
 
+
     previewGrid.innerHTML = '';
 
 
     const files =
+
       Array.from(
         photoInput.files
       );
@@ -1716,26 +2939,33 @@ photoInput.addEventListener(
     files.forEach(
       function(file){
 
+
         const reader =
+
           new FileReader();
 
 
         reader.onload =
+
           function(event){
 
+
             const image =
+
               document.createElement(
                 'img'
               );
 
 
             image.src =
+
               event.target.result;
 
 
             previewGrid.appendChild(
               image
             );
+
 
           };
 
@@ -1744,8 +2974,10 @@ photoInput.addEventListener(
           file
         );
 
+
       }
     );
+
 
   }
 );
@@ -1757,168 +2989,158 @@ document
     'click',
     function(){
 
+
       if(
         !photoInput.files.length
       ){
+
 
         alert(
           'Elegí al menos una foto para compartir.'
         );
 
+
         return;
+
 
       }
 
 
       const message =
+
         encodeURIComponent(
+
           'Hola Aluhe! Te envío las fotos para el video sorpresa de mis XV. ✨'
+
         );
 
 
       window.open(
+
         'https://wa.me/5491123944594?text='
-        + message,
+        +
+        message,
+
         '_blank'
+
       );
 
 
       document
         .getElementById('photoThanks')
         .style.display =
+
         'block';
+
 
     }
   );
 
 
-/* =========================
-   ESTRELLAS ANIMADAS
-========================= */
+/* =====================================================
+   ESTRELLAS
+===================================================== */
 
 const canvas =
+
   document.getElementById(
     'stars'
   );
 
+
 const ctx =
-  canvas.getContext('2d');
+
+  canvas.getContext(
+    '2d'
+  );
 
 
 let stars = [];
 
+let shootingStars = [];
 
-/*
-  Evitamos regenerar las estrellas
-  constantemente durante el scroll.
-*/
+
+/* =====================================================
+   REDIMENSIONAR CANVAS
+===================================================== */
 
 function resizeCanvas(){
 
-  const oldStars = stars;
 
   canvas.width =
-    window.innerWidth *
-    window.devicePixelRatio;
 
-  canvas.height =
-    window.innerHeight *
-    window.devicePixelRatio;
-
-  canvas.style.width =
-    window.innerWidth + 'px';
-
-  canvas.style.height =
-    window.innerHeight + 'px';
-
-  ctx.setTransform(
-    window.devicePixelRatio,
-    0,
-    0,
-    window.devicePixelRatio,
-    0,
-    0
-  );
-
-
-  const width =
     window.innerWidth;
 
-  const height =
-    window.innerHeight;
+
+  canvas.height =
+
+    Math.max(
+      document.body.scrollHeight,
+      window.innerHeight
+    );
 
 
   const amount =
+
     Math.min(
-      180,
-      Math.max(
-        80,
-        Math.floor(
-          width * height / 7000
-        )
+      220,
+      Math.floor(
+        canvas.width *
+        canvas.height /
+        12000
       )
     );
 
 
   stars =
+
     Array.from(
       {length:amount},
-      function(_,index){
-
-        const old =
-          oldStars[index];
+      function(){
 
 
         return {
 
+
           x:
-            old ?
-            old.x :
-            Math.random() * width,
+
+            Math.random() *
+            canvas.width,
+
 
           y:
-            old ?
-            old.y :
-            Math.random() * height,
+
+            Math.random() *
+            canvas.height,
+
 
           radius:
-            old ?
-            old.radius :
-            .25 + Math.random() * 1.25,
+
+            .25 +
+            Math.random() *
+            1.1,
+
 
           phase:
-            old ?
-            old.phase :
+
             Math.random() *
-            Math.PI * 2,
+            Math.PI *
+            2,
+
 
           speed:
-            old ?
-            old.speed :
-            .00015 +
-            Math.random() * .00045,
 
-          drift:
-            old ?
-            old.drift :
-            (Math.random() - .5) *
-            .018,
-
-          twinkle:
-            old ?
-            old.twinkle :
             .4 +
-            Math.random() * .6,
+            Math.random() *
+            1.2
 
-          glow:
-            old ?
-            old.glow :
-            Math.random() > .88
 
         };
 
+
       }
     );
+
 
 }
 
@@ -1932,203 +3154,332 @@ window.addEventListener(
 );
 
 
-/*
-  Dibujamos estrellas continuamente.
-  Algunas titilan y otras se mueven
-  ligeramente para dar profundidad.
-*/
+/* =====================================================
+   CREAR ESTRELLA FUGAZ
+===================================================== */
+
+function createShootingStar(){
+
+
+  shootingStars.push({
+
+
+    x:
+
+      Math.random() *
+      canvas.width *
+      .85,
+
+
+    y:
+
+      Math.random() *
+      canvas.height *
+      .35,
+
+
+    length:
+
+      80 +
+      Math.random() *
+      100,
+
+
+    speed:
+
+      7 +
+      Math.random() *
+      6,
+
+
+    opacity:1,
+
+
+    angle:
+
+      Math.PI /
+      4
+
+
+  });
+
+
+}
+
+
+/* =====================================================
+   APARICION ALEATORIA DE ESTRELLAS FUGACES
+===================================================== */
+
+setInterval(
+
+  function(){
+
+
+    if(
+      Math.random() <
+      .65
+    ){
+
+      createShootingStar();
+
+    }
+
+
+  },
+
+  5500
+
+);
+
+
+/* =====================================================
+   DIBUJAR ESTRELLAS
+===================================================== */
 
 function drawStars(time){
 
-  const width =
-    window.innerWidth;
-
-  const height =
-    window.innerHeight;
-
 
   ctx.clearRect(
+
     0,
     0,
-    width,
-    height
+    canvas.width,
+    canvas.height
+
   );
 
 
+  /* ESTRELLAS NORMALES */
+
   stars.forEach(
+
     function(star){
-
-      /*
-        Movimiento vertical muy suave
-      */
-
-      star.y += star.drift;
-
-
-      if(star.y > height + 3){
-
-        star.y = -3;
-
-      }
-
-      if(star.y < -3){
-
-        star.y = height + 3;
-
-      }
-
-
-      /*
-        Titileo individual.
-      */
-
-      const wave =
-        (
-          Math.sin(
-            time * star.speed +
-            star.phase
-          ) + 1
-        ) / 2;
 
 
       const opacity =
-        .18 +
-        wave *
-        .68 *
-        star.twinkle;
 
+        .20 +
+        .55 *
+        Math.abs(
 
-      /*
-        Estrellas grandes tienen
-        un pequeño halo.
-      */
+          Math.sin(
 
-      if(star.glow && wave > .72){
+            time /
+            (
+              1000 /
+              star.speed
+            )
+            +
+            star.phase
 
-        const glowRadius =
-          star.radius * 5;
+          )
 
-
-        const gradient =
-          ctx.createRadialGradient(
-            star.x,
-            star.y,
-            0,
-            star.x,
-            star.y,
-            glowRadius
-          );
-
-
-        gradient.addColorStop(
-          0,
-          'rgba(242,223,174,' +
-          (opacity * .32) +
-          ')'
         );
 
-
-        gradient.addColorStop(
-          1,
-          'rgba(242,223,174,0)'
-        );
-
-
-        ctx.beginPath();
-
-        ctx.arc(
-          star.x,
-          star.y,
-          glowRadius,
-          0,
-          Math.PI * 2
-        );
-
-        ctx.fillStyle =
-          gradient;
-
-        ctx.fill();
-
-      }
-
-
-      /*
-        Estrella principal
-      */
 
       ctx.beginPath();
 
+
       ctx.arc(
+
         star.x,
         star.y,
         star.radius,
         0,
         Math.PI * 2
+
       );
 
+
       ctx.fillStyle =
-        'rgba(248,248,252,' +
-        opacity +
+
+        'rgba(246,247,251,'
+        +
+        opacity
+        +
         ')';
+
 
       ctx.fill();
 
 
-      /*
-        Algunas estrellas tienen
-        un pequeño destello.
-      */
+    }
 
-      if(
-        star.glow &&
-        wave > .9
-      ){
-
-        const cross =
-          star.radius * 4;
+  );
 
 
-        ctx.strokeStyle =
-          'rgba(242,223,174,' +
-          (opacity * .45) +
-          ')';
+  /* ESTRELLAS FUGACES */
 
-        ctx.lineWidth = .5;
+  shootingStars.forEach(
+
+    function(star){
 
 
-        ctx.beginPath();
+      const endX =
 
-        ctx.moveTo(
-          star.x - cross,
-          star.y
-        );
+        star.x -
+        Math.cos(
+          star.angle
+        ) *
+        star.length;
 
-        ctx.lineTo(
-          star.x + cross,
-          star.y
-        );
 
-        ctx.moveTo(
+      const endY =
+
+        star.y -
+        Math.sin(
+          star.angle
+        ) *
+        star.length;
+
+
+      const gradient =
+
+        ctx.createLinearGradient(
+
           star.x,
-          star.y - cross
+          star.y,
+          endX,
+          endY
+
         );
 
-        ctx.lineTo(
-          star.x,
-          star.y + cross
-        );
 
-        ctx.stroke();
+      gradient.addColorStop(
+
+        0,
+        'rgba(242,223,174,'
+        +
+        star.opacity
+        +
+        ')'
+
+      );
+
+
+      gradient.addColorStop(
+
+        1,
+        'rgba(242,223,174,0)'
+
+      );
+
+
+      ctx.beginPath();
+
+
+      ctx.moveTo(
+
+        star.x,
+        star.y
+
+      );
+
+
+      ctx.lineTo(
+
+        endX,
+        endY
+
+      );
+
+
+      ctx.strokeStyle =
+        gradient;
+
+
+      ctx.lineWidth = 1.5;
+
+
+      ctx.stroke();
+
+
+      /* CABEZA DE LA ESTRELLA */
+
+      ctx.beginPath();
+
+
+      ctx.arc(
+
+        star.x,
+        star.y,
+        2.2,
+        0,
+        Math.PI * 2
+
+      );
+
+
+      ctx.fillStyle =
+
+        'rgba(255,255,255,'
+        +
+        star.opacity
+        +
+        ')';
+
+
+      ctx.fill();
+
+
+      /* MOVIMIENTO */
+
+      star.x +=
+
+        Math.cos(
+          star.angle
+        ) *
+        star.speed;
+
+
+      star.y +=
+
+        Math.sin(
+          star.angle
+        ) *
+        star.speed;
+
+
+      star.opacity -= .018;
+
+
+    }
+
+  );
+
+
+  /* ELIMINAR ESTRELLAS TERMINADAS */
+
+  shootingStars =
+
+    shootingStars.filter(
+
+      function(star){
+
+        return (
+
+          star.opacity > 0
+          &&
+          star.x <
+          canvas.width +
+          150
+          &&
+          star.y <
+          canvas.height +
+          150
+
+        );
 
       }
 
-    }
-  );
+    );
 
 
   requestAnimationFrame(
     drawStars
   );
+
 
 }
 
@@ -2138,11 +3489,12 @@ requestAnimationFrame(
 );
 
 
-/* =========================
-   MÚSICA
-========================= */
+/* =====================================================
+   MUSICA
+===================================================== */
 
 const music =
+
   new Audio(
     'Photograph.mp3'
   );
@@ -2150,34 +3502,78 @@ const music =
 
 music.loop = true;
 
-music.volume = 0.65;
+music.volume = .65;
 
 
 const musicButton =
+
   document.getElementById(
     'musicToggle'
+  );
+
+
+const musicPlayer =
+
+  document.getElementById(
+    'musicPlayer'
+  );
+
+
+const musicStatus =
+
+  document.getElementById(
+    'musicStatus'
+  );
+
+
+const musicProgress =
+
+  document.getElementById(
+    'musicProgress'
+  );
+
+
+const musicTime =
+
+  document.getElementById(
+    'musicTime'
+  );
+
+
+const musicVolume =
+
+  document.getElementById(
+    'musicVolume'
   );
 
 
 let musicPlaying = false;
 
 
-/*
-  BOTÓN PLAY / PAUSA
-
-  Ya no existe ningún reproductor
-  desplegable.
-*/
+/* =====================================================
+   BOTON MUSICA
+===================================================== */
 
 musicButton.addEventListener(
+
   'click',
+
   async function(){
+
+
+    musicPlayer.classList.toggle(
+      'open'
+    );
+
 
     if(!musicPlaying){
 
+
       try{
 
+
         await music.play();
+
 
         musicPlaying = true;
 
@@ -2191,35 +3587,36 @@ musicButton.addEventListener(
         );
 
 
-        musicButton.setAttribute(
-          'aria-label',
-          'Pausar música'
-        );
+        musicStatus.textContent =
+          'Reproduciendo...';
 
-
-        musicButton.setAttribute(
-          'title',
-          'Pausar música'
-        );
 
       }
+
       catch(error){
+
 
         console.error(
           'Error al reproducir:',
           error
         );
 
-        alert(
-          'No se pudo reproducir la música. Verificá que Photograph.mp3 esté subido junto al index.html.'
-        );
+
+        musicStatus.textContent =
+
+          'No se pudo reproducir el audio.';
+
 
       }
 
+
     }
+
     else{
 
+
       music.pause();
+
 
       musicPlaying = false;
 
@@ -2233,50 +3630,193 @@ musicButton.addEventListener(
       );
 
 
-      musicButton.setAttribute(
-        'aria-label',
-        'Reproducir música'
-      );
+      musicStatus.textContent =
+        'Música pausada';
 
-
-      musicButton.setAttribute(
-        'title',
-        'Reproducir música'
-      );
 
     }
 
+
   }
+
 );
 
 
-/*
-  Si la canción termina,
-  volvemos al botón de Play.
-*/
+/* =====================================================
+   PROGRESO
+===================================================== */
 
 music.addEventListener(
-  'ended',
+
+  'timeupdate',
+
   function(){
+
+
+    if(!music.duration)
+      return;
+
+
+    const percent =
+
+      (
+        music.currentTime /
+        music.duration
+      )
+      *
+      100;
+
+
+    musicProgress.value =
+      percent;
+
+
+    musicTime.textContent =
+
+      formatTime(
+        music.currentTime
+      )
+      +
+      ' / '
+      +
+      formatTime(
+        music.duration
+      );
+
+
+  }
+
+);
+
+
+/* =====================================================
+   BARRA DE PROGRESO
+===================================================== */
+
+musicProgress.addEventListener(
+
+  'input',
+
+  function(){
+
+
+    if(!music.duration)
+      return;
+
+
+    music.currentTime =
+
+      (
+        musicProgress.value /
+        100
+      )
+      *
+      music.duration;
+
+
+  }
+
+);
+
+
+/* =====================================================
+   VOLUMEN
+===================================================== */
+
+musicVolume.addEventListener(
+
+  'input',
+
+  function(){
+
+
+    music.volume =
+
+      Number(
+        musicVolume.value
+      );
+
+
+  }
+
+);
+
+
+/* =====================================================
+   FIN DE LA CANCION
+===================================================== */
+
+music.addEventListener(
+
+  'ended',
+
+  function(){
+
 
     musicPlaying = false;
 
+
     musicButton.textContent =
       '♪';
+
 
     musicButton.classList.remove(
       'playing'
     );
 
-    musicButton.setAttribute(
-      'aria-label',
-      'Reproducir música'
-    );
+
+    musicStatus.textContent =
+      'Música pausada';
+
 
   }
+
 );
+
+
+/* =====================================================
+   FORMATO DE TIEMPO
+===================================================== */
+
+function formatTime(seconds){
+
+
+  if(!isFinite(seconds))
+
+    return '0:00';
+
+
+  const minutes =
+
+    Math.floor(
+      seconds / 60
+    );
+
+
+  const secs =
+
+    Math.floor(
+      seconds % 60
+    );
+
+
+  return (
+
+    minutes
+    +
+    ':'
+    +
+    String(secs)
+      .padStart(2,'0')
+
+  );
+
+
+}
 
 </script>
 
+
 </body>
+
 </html>
