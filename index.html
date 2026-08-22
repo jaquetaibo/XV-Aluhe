@@ -160,6 +160,37 @@ input:focus,textarea:focus{border-color:var(--gold);background:rgba(246,247,251,
 .status-message{display:none;padding:12px;border-radius:5px;text-align:center;font-size:12px;line-height:1.6}
 .status-message.success{display:block;border:1px solid rgba(155,216,176,.4);background:rgba(155,216,176,.06);color:var(--success)}
 .status-message.error{display:block;border:1px solid rgba(231,162,162,.45);background:rgba(231,162,162,.06);color:var(--danger)}
+  .photo-cta{
+  display:none;
+  width:100%;
+  margin-top:18px;
+  padding:14px 20px;
+  border:1px solid var(--gold);
+  border-radius:4px;
+  background:linear-gradient(
+    120deg,
+    rgba(211,175,109,.14),
+    rgba(242,223,174,.06)
+  );
+  color:var(--gold-light);
+  font-family:'Montserrat',sans-serif;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.3s ease;
+}
+
+.photo-cta:hover{
+  background:var(--gold);
+  color:var(--navy-deep);
+  transform:translateY(-1px);
+}
+
+.photo-cta:active{
+  transform:translateY(0);
+}
 
 /* CARTEL POST-CONFIRMACIÓN */
 
@@ -583,9 +614,16 @@ footer .signature{display:block;margin-top:10px;color:var(--gold-light);font-siz
     <div class="status-message" id="rsvpStatus"></div>
 
     <p class="thanks" id="thanksMsg">
-      ¡Gracias por confirmar!<br>
-      Te esperamos ✦
-    </p>
+  ¡Gracias por confirmar!<br>
+  Te esperamos ✦
+</p>
+
+<button
+  type="button"
+  class="photo-cta"
+  id="photoCta">
+  Compartir mis fotos ✦
+</button>
 
   </form>
 </section>
@@ -806,6 +844,25 @@ setInterval(updateCountdown,1000);
 
 const rsvpForm =
   document.getElementById('rsvpForm');
+
+  const photoCta =
+  document.getElementById('photoCta');
+
+const photoSection =
+  document.getElementById('photoSubmit')
+    .closest('section');
+
+photoCta.addEventListener(
+  'click',
+  function(){
+
+    photoSection.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+
+  }
+);
 
 const guestInput =
   document.getElementById('fguests');
@@ -1159,12 +1216,15 @@ rsvpForm.addEventListener(
         '✓ Tu confirmación fue recibida correctamente.';
 
       document
-        .getElementById('thanksMsg')
-        .style.display =
-        'block';
+  .getElementById('thanksMsg')
+  .style.display =
+  'block';
 
-      submitButton.textContent =
-        'Confirmación enviada';
+photoCta.style.display =
+  'block';
+
+submitButton.textContent =
+  'Confirmación enviada ✓';
 
       /*
         NUEVO:
